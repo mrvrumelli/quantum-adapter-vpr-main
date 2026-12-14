@@ -1,0 +1,12 @@
+.venv/
+.torch/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+data/
+*.npz
+*.pth
+.DS_Store

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cosplace-vpr"
+version = "0.1.0"
+description = "Frozen SF-XL CosPlace ResNet18-512 descriptor extraction"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy==2.2.6",
+    "Pillow==12.1.1",
+    "torch==2.8.0",
+    "torchvision==0.23.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest==8.4.2"]
+
+[project.scripts]
+cosplace-extract = "cosplace_vpr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not integration'"
+markers = ["integration: use the real pinned Torch Hub model and checkpoint"]
