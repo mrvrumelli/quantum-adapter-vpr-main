@@ -2,9 +2,8 @@
 
 Extract 512-dimensional, L2-normalized descriptors using the official SF-XL
 ResNet18-512 weights. The package keeps the original model frozen in evaluation
-mode and runs each forward pass under `torch.inference_mode()`. This milestone
-covers feature extraction and caching. SF-XL Test V1 retrieval and recall
-measurement are separate steps.
+mode and runs each forward pass under `torch.inference_mode()`. It also prepares
+SF-XL Small Test V1 descriptors and geographic ground truth for pipeline verification.
 
 ## Install
 
@@ -21,6 +20,82 @@ The last line keeps Torch Hub downloads local to this project. Set it again in
 new shells to reuse the same files. The first model load needs internet access
 for the pinned source, TorchVision's initial ResNet18 weights, and the SF-XL
 checkpoint. Subsequent loads can use the local Hub cache.
+
+## Prepare SF-XL Small Test V1
+
+**Small Test V1 is for pipeline verification only.** Its database differs
+from Full Test V1, so it cannot directly reproduce the full benchmark results
+in the CosPlace paper. Keep Test V1 separate from training and model selection.
+This command stops after preparation. It performs no retrieval or recall scoring.
+
+Use the existing local dataset. The command expects the following layout.
+
+```text
+data/sf_xl/small/test/
+├── database/
+└── queries_v1/
+```
+
+After installing or updating with `python -m pip install -r requirements.txt`,
+run from the project root.
+
+```bash
+export TORCH_HOME="$PWD/.torch"
+cosplace-prepare-sf-xl --device mps
+```
+
+Use `--device cpu` for CPU inference (the default). Use `--root` for a different
+location of the Small test folder and `--output` to keep a separate cache, for
+example when comparing CPU and MPS runs. The CLI reports file counts, progress
+and queries without positives. Reruns check each split independently and reuse
+matching descriptor files.
+
+The loader follows the [pinned path reader](https://github.com/gmberton/CosPlace/blob/52b56e95ea62245281281f3bafd7b9390d19a0fd/datasets/dataset_utils.py#L10-L47).
+It sorts recursive `*.jpg` paths as strings. If `database_images_paths.txt` or
+`queries_v1_images_paths.txt` exists beside its split directory, the relative
+paths in that file determine row order. The loader rejects incomplete, duplicate
+or stale lists. An image name starts with `@easting@northing@` in UTM meters.
+Both splits retain their native image resolution. Database batches contain up
+to 16 images and queries run one at a time.
+
+Following [CosPlace TestDataset](https://github.com/gmberton/CosPlace/blob/52b56e95ea62245281281f3bafd7b9390d19a0fd/datasets/test_dataset.py#L23-L35),
+the loader uses scikit-learn's Euclidean radius search over float64 database
+UTM coordinates. Every database row within **25 meters**, including the
+boundary, is a positive. Queries without positives retain their row.
+
+The local Small split used for verification contained **27,191 database images**
+and **1,000 queries**, with **10,473 positive pairs** and **34 queries without
+positives**. The loader computes these counts from the files on each run.
+
+### Prepared files
+
+The default output directory is `cache/sf_xl/small/test_v1/`.
+
+| File | Contents |
+| --- | --- |
+| `database.npz` | Ordered database paths, image hashes, descriptors and extraction metadata |
+| `queries_v1.npz` | Ordered query paths, image hashes, descriptors and extraction metadata |
+| `ground_truth.npz` | Both path arrays, UTM coordinates, threshold, positive indices, row offsets and empty query indices |
+| `manifest.json` | Split identity, counts, empty query indices, order sources, extraction settings and SHA-256 of each archive |
+
+Load the files together to verify hashes, row alignment and metadata without
+loading images or the model.
+
+```python
+from cosplace_vpr.prepare import load_prepared
+
+database, queries, truth = load_prepared()
+print(database.descriptors.shape, queries.descriptors.shape)
+print(queries.paths[0], truth.positives(0))
+print(truth.queries_without_positives)
+```
+
+All indices are zero-based. For query row `i`, the slice
+`indices[indptr[i]:indptr[i + 1]]` in `ground_truth.npz` contains **database**
+row numbers. Equal adjacent offsets indicate an empty row. The arrays
+`database_paths` and `query_paths` match their descriptor archives exactly.
+Each row of `database_utms` and `query_utms` stores easting followed by northing.
+All arrays load with `allow_pickle=False`.
 
 ## Extract descriptors
 
@@ -92,8 +167,11 @@ extract database images in batches (default 16) and queries with `--batch-size 1
 ```bash
 python -m pytest -q                    # offline unit tests
 python -m pytest -q -m integration -rs # official model on available devices
+python -m pytest -o addopts="" -q -rs # all tests, including integration
 ```
 
 The integration tests compare against a direct forward pass and check frozen
 parameters, evaluation mode, shapes, norms, repeatability and batch consistency.
 Comparisons allow small floating-point differences between batch sizes.
+Dataset tests use temporary JPEGs and include a comparison with the pinned
+CosPlace `TestDataset`. No SF-XL download is needed to run the tests.

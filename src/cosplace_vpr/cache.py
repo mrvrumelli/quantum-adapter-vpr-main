@@ -3,7 +3,7 @@
 import hashlib
 import json
 import platform
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from io import BytesIO
@@ -95,8 +95,9 @@ def extract_cached(
     *,
     device: str | torch.device = "cpu",
     batch_size: int = 16,
+    progress: Callable[[str, int, int], None] | None = None,
 ) -> DescriptorCache:
-    """Reuse the whole ordered set only if inputs and extraction settings match."""
+    """Reuse matching inputs and settings. Report phase, files read and total."""
     target = Path(output).expanduser()
     if target.suffix != ".npz":
         raise ValueError("Cache filename must end in .npz")
@@ -108,15 +109,21 @@ def extract_cached(
         raise ValueError("Provide at least one image and a separate output file")
     selected = extractor.resolve_device(device)
     settings = _settings(selected, batch_size)
+
+    def hashes_match(cached: DescriptorCache) -> bool:
+        for i, (path, digest) in enumerate(zip(paths, cached.image_sha256, strict=True), 1):
+            if extractor.sha256_file(Path(path)) != digest:
+                return False
+            if progress:
+                progress("checking cache", i, len(paths))
+        return True
+
     if target.exists():
         cached = DescriptorCache.load(target)
         if (
             cached.paths == paths
             and cached.metadata["settings"] == settings
-            and all(
-                extractor.sha256_file(Path(path)) == digest
-                for path, digest in zip(paths, cached.image_sha256, strict=True)
-            )
+            and hashes_match(cached)
         ):
             return cached
         del cached
@@ -129,6 +136,8 @@ def extract_cached(
             data = Path(path).read_bytes()
             hashes.append(hashlib.sha256(data).hexdigest())
             yield BytesIO(data)
+            if progress:
+                progress("reading for extraction", len(hashes), len(paths))
 
     values = extractor.CosPlaceExtractor(selected).extract_batch(read_images(), batch_size)
     metadata = {

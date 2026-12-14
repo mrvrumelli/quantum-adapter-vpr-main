@@ -6,7 +6,9 @@ __pycache__/
 .pytest_cache/
 build/
 dist/
+cache/sf_xl/
 data/
 *.npz
 *.pth
 .DS_Store
+data/
