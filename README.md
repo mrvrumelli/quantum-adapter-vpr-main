@@ -3,7 +3,8 @@
 Extract 512-dimensional, L2-normalized descriptors using the official SF-XL
 ResNet18-512 weights. The package keeps the original model frozen in evaluation
 mode and runs each forward pass under `torch.inference_mode()`. It also prepares
-SF-XL Small Test V1 descriptors and geographic ground truth for pipeline verification.
+SF-XL Small Test V1 descriptors and geographic ground truth, then evaluates
+the cached descriptors with exact FAISS CPU retrieval.
 
 ## Install
 
@@ -21,12 +22,93 @@ new shells to reuse the same files. The first model load needs internet access
 for the pinned source, TorchVision's initial ResNet18 weights, and the SF-XL
 checkpoint. Subsequent loads can use the local Hub cache.
 
+## Evaluate the original CosPlace baseline
+
+If the four [prepared files](#prepared-files) already exist, run the following
+from the project root. Evaluation needs neither the image files nor Torch Hub
+weights. It never calls the feature extractor.
+
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cosplace-evaluate-baseline
+```
+
+To specify both directories explicitly, the equivalent command is
+
+```bash
+cosplace-evaluate-baseline \
+  --prepared cache/sf_xl/small/test_v1 \
+  --output results/sf_xl/small/test_v1/baseline
+```
+
+The evaluator calls `load_prepared()` to verify archive hashes, metadata,
+path order, ground truth, float32 shape and unit norms. Both splits must
+identify the pinned ResNet18-512 checkpoint. Following the
+[CosPlace search and recall protocol](https://github.com/gmberton/CosPlace/blob/52b56e95ea62245281281f3bafd7b9390d19a0fd/test.py#L48-L66),
+FAISS CPU `IndexFlatL2` searches every database row for each query. It returns
+the 20 smallest squared L2 distances in ascending order, or every available
+row for smaller databases. Unit vectors have squared distance
+`2 - 2 × cosine_similarity`, so both metrics give the same ranking up to ties.
+Equal distances retain FAISS ordering.
+
+The evaluator uses one FAISS OpenMP thread for compatibility with the native
+Apple Silicon libraries and restores the previous setting after the search.
+It requires `faiss-cpu==1.12.0` and has no fallback search algorithm.
+
+### Measured SF-XL Small Test V1 results
+
+This run used all **27,191 database descriptors** and **1,000 queries**, with
+10,473 positive pairs at a radius of 25 m. Every query contributes to every
+metric. The 34 queries without positives necessarily fail at every cutoff.
+
+| Metric | Recall | Successful queries | Failed queries |
+| --- | ---: | ---: | ---: |
+| Recall@1 | 67.7% | 677 | 323 |
+| Recall@5 | 77.8% | 778 | 222 |
+| Recall@10 | 81.8% | 818 | 182 |
+| Recall@20 | 85.0% | 850 | 150 |
+
+- **Recall@K** is the percentage of all queries with at least one geographic
+  positive among the first K predictions. Multiple positives count as one success.
+- **MRR@20 (truncated mean reciprocal rank)** was **0.723361**. Each query
+  contributes `1 / rank` for its first positive within the top 20, or zero
+  when there is no such match. Ranks start at one.
+- **Theoretical maximum recall** was **96.6%**, the fraction of queries
+  with at least one positive anywhere in this database.
+- **Retrieval time** was **0.084838 s** on this Apple Silicon run, including
+  0.013542 s for index construction and 0.071296 s for search. Timing excludes
+  cache loading, validation, scoring and file writes. It varies by machine and run.
+
+The prepared manifest SHA-256 for this measurement was
+`dda128fd9ccdb31db53c4d07179553357923c5982ab5e07b345f8df45a801097`.
+
+### Evaluation output
+
+The default directory is `results/sf_xl/small/test_v1/baseline/`. Each run
+replaces these three files in the chosen output directory.
+
+| File | Contents |
+| --- | --- |
+| `metrics.json` | Dataset, checkpoint and manifest identities, software versions, settings, counts, metrics, timing and a separate literature reference |
+| `predictions.npz` | Zero-based `query_indices`, `database_indices` and `squared_l2_distances`. The latter two have shape `(1000, 20)` on this split. Load with `allow_pickle=False`. |
+| `per_query.csv` | Query and top-1 database indices and paths, positive count, first correct rank (blank on a miss), four binary success flags and reciprocal rank through 20 |
+
+### Full Test V1 literature reference
+
+For 512-dimensional descriptors, [Table 4 of the CosPlace paper](https://openaccess.thecvf.com/content/CVPR2022/papers/Berton_Rethinking_Visual_Geo-Localization_for_Large-Scale_Applications_CVPR_2022_paper.pdf#page=7)
+reports Recall@1 of 64.7%, Recall@5 of 73.3% and Recall@10 of 76.6% on
+**Full Test V1**. The [full database has about 2.8 million images](https://openaccess.thecvf.com/content/CVPR2022/papers/Berton_Rethinking_Visual_Geo-Localization_for_Large-Scale_Applications_CVPR_2022_paper.pdf#page=3).
+Changing the database changes both the candidates and available positives.
+The paper values are literature references only. They set no acceptance
+thresholds, and the Small results cannot establish an improvement on Full Test V1.
+
 ## Prepare SF-XL Small Test V1
 
 **Small Test V1 is for pipeline verification only.** Its database differs
 from Full Test V1, so it cannot directly reproduce the full benchmark results
 in the CosPlace paper. Keep Test V1 separate from training and model selection.
-This command stops after preparation. It performs no retrieval or recall scoring.
+Preparation and evaluation are separate commands.
 
 Use the existing local dataset. The command expects the following layout.
 
@@ -174,4 +256,7 @@ The integration tests compare against a direct forward pass and check frozen
 parameters, evaluation mode, shapes, norms, repeatability and batch consistency.
 Comparisons allow small floating-point differences between batch sizes.
 Dataset tests use temporary JPEGs and include a comparison with the pinned
-CosPlace `TestDataset`. No SF-XL download is needed to run the tests.
+CosPlace `TestDataset`. Retrieval unit tests use synthetic descriptors.
+The baseline integration test repeats the complete evaluation in temporary
+output directories when the local prepared cache is available and skips
+otherwise. No SF-XL download is needed to run the tests.

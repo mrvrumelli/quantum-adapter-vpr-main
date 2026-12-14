@@ -5,10 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cosplace-vpr"
 version = "0.1.0"
-description = "Frozen SF-XL CosPlace ResNet18-512 descriptor extraction"
+description = "Frozen CosPlace ResNet18-512 descriptor extraction and SF-XL Small Test V1 evaluation"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 dependencies = [
+    "faiss-cpu==1.12.0",
     "numpy==2.2.6",
     "Pillow==12.1.1",
     "scikit-learn==1.7.2",
@@ -22,6 +23,7 @@ test = ["pytest==8.4.2"]
 [project.scripts]
 cosplace-extract = "cosplace_vpr.cli:main"
 cosplace-prepare-sf-xl = "cosplace_vpr.prepare:main"
+cosplace-evaluate-baseline = "cosplace_vpr.evaluate:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -29,4 +31,4 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-m 'not integration'"
-markers = ["integration: use the real pinned Torch Hub model and checkpoint"]
+markers = ["integration: use the real pinned Torch Hub model or local Small Test V1 caches"]
