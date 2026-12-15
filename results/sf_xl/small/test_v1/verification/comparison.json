@@ -1,0 +1,168 @@
+{
+  "verification_type": "end-to-end",
+  "status": "verified",
+  "discrepancies": [],
+  "discrepancy_explanation": "None. Descriptors, distances and ordered predictions are bitwise identical, so distance ties and floating-point effects cannot change Recall.",
+  "dataset": "SF-XL Small Test V1",
+  "dataset_root": "data/sf_xl/small/test",
+  "official_source": {
+    "repository": "https://github.com/gmberton/CosPlace",
+    "revision": "52b56e95ea62245281281f3bafd7b9390d19a0fd",
+    "entrypoint": "eval.py",
+    "scoring": "test.py",
+    "verified_git_blobs": {
+      "eval.py": "064bbdf5cafb32c940b2ef05e0df957dcfb65542",
+      "test.py": "5cd4549da7fad4c5d916dd05fe498318344c8ad0",
+      "parser.py": "e0ef332dcffadc99379b82de4a82f9d3eaa73c25",
+      "commons.py": "b81bb7d9eb8722eb4d25cd0e6a86c6aebd275ef4",
+      "datasets/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "datasets/test_dataset.py": "9ca54770eddde83ba3065c51378034c8ecc1ae85",
+      "datasets/dataset_utils.py": "cee2f0a610049ca8d3cc4f9a9a8ac553797453d9",
+      "cosplace_model/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "cosplace_model/cosplace_network.py": "8d6c62257aab924eed427dd757014fb562d37c86",
+      "cosplace_model/layers.py": "ea6b1dfe2bd0b9496a14045b9e1ea1c4183eb1b2"
+    }
+  },
+  "official_evaluator_output": "R@1: 67.7, R@5: 77.8, R@10: 81.8, R@20: 85.0",
+  "official_counts": {
+    "database_count": 27191,
+    "query_count": 1000,
+    "positive_pairs": 10473,
+    "queries_without_positives_count": 34
+  },
+  "m04_counts": {
+    "database_count": 27191,
+    "query_count": 1000,
+    "positive_pairs": 10473,
+    "queries_without_positives_count": 34
+  },
+  "recall_at_k": {
+    "1": {
+      "m04_percent": 67.7,
+      "official_percent": 67.7,
+      "difference_pp": 0.0,
+      "m04_successes": 677,
+      "official_successes": 677,
+      "different_prediction_rows": 0
+    },
+    "5": {
+      "m04_percent": 77.8,
+      "official_percent": 77.8,
+      "difference_pp": 0.0,
+      "m04_successes": 778,
+      "official_successes": 778,
+      "different_prediction_rows": 0
+    },
+    "10": {
+      "m04_percent": 81.8,
+      "official_percent": 81.8,
+      "difference_pp": 0.0,
+      "m04_successes": 818,
+      "official_successes": 818,
+      "different_prediction_rows": 0
+    },
+    "20": {
+      "m04_percent": 85.0,
+      "official_percent": 85.0,
+      "difference_pp": 0.0,
+      "m04_successes": 850,
+      "official_successes": 850,
+      "different_prediction_rows": 0
+    }
+  },
+  "difference_definition": "Official minus M04 in percentage points",
+  "m04_only_truncated_mrr_at_20": 0.7233605245030167,
+  "checks": {
+    "counts": true,
+    "device": true,
+    "database_order": true,
+    "query_order": true,
+    "query_indices": true,
+    "positive_offsets": true,
+    "positive_indices": true,
+    "ordered_predictions": true,
+    "recall_and_counts": true
+  },
+  "array_comparisons": {
+    "database_descriptors": {
+      "shape": [
+        27191,
+        512
+      ],
+      "different_rows": 0,
+      "max_absolute_difference": 0.0
+    },
+    "query_descriptors": {
+      "shape": [
+        1000,
+        512
+      ],
+      "different_rows": 0,
+      "max_absolute_difference": 0.0
+    },
+    "squared_l2_distances": {
+      "shape": [
+        1000,
+        20
+      ],
+      "different_rows": 0,
+      "max_absolute_difference": 0.0
+    }
+  },
+  "model": {
+    "repository": "gmberton/CosPlace",
+    "revision": "52b56e95ea62245281281f3bafd7b9390d19a0fd",
+    "entrypoint": "get_trained_model",
+    "backbone": "ResNet18",
+    "dimension": 512,
+    "checkpoint_url": "https://github.com/gmberton/CosPlace/releases/download/v1.0/resnet18_512_cosplace.pth",
+    "checkpoint_sha256": "db09310a175e325fe25e7a460b41886ab9357b19c41d370a9ed3ed81bc9abf9f"
+  },
+  "image_sha256_checked": 28191,
+  "input_sha256": {
+    "database.npz": "5cd2c8f8c9382a7dec1258d99af2b23bea9ab1ab77354ba1cc275a55613cdaa1",
+    "queries_v1.npz": "95cb4743770425cbbb700cc2e5cabcfe46739bb4838031c4fde42f86ec07eda0",
+    "ground_truth.npz": "d4028e193dffe27ff4154a708bc1bb8402c7703a4daa3cfc288a88b1985a9db1",
+    "manifest.json": "dda128fd9ccdb31db53c4d07179553357923c5982ab5e07b345f8df45a801097",
+    "metrics.json": "4b7970f3cfcf20c8722541e6cd3c7c0ab9e05425526f812316071217348b75c2",
+    "predictions.npz": "ac09b3682e1cbb4ec698e2bd6c2f943ba7a1d9d9b15c67480b42e3e1a38389c5",
+    "per_query.csv": "e42d98288aef0937717d03d2b6423aa67b7d43ccc84c8d239411971fb99c0fa9"
+  },
+  "settings": {
+    "inference_device": "mps",
+    "frozen": true,
+    "evaluation_mode": true,
+    "preprocessing": "Official TestDataset at native resolution",
+    "database_batch_size": 16,
+    "query_batch_size": 1,
+    "num_workers": 0,
+    "positive_distance_m": 25,
+    "denominator": "All queries including empty positive sets",
+    "index": "FAISS CPU IndexFlatL2",
+    "top_k": 20,
+    "faiss_omp_threads": 1
+  },
+  "software": {
+    "python": "3.11.9",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "torch": "2.8.0",
+    "torchvision": "0.23.0",
+    "numpy": "2.2.6",
+    "faiss-cpu": "1.12.0",
+    "scikit-learn": "1.7.2",
+    "Pillow": "12.1.1"
+  },
+  "compatibility": [
+    "Only temporary copies are edited. The inference parser accepts mps.",
+    "Load CUDA checkpoint storage on CPU, freeze all parameters and move to the cache device.",
+    "Set num_workers=0 to avoid process spawning. Use one FAISS OpenMP thread as in M04 to avoid the Apple Silicon OpenMP conflict.",
+    "Replace tqdm display with batch counters. Skip the unused visualization import (cv2 and skimage) with num_preds_to_save=0.",
+    "Keep the upstream np.in1d call. It is deprecated but present in NumPy 2.2.6.",
+    "Save arrays before descriptor deletion and before converting hit counts to percentages. The upstream FAISS and Recall operations are unchanged."
+  ],
+  "limitations": [
+    "Both runs use the same pinned cosplace_network.py, checkpoint and inference device. Exact descriptor equality therefore verifies data loading, preprocessing, ordering, ground truth, FAISS search and Recall scoring, not cross-device numerical stability.",
+    "Ground truth in both runs comes from scikit-learn radius_neighbors with the same pinned version.",
+    "Small Test V1 uses a smaller database than Full Test V1. These numbers are not comparable with the published Full Test V1 results."
+  ]
+}

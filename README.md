@@ -103,6 +103,55 @@ Changing the database changes both the candidates and available positives.
 The paper values are literature references only. They set no acceptance
 thresholds, and the Small results cannot establish an improvement on Full Test V1.
 
+## M05 — Verify Small Test V1 against official CosPlace
+
+**Verified end to end on Apple MPS.** All 28,191 freshly extracted descriptors,
+image orders, 10,473 positive pairs, and 20,000 ordered predictions and squared
+distances matched M04 exactly. Both runs included all 1,000 queries, including
+the 34 without positives.
+
+| Metric | M04 | Official | Difference (pp) | Successes in each run |
+| --- | ---: | ---: | ---: | ---: |
+| Recall@1 | 67.7% | 67.7% | 0.0 | 677 |
+| Recall@5 | 77.8% | 77.8% | 0.0 | 778 |
+| Recall@10 | 81.8% | 81.8% | 0.0 | 818 |
+| Recall@20 | 85.0% | 85.0% | 0.0 | 850 |
+
+From the project root, use the existing environment, local Small Test V1
+images, Torch Hub files, prepared cache and M04 results.
+
+```bash
+source .venv/bin/activate
+export TORCH_HOME="$PWD/.torch"
+python -m scripts.verify_cosplace
+```
+
+The verifier checks image and checkpoint hashes, then launches the pinned
+[`eval.py`](https://github.com/gmberton/CosPlace/blob/52b56e95ea62245281281f3bafd7b9390d19a0fd/eval.py)
+in a temporary directory. The worker extracts fresh descriptors from images
+on the device recorded in the cache. It uses the official
+[`test.py`](https://github.com/gmberton/CosPlace/blob/52b56e95ea62245281281f3bafd7b9390d19a0fd/test.py)
+for FAISS search, hit counts and Recall. MRR@20 is specific to M04.
+
+The temporary copy allows MPS, maps the CUDA checkpoint to CPU before device
+transfer, freezes all parameters and records intermediate arrays. It uses zero
+loader workers, one FAISS OpenMP thread, simple progress counters and no
+visualizations. NumPy 2.2.6 still supports the upstream `np.in1d` call.
+The [comparison report](results/sf_xl/small/test_v1/verification/comparison.json)
+records the checks, versions, compatibility details and differences. A
+discrepancy produces a nonzero exit status. The command leaves the downloaded
+source, prepared caches and M04 results untouched.
+
+Both runs use the same pinned network code, checkpoint and MPS device. The
+match therefore verifies data loading, preprocessing, ordering, ground truth,
+FAISS search and scoring. It does not test cross-device numerical stability.
+The synthetic-image integration test also checks that a tampered baseline
+fails verification:
+
+```bash
+python -m pytest -m integration tests/test_verify_cosplace.py
+```
+
 ## Prepare SF-XL Small Test V1
 
 **Small Test V1 is for pipeline verification only.** Its database differs
