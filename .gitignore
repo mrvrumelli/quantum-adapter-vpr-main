@@ -8,6 +8,10 @@ build/
 dist/
 cache/sf_xl/
 results/sf_xl/small/test_v1/baseline/
+# Keep generated runs local so reruns do not block branch switches.
+results/sf_xl/small/test_v1/classical_*/metrics.json
+results/sf_xl/small/test_v1/classical_*/adapter_info.json
+results/sf_xl/small/test_v1/classical_*/per_query.csv
 data/
 *.npz
 *.pth
