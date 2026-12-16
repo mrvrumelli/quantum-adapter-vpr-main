@@ -24,6 +24,7 @@ test = ["pytest==8.4.2"]
 cosplace-extract = "cosplace_vpr.cli:main"
 cosplace-prepare-sf-xl = "cosplace_vpr.prepare:main"
 cosplace-evaluate-baseline = "cosplace_vpr.evaluate:main"
+cosplace-evaluate-adapter = "cosplace_vpr.evaluate_adapter:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

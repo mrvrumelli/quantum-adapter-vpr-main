@@ -1,0 +1,117 @@
+{
+  "base_commit": "687b1bdaeeda43a9ea12fc521d720f963c5ebea9",
+  "metrics": {
+    "dataset": "SF-XL Small Test V1",
+    "prepared_manifest_sha256": "dda128fd9ccdb31db53c4d07179553357923c5982ab5e07b345f8df45a801097",
+    "model": {
+      "repository": "gmberton/CosPlace",
+      "revision": "52b56e95ea62245281281f3bafd7b9390d19a0fd",
+      "entrypoint": "get_trained_model",
+      "backbone": "ResNet18",
+      "dimension": 512,
+      "checkpoint_url": "https://github.com/gmberton/CosPlace/releases/download/v1.0/resnet18_512_cosplace.pth",
+      "checkpoint_sha256": "db09310a175e325fe25e7a460b41886ab9357b19c41d370a9ed3ed81bc9abf9f"
+    },
+    "database_count": 27191,
+    "query_count": 1000,
+    "positive_distance_m": 25.0,
+    "positive_pairs": 10473,
+    "recall_at_k": {
+      "1": {
+        "recall_percent": 67.7,
+        "successful_queries": 677,
+        "failed_queries": 323
+      },
+      "5": {
+        "recall_percent": 77.8,
+        "successful_queries": 778,
+        "failed_queries": 222
+      },
+      "10": {
+        "recall_percent": 81.8,
+        "successful_queries": 818,
+        "failed_queries": 182
+      },
+      "20": {
+        "recall_percent": 85.0,
+        "successful_queries": 850,
+        "failed_queries": 150
+      }
+    },
+    "mrr_at_20": 0.7233605245030167,
+    "queries_without_positives_count": 34,
+    "theoretical_max_recall_percent": 96.6,
+    "retrieval_time_seconds": 0.03584549995139241,
+    "index_build_seconds": 0.0034003329928964376,
+    "search_seconds": 0.032445166958495975,
+    "settings": {
+      "index": "faiss.IndexFlatL2",
+      "device": "cpu",
+      "faiss_omp_threads": 1,
+      "distance": "squared L2, ascending",
+      "exact": true,
+      "dtype": "float32",
+      "l2_normalized": true,
+      "requested_k": 20,
+      "returned_k": 20,
+      "recall_cutoffs": [
+        1,
+        5,
+        10,
+        20
+      ],
+      "denominator": "All queries, including those without positives",
+      "mrr_at_20": "Truncated mean reciprocal rank. Zero for no positive in the top 20.",
+      "index_base": 0,
+      "rank_base": 1
+    },
+    "software": {
+      "python": "3.11.9",
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "numpy": "2.2.6",
+      "torch": "2.8.0",
+      "faiss-cpu": "1.12.0"
+    },
+    "literature_reference_only": {
+      "dataset": "SF-XL Full Test V1",
+      "source": "CosPlace, CVPR 2022, Table 4",
+      "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Berton_Rethinking_Visual_Geo-Localization_for_Large-Scale_Applications_CVPR_2022_paper.pdf#page=7",
+      "dimension": 512,
+      "recall_percent": {
+        "1": 64.7,
+        "5": 73.3,
+        "10": 76.6
+      }
+    },
+    "adapter": "classical_global",
+    "alpha": 0.1
+  },
+  "adapter_info": {
+    "adapter_type": "classical_global",
+    "block_size": 512,
+    "block_count": 1,
+    "alpha": 0.1,
+    "trainable_parameters": 262656,
+    "initialization": "zeros",
+    "weights_all_zero": true,
+    "bias_all_zero": true,
+    "software": {
+      "python": "3.11.9",
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "numpy": "2.2.6",
+      "torch": "2.8.0",
+      "faiss-cpu": "1.12.0"
+    },
+    "baseline_equivalence": {
+      "max_abs_descriptor_difference": 2.9802322387695312e-08,
+      "identical_first_hit_ranks": true,
+      "different_top20_rows": 0,
+      "max_abs_squared_l2_difference": 8.344650268554688e-07
+    }
+  },
+  "comparison_to_m04": {
+    "identical_per_query_csv": true,
+    "identical_ordered_predictions": true,
+    "max_abs_squared_l2_difference": 8.344650268554688e-07
+  }
+}

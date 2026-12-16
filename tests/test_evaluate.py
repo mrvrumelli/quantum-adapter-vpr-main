@@ -6,8 +6,11 @@ import numpy as np
 import pytest
 import torch
 
+from cosplace_vpr.adapters import GlobalResidualAdapter
 from cosplace_vpr.cache import DescriptorCache, _settings
 from cosplace_vpr.evaluate import DEFAULT_PREPARED, evaluate_baseline, main
+from cosplace_vpr.evaluate_adapter import evaluate_adapter, main as adapter_main
+from cosplace_vpr.experiment import DEFAULT_OUTPUT as ADAPTER_OUTPUT
 from cosplace_vpr.extractor import CHECKPOINT_SHA256, sha256_file
 from cosplace_vpr.prepare import ARCHIVES, _summary, load_prepared
 from cosplace_vpr.sf_xl import GroundTruth
@@ -131,3 +134,72 @@ def test_complete_local_cache_repeatability(tmp_path):
     for k in (1, 5, 10, 20):
         hits = sum(np.isin(row[:k], truth.positives(i)).any() for i, row in enumerate(indices))
         assert first["recall_at_k"][str(k)]["successful_queries"] == hits
+
+
+def test_global_cli_uses_both_splits_and_preserves_baseline(prepared, tmp_path, monkeypatch):
+    baseline_dir = tmp_path / "m04"
+    baseline = evaluate_baseline(prepared, baseline_dir)
+    originals = {p: sha256_file(p) for d in (prepared, baseline_dir) for p in d.iterdir()}
+    out = tmp_path / "global"
+    calls = []
+    forward = GlobalResidualAdapter.forward
+
+    def observed(self, x, **kwargs):
+        assert not self.training and torch.is_inference_mode_enabled()
+        calls.append((self, len(x)))
+        return forward(self, x, **kwargs)
+
+    monkeypatch.setattr(GlobalResidualAdapter, "forward", observed)
+    adapter_main(["--alpha", "0.25", "--prepared-dir", str(prepared),
+                  "--output-dir", str(out), "--dump-diagnostics"])
+    assert calls[0][0] is calls[1][0]
+    assert [n for _, n in calls[:2]] == [3, 2]
+    assert ADAPTER_OUTPUT.as_posix() == "results/sf_xl/small/test_v1/classical_global"
+    metrics = json.loads((out / "metrics.json").read_text())
+    for key in ("recall_at_k", "mrr_at_20", "model", "settings", "prepared_manifest_sha256"):
+        assert metrics[key] == baseline[key]
+    assert (out / "per_query.csv").read_bytes() == (baseline_dir / "per_query.csv").read_bytes()
+    with (
+        np.load(out / "predictions.npz", allow_pickle=False) as adapted,
+        np.load(baseline_dir / "predictions.npz", allow_pickle=False) as original,
+    ):
+        for key in original.files:
+            np.testing.assert_array_equal(adapted[key], original[key])
+    info = json.loads((out / "adapter_info.json").read_text())
+    assert info["adapter_type"] == metrics["adapter"] == "classical_global"
+    assert info["block_count"] == 1 and info["block_size"] == 512
+    assert info["trainable_parameters"] == 262656 and info["alpha"] == 0.25
+    assert info["initialization"] == "zeros"
+    assert info["weights_all_zero"] and info["bias_all_zero"]
+    assert info["software"] == baseline["software"]
+    assert info["baseline_equivalence"]["identical_first_hit_ranks"]
+    with np.load(out / "diagnostics.npz", allow_pickle=False) as sample:
+        assert sample["adapted"].shape == (2, 512)
+        np.testing.assert_array_equal(sample["adapted"], sample["original"])
+        assert not np.any(sample["residual"])
+        assert set(sample.files) == {"original", "adapted", "pre_normalization", "residual"}
+    with pytest.raises(ValueError, match="separate output"):
+        evaluate_adapter(prepared_dir=prepared, output_dir=baseline_dir)
+    assert all(sha256_file(p) == digest for p, digest in originals.items())
+
+
+def test_adapter_rejects_nonidentity_before_publishing(prepared, tmp_path, monkeypatch):
+    out = tmp_path / "broken"
+    monkeypatch.setattr(GlobalResidualAdapter, "forward", lambda self, x: -x)
+    with pytest.raises(ValueError, match="changed the frozen descriptors"):
+        evaluate_adapter(prepared_dir=prepared, output_dir=out)
+    assert not out.exists()
+
+
+@pytest.mark.integration
+def test_global_matches_local_small_test_v1(tmp_path):
+    if not (DEFAULT_PREPARED / "manifest.json").exists():
+        pytest.skip("Local Small Test V1 descriptor caches unavailable")
+    reference = evaluate_baseline(output=tmp_path / "baseline")
+    out = tmp_path / "global"
+    metrics = evaluate_adapter(output_dir=out)
+    assert metrics["recall_at_k"] == reference["recall_at_k"]
+    assert metrics["mrr_at_20"] == reference["mrr_at_20"]
+    assert {p.name for p in out.iterdir()} == {
+        "adapter_info.json", "metrics.json", "predictions.npz", "per_query.csv",
+    }

@@ -22,6 +22,58 @@ new shells to reuse the same files. The first model load needs internet access
 for the pinned source, TorchVision's initial ResNet18 weights, and the SF-XL
 checkpoint. Subsequent loads can use the local Hub cache.
 
+## M06-A — Global classical residual adapter
+
+The `global` branch adds one [GlobalResidualAdapter](src/cosplace_vpr/adapters.py)
+to the frozen M05 baseline at `687b1bdaeeda43a9ea12fc521d720f963c5ebea9`.
+The [experiment configuration](src/cosplace_vpr/experiment.py) sets the
+defaults for this branch. Inputs and outputs have shape `(N, 512)`.
+
+A single `Linear(512, 512)` layer sees the whole descriptor. It computes
+`Δx = Wx + c`, followed by `x′ = L2_normalize(x + α Δx)`.
+The layer has **262,656 trainable parameters**, including its bias.
+Weights and biases start at zero. The default residual scale is `α = 0.1`.
+This preliminary architecture-matched baseline evaluates initialization only.
+Training is outside this milestone.
+
+### Run the global experiment
+
+After installation, run these commands from the project root with the
+[prepared Small Test V1 files](#prepared-files) available.
+
+```bash
+git switch global
+source .venv/bin/activate
+python -m cosplace_vpr.evaluate_adapter
+export TORCH_HOME="$PWD/.torch"
+python -m pytest -o addopts="" -q -rs
+```
+
+The installed command `cosplace-evaluate-adapter` runs the same evaluator.
+It applies one adapter to both cached splits on CPU. It also scores the
+untouched descriptors in memory using M04 retrieval. It stops before writing
+results if any descriptor coordinate changes by more than `1e-5` or any
+first correct rank through 20 changes. It never writes to the M04 result files.
+
+The [measured reference](results/sf_xl/small/test_v1/classical_global/reference.json)
+used 27,191 database descriptors and 1,000 queries, including the 34 with no
+positives. Every ordered top-20 index matched M04. Float32 normalization
+changed descriptor coordinates by at most `3e-8` and squared L2 distances
+by at most `8.35e-7`.
+
+| Run | R@1 | R@5 | R@10 | R@20 | MRR@20 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| M04 | 67.7% | 77.8% | 81.8% | 85.0% | 0.723361 |
+| Global at initialization | 67.7% | 77.8% | 81.8% | 85.0% | 0.723361 |
+
+Each run writes `metrics.json`, `adapter_info.json`, `predictions.npz` and
+`per_query.csv` to `results/sf_xl/small/test_v1/classical_global/`.
+These files stay local so repeated runs can coexist with the committed
+reference. Use `--prepared-dir`, `--output-dir` or `--alpha` to change the defaults.
+Add `--dump-diagnostics` to save the first database and query rows, their
+residuals and pre-normalization values,
+and the final outputs in `diagnostics.npz`.
+
 ## Evaluate the original CosPlace baseline
 
 If the four [prepared files](#prepared-files) already exist, run the following
