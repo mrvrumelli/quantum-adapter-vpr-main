@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1180" viewBox="0 0 1180 1180" role="img" aria-labelledby="title desc">
+<title id="title">SF-XL Small Validation and training curves at seed 42</title>
+<desc id="desc">The filled circles indicate the selected checkpoint on both validation charts. Training metrics start at epoch one.</desc>
+<rect width="1180" height="1180" fill="#F3F6FB"/>
+<g font-family="Inter, Helvetica, Arial, sans-serif" fill="#12263F" font-size="14">
+<text x="40" y="38" text-anchor="start" font-size="14" font-weight="700" fill="#435C79">COSPLACE   /   M08-A     •     SEED 42</text>
+<text x="40" y="77" text-anchor="start" font-size="30" font-weight="700" fill="#12263F">SF-XL Small training and validation</text>
+<text x="40" y="109" text-anchor="start" font-size="15" font-weight="400" fill="#425673">Dots mark the checkpoint selected by Recall@1 and then MRR@20. Dashed lines show epoch 0.</text>
+<line x1="765" y1="67" x2="793" y2="67" stroke="#1C52B5" stroke-width="4" />
+<text x="802" y="73" text-anchor="start" font-size="16" font-weight="600" fill="#1C52B5">Global</text>
+<line x1="894" y1="67" x2="922" y2="67" stroke="#BF481C" stroke-width="4" />
+<text x="931" y="73" text-anchor="start" font-size="16" font-weight="600" fill="#BF481C">Large</text>
+<line x1="1023" y1="67" x2="1051" y2="67" stroke="#00796B" stroke-width="4" />
+<text x="1060" y="73" text-anchor="start" font-size="16" font-weight="600" fill="#00796B">Small</text>
+<rect x="35" y="149" width="544" height="290" rx="13" fill="#FFFFFF" stroke="#D8E0EB"/>
+<text x="57" y="183" text-anchor="start" font-size="18" font-weight="600" fill="#12263F">Validation Recall@1  (%)</text>
+<line x1="119" y1="385.0" x2="549" y2="385.0" stroke="#DBE3EE" stroke-width="1" />
+<text x="107" y="390.0" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">90.50</text>
+<line x1="119" y1="340.25" x2="549" y2="340.25" stroke="#DBE3EE" stroke-width="1" />
+<text x="107" y="345.25" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">90.60</text>
+<line x1="119" y1="295.5" x2="549" y2="295.5" stroke="#DBE3EE" stroke-width="1" />
+<text x="107" y="300.5" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">90.70</text>
+<line x1="119" y1="250.75" x2="549" y2="250.75" stroke="#DBE3EE" stroke-width="1" />
+<text x="107" y="255.75" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">90.80</text>
+<line x1="119" y1="206.0" x2="549" y2="206.0" stroke="#DBE3EE" stroke-width="1" />
+<text x="107" y="211.0" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">90.90</text>
+<text x="119.0" y="407" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">0</text>
+<text x="180.43" y="407" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">2</text>
+<text x="241.86" y="407" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">4</text>
+<text x="303.29" y="407" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">6</text>
+<text x="364.71" y="407" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">8</text>
+<text x="426.14" y="407" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">10</text>
+<text x="487.57" y="407" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">12</text>
+<text x="549.0" y="407" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">14</text>
+<text x="334" y="428" text-anchor="middle" font-size="13" font-weight="500" fill="#50637A">Epoch</text>
+<line x1="119" y1="287.07" x2="549" y2="287.07" stroke="#7A8797" stroke-width="1.8" stroke-dasharray="6 5"/>
+<polyline points="119.0,287.07 149.71,242.13 180.43,287.07 211.14,320.78 241.86,354.49 272.57,343.26 303.29,371.35" fill="none" stroke="#1C52B5" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><title>Global</title></polyline>
+<polyline points="119.0,287.07 149.71,264.6 180.43,236.51 211.14,242.13 241.86,247.74 272.57,247.74 303.29,219.65 334.0,258.98 364.71,247.74 395.43,219.65 426.14,236.51 456.86,225.27 487.57,247.74 518.29,242.13 549.0,242.13" fill="none" stroke="#BF481C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><title>Large</title></polyline>
+<polyline points="119.0,287.07 149.71,275.84 180.43,270.22 211.14,247.74 241.86,242.13 272.57,230.89 303.29,253.36 334.0,242.13 364.71,253.36 395.43,253.36 426.14,253.36" fill="none" stroke="#00796B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><title>Small</title></polyline>
+<circle cx="149.71" cy="242.13" r="5.5" fill="#1C52B5" stroke="#FFFFFF" stroke-width="1.7"><title>Global epoch 1, 90.816965</title></circle>
+<circle cx="395.43" cy="219.65" r="5.5" fill="#BF481C" stroke="#FFFFFF" stroke-width="1.7"><title>Large epoch 9, 90.867009</title></circle>
+<circle cx="272.57" cy="230.89" r="5.5" fill="#00796B" stroke="#FFFFFF" stroke-width="1.7"><title>Small epoch 5, 90.841987</title></circle>
+<rect x="601" y="149" width="544" height="290" rx="13" fill="#FFFFFF" stroke="#D8E0EB"/>
+<text x="623" y="183" text-anchor="start" font-size="18" font-weight="600" fill="#12263F">Validation MRR@20</text>
+<line x1="685" y1="385.0" x2="1115" y2="385.0" stroke="#DBE3EE" stroke-width="1" />
+<text x="673" y="390.0" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">0.9281</text>
+<line x1="685" y1="340.25" x2="1115" y2="340.25" stroke="#DBE3EE" stroke-width="1" />
+<text x="673" y="345.25" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">0.9287</text>
+<line x1="685" y1="295.5" x2="1115" y2="295.5" stroke="#DBE3EE" stroke-width="1" />
+<text x="673" y="300.5" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">0.9293</text>
+<line x1="685" y1="250.75" x2="1115" y2="250.75" stroke="#DBE3EE" stroke-width="1" />
+<text x="673" y="255.75" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">0.9299</text>
+<line x1="685" y1="206.0" x2="1115" y2="206.0" stroke="#DBE3EE" stroke-width="1" />
+<text x="673" y="211.0" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">0.9305</text>
+<text x="685.0" y="407" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">0</text>
+<text x="746.43" y="407" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">2</text>
+<text x="807.86" y="407" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">4</text>
+<text x="869.29" y="407" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">6</text>
+<text x="930.71" y="407" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">8</text>
+<text x="992.14" y="407" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">10</text>
+<text x="1053.57" y="407" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">12</text>
+<text x="1115.0" y="407" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">14</text>
+<text x="900" y="428" text-anchor="middle" font-size="13" font-weight="500" fill="#50637A">Epoch</text>
+<line x1="685" y1="300.32" x2="1115" y2="300.32" stroke="#7A8797" stroke-width="1.8" stroke-dasharray="6 5"/>
+<polyline points="685.0,300.32 715.71,231.22 746.43,270.4 777.14,293.6 807.86,327.41 838.57,325.43 869.29,371.35" fill="none" stroke="#1C52B5" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><title>Global</title></polyline>
+<polyline points="685.0,300.32 715.71,267.27 746.43,226.2 777.14,238.74 807.86,245.7 838.57,249.3 869.29,234.37 900.0,247.97 930.71,238.96 961.43,219.65 992.14,229.6 1022.86,231.75 1053.57,253.22 1084.29,249.7 1115.0,255.81" fill="none" stroke="#BF481C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><title>Large</title></polyline>
+<polyline points="685.0,300.32 715.71,287.75 746.43,274.38 777.14,258.85 807.86,252.58 838.57,242.07 869.29,254.81 900.0,246.84 930.71,254.59 961.43,262.32 992.14,261.67" fill="none" stroke="#00796B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><title>Small</title></polyline>
+<circle cx="715.71" cy="231.22" r="5.5" fill="#1C52B5" stroke="#FFFFFF" stroke-width="1.7"><title>Global epoch 1, 0.930189</title></circle>
+<circle cx="961.43" cy="219.65" r="5.5" fill="#BF481C" stroke="#FFFFFF" stroke-width="1.7"><title>Large epoch 9, 0.930348</title></circle>
+<circle cx="838.57" cy="242.07" r="5.5" fill="#00796B" stroke="#FFFFFF" stroke-width="1.7"><title>Small epoch 5, 0.930039</title></circle>
+<rect x="35" y="475" width="544" height="290" rx="13" fill="#FFFFFF" stroke="#D8E0EB"/>
+<text x="57" y="509" text-anchor="start" font-size="18" font-weight="600" fill="#12263F">Mean triplet loss</text>
+<line x1="119" y1="711.0" x2="549" y2="711.0" stroke="#DBE3EE" stroke-width="1" />
+<text x="107" y="716.0" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">0.0060</text>
+<line x1="119" y1="666.25" x2="549" y2="666.25" stroke="#DBE3EE" stroke-width="1" />
+<text x="107" y="671.25" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">0.0081</text>
+<line x1="119" y1="621.5" x2="549" y2="621.5" stroke="#DBE3EE" stroke-width="1" />
+<text x="107" y="626.5" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">0.0101</text>
+<line x1="119" y1="576.75" x2="549" y2="576.75" stroke="#DBE3EE" stroke-width="1" />
+<text x="107" y="581.75" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">0.0122</text>
+<line x1="119" y1="532.0" x2="549" y2="532.0" stroke="#DBE3EE" stroke-width="1" />
+<text x="107" y="537.0" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">0.0143</text>
+<text x="119.0" y="733" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">0</text>
+<text x="180.43" y="733" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">2</text>
+<text x="241.86" y="733" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">4</text>
+<text x="303.29" y="733" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">6</text>
+<text x="364.71" y="733" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">8</text>
+<text x="426.14" y="733" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">10</text>
+<text x="487.57" y="733" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">12</text>
+<text x="549.0" y="733" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">14</text>
+<text x="334" y="754" text-anchor="middle" font-size="13" font-weight="500" fill="#50637A">Epoch</text>
+<polyline points="149.71,576.07 180.43,622.59 211.14,644.42 241.86,668.89 272.57,686.2 303.29,697.35" fill="none" stroke="#1C52B5" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><title>Global</title></polyline>
+<polyline points="149.71,551.99 180.43,563.64 211.14,563.8 241.86,575.34 272.57,581.72 303.29,583.25 334.0,588.39 364.71,590.88 395.43,594.58 426.14,596.57 456.86,600.08 487.57,601.38 518.29,601.29 549.0,604.84" fill="none" stroke="#BF481C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><title>Large</title></polyline>
+<polyline points="149.71,546.49 180.43,551.1 211.14,545.65 241.86,552.91 272.57,555.71 303.29,553.76 334.0,555.79 364.71,555.37 395.43,556.67 426.14,554.21" fill="none" stroke="#00796B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><title>Small</title></polyline>
+<rect x="601" y="475" width="544" height="290" rx="13" fill="#FFFFFF" stroke="#D8E0EB"/>
+<text x="623" y="509" text-anchor="start" font-size="18" font-weight="600" fill="#12263F">Active training triplets  (%)</text>
+<line x1="685" y1="711.0" x2="1115" y2="711.0" stroke="#DBE3EE" stroke-width="1" />
+<text x="673" y="716.0" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">12.0</text>
+<line x1="685" y1="666.25" x2="1115" y2="666.25" stroke="#DBE3EE" stroke-width="1" />
+<text x="673" y="671.25" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">15.2</text>
+<line x1="685" y1="621.5" x2="1115" y2="621.5" stroke="#DBE3EE" stroke-width="1" />
+<text x="673" y="626.5" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">18.4</text>
+<line x1="685" y1="576.75" x2="1115" y2="576.75" stroke="#DBE3EE" stroke-width="1" />
+<text x="673" y="581.75" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">21.7</text>
+<line x1="685" y1="532.0" x2="1115" y2="532.0" stroke="#DBE3EE" stroke-width="1" />
+<text x="673" y="537.0" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">24.9</text>
+<text x="685.0" y="733" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">0</text>
+<text x="746.43" y="733" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">2</text>
+<text x="807.86" y="733" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">4</text>
+<text x="869.29" y="733" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">6</text>
+<text x="930.71" y="733" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">8</text>
+<text x="992.14" y="733" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">10</text>
+<text x="1053.57" y="733" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">12</text>
+<text x="1115.0" y="733" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">14</text>
+<text x="900" y="754" text-anchor="middle" font-size="13" font-weight="500" fill="#50637A">Epoch</text>
+<polyline points="715.71,582.88 746.43,630.53 777.14,654.15 807.86,674.65 838.57,689.89 869.29,697.35" fill="none" stroke="#1C52B5" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><title>Global</title></polyline>
+<polyline points="715.71,553.9 746.43,568.21 777.14,574.29 807.86,583.79 838.57,589.1 869.29,592.44 900.0,602.13 930.71,602.66 961.43,607.02 992.14,609.65 1022.86,614.2 1053.57,614.2 1084.29,620.72 1115.0,625.71" fill="none" stroke="#BF481C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><title>Large</title></polyline>
+<polyline points="715.71,545.65 746.43,550.71 777.14,550.92 807.86,556.39 838.57,558.63 869.29,557.6 900.0,564.17 930.71,563.38 961.43,564.13 992.14,563.41" fill="none" stroke="#00796B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><title>Small</title></polyline>
+<rect x="35" y="801" width="544" height="290" rx="13" fill="#FFFFFF" stroke="#D8E0EB"/>
+<text x="57" y="835" text-anchor="start" font-size="18" font-weight="600" fill="#12263F">Mean scaled residual norm</text>
+<line x1="119" y1="1037.0" x2="549" y2="1037.0" stroke="#DBE3EE" stroke-width="1" />
+<text x="107" y="1042.0" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">0.00</text>
+<line x1="119" y1="992.25" x2="549" y2="992.25" stroke="#DBE3EE" stroke-width="1" />
+<text x="107" y="997.25" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">0.06</text>
+<line x1="119" y1="947.5" x2="549" y2="947.5" stroke="#DBE3EE" stroke-width="1" />
+<text x="107" y="952.5" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">0.12</text>
+<line x1="119" y1="902.75" x2="549" y2="902.75" stroke="#DBE3EE" stroke-width="1" />
+<text x="107" y="907.75" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">0.18</text>
+<line x1="119" y1="858.0" x2="549" y2="858.0" stroke="#DBE3EE" stroke-width="1" />
+<text x="107" y="863.0" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">0.24</text>
+<text x="119.0" y="1059" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">0</text>
+<text x="180.43" y="1059" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">2</text>
+<text x="241.86" y="1059" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">4</text>
+<text x="303.29" y="1059" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">6</text>
+<text x="364.71" y="1059" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">8</text>
+<text x="426.14" y="1059" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">10</text>
+<text x="487.57" y="1059" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">12</text>
+<text x="549.0" y="1059" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">14</text>
+<text x="334" y="1080" text-anchor="middle" font-size="13" font-weight="500" fill="#50637A">Epoch</text>
+<polyline points="119.0,1037.0 149.71,952.33 180.43,928.21 211.14,911.66 241.86,897.82 272.57,884.94 303.29,872.78" fill="none" stroke="#1C52B5" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><title>Global</title></polyline>
+<polyline points="119.0,1037.0 149.71,981.95 180.43,974.43 211.14,967.56 241.86,960.18 272.57,952.7 303.29,946.74 334.0,939.39 364.71,931.64 395.43,924.29 426.14,916.86 456.86,908.92 487.57,900.62 518.29,892.67 549.0,885.1" fill="none" stroke="#BF481C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><title>Large</title></polyline>
+<polyline points="119.0,1037.0 149.71,1003.97 180.43,1002.62 211.14,1000.18 241.86,996.14 272.57,993.05 303.29,991.02 334.0,985.09 364.71,982.02 395.43,978.23 426.14,975.37" fill="none" stroke="#00796B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><title>Small</title></polyline>
+<rect x="601" y="801" width="544" height="290" rx="13" fill="#FFFFFF" stroke="#D8E0EB"/>
+<text x="623" y="835" text-anchor="start" font-size="18" font-weight="600" fill="#12263F">Effective rank</text>
+<line x1="685" y1="1037.0" x2="1115" y2="1037.0" stroke="#DBE3EE" stroke-width="1" />
+<text x="673" y="1042.0" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">337.4</text>
+<line x1="685" y1="992.25" x2="1115" y2="992.25" stroke="#DBE3EE" stroke-width="1" />
+<text x="673" y="997.25" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">344.5</text>
+<line x1="685" y1="947.5" x2="1115" y2="947.5" stroke="#DBE3EE" stroke-width="1" />
+<text x="673" y="952.5" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">351.6</text>
+<line x1="685" y1="902.75" x2="1115" y2="902.75" stroke="#DBE3EE" stroke-width="1" />
+<text x="673" y="907.75" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">358.6</text>
+<line x1="685" y1="858.0" x2="1115" y2="858.0" stroke="#DBE3EE" stroke-width="1" />
+<text x="673" y="863.0" text-anchor="end" font-size="13" font-weight="400" fill="#50637A">365.7</text>
+<text x="685.0" y="1059" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">0</text>
+<text x="746.43" y="1059" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">2</text>
+<text x="807.86" y="1059" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">4</text>
+<text x="869.29" y="1059" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">6</text>
+<text x="930.71" y="1059" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">8</text>
+<text x="992.14" y="1059" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">10</text>
+<text x="1053.57" y="1059" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">12</text>
+<text x="1115.0" y="1059" text-anchor="middle" font-size="13" font-weight="400" fill="#50637A">14</text>
+<text x="900" y="1080" text-anchor="middle" font-size="13" font-weight="500" fill="#50637A">Epoch</text>
+<polyline points="685.0,871.65 715.71,886.54 746.43,911.54 777.14,940.05 807.86,968.13 838.57,996.11 869.29,1023.35" fill="none" stroke="#1C52B5" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><title>Global</title></polyline>
+<polyline points="685.0,871.65 715.71,873.83 746.43,877.85 777.14,883.53 807.86,889.9 838.57,897.09 869.29,904.57 900.0,912.63 930.71,922.07 961.43,931.82 992.14,942.78 1022.86,954.38 1053.57,966.61 1084.29,979.19 1115.0,992.14" fill="none" stroke="#BF481C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><title>Large</title></polyline>
+<polyline points="685.0,871.65 715.71,872.19 746.43,873.46 777.14,875.0 807.86,876.78 838.57,878.89 869.29,880.76 900.0,882.87 930.71,885.33 961.43,887.91 992.14,890.78" fill="none" stroke="#00796B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><title>Small</title></polyline>
+<text x="40" y="1140" text-anchor="start" font-size="14" font-weight="400" fill="#425673">Training starts at epoch 1. Residual norms and effective rank use the validation database. Each curve ends at its own stopping epoch.</text>
+</g>
+</svg>

@@ -1,0 +1,32 @@
+{
+  "random": {
+    "n": 59650,
+    "triplets_sha256": "b05bc366165696dd111345eaff249918a49328ef5ea1696c50d660d0fba1f375",
+    "anchor_positive_sha256": "d62f43e40be759260678e6cb4167f31b90c717612d0a144338d148234ac1a42a",
+    "mean_loss": 0.001801441911879649,
+    "positive_similarity": 0.694741628461526,
+    "negative_similarity": 0.01023553315482367,
+    "active_ratio": 0.018843252305113162,
+    "easy_ratio": 0.9811567476948868,
+    "semi_hard_ratio": 0.016999161777032694,
+    "hard_ratio": 0.0018440905280804694
+  },
+  "semi-hard": {
+    "n": 59650,
+    "triplets_sha256": "0ab374febaf55ce426e64e8a35a20232c0112e1a06ca74391e2c878e5efa3c35",
+    "anchor_positive_sha256": "d62f43e40be759260678e6cb4167f31b90c717612d0a144338d148234ac1a42a",
+    "mean_loss": 0.013718389974905478,
+    "positive_similarity": 0.694741628461526,
+    "negative_similarity": 0.09065679114471578,
+    "active_ratio": 0.24249790444258174,
+    "easy_ratio": 0.7575020955574183,
+    "semi_hard_ratio": 0.24068734283319365,
+    "hard_ratio": 0.0018105616093880973,
+    "pool_size": 128,
+    "available": 13557,
+    "availability_ratio": 0.22727577535624477,
+    "mean_candidates": 8.780637049455155,
+    "fallback_count": 46093,
+    "fallback_ratio": 0.7727242246437552
+  }
+}
