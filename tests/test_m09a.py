@@ -1,6 +1,7 @@
 """M09-A uses only cached vectors. Synthetic examples never update weights."""
 
 import csv
+from pathlib import Path
 from unittest.mock import Mock
 
 import numpy as np
