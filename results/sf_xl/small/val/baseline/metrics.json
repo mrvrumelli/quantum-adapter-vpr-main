@@ -1,0 +1,73 @@
+{
+  "dataset": "SF-XL Small Validation",
+  "prepared_manifest_sha256": "8c46c2af4b44c666d0c63c16980cf46bddf58969512c421c125453ea506b6ba2",
+  "model": {
+    "repository": "gmberton/CosPlace",
+    "revision": "52b56e95ea62245281281f3bafd7b9390d19a0fd",
+    "entrypoint": "get_trained_model",
+    "backbone": "ResNet18",
+    "dimension": 512,
+    "checkpoint_url": "https://github.com/gmberton/CosPlace/releases/download/v1.0/resnet18_512_cosplace.pth",
+    "checkpoint_sha256": "db09310a175e325fe25e7a460b41886ab9357b19c41d370a9ed3ed81bc9abf9f"
+  },
+  "database_count": 8015,
+  "query_count": 7993,
+  "positive_distance_m": 25.0,
+  "positive_pairs": 74326,
+  "recall_at_k": {
+    "1": {
+      "recall_percent": 90.71687726760916,
+      "successful_queries": 7251,
+      "failed_queries": 742
+    },
+    "5": {
+      "recall_percent": 95.77129988740148,
+      "successful_queries": 7655,
+      "failed_queries": 338
+    },
+    "10": {
+      "recall_percent": 96.7596647066183,
+      "successful_queries": 7734,
+      "failed_queries": 259
+    },
+    "20": {
+      "recall_percent": 97.67296384336294,
+      "successful_queries": 7807,
+      "failed_queries": 186
+    }
+  },
+  "mrr_at_20": 0.9292368818144081,
+  "queries_without_positives_count": 0,
+  "theoretical_max_recall_percent": 100.0,
+  "retrieval_time_seconds": 0.3997969999909401,
+  "index_build_seconds": 0.004731500055640936,
+  "search_seconds": 0.39506549993529916,
+  "settings": {
+    "index": "faiss.IndexFlatL2",
+    "device": "cpu",
+    "faiss_omp_threads": 1,
+    "distance": "squared L2, ascending",
+    "exact": true,
+    "dtype": "float32",
+    "l2_normalized": true,
+    "requested_k": 20,
+    "returned_k": 20,
+    "recall_cutoffs": [
+      1,
+      5,
+      10,
+      20
+    ],
+    "denominator": "All queries, including those without positives",
+    "mrr_at_20": "Truncated mean reciprocal rank. Zero for no positive in the top 20.",
+    "index_base": 0,
+    "rank_base": 1
+  },
+  "software": {
+    "python": "3.11.9",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "numpy": "2.2.6",
+    "torch": "2.8.0",
+    "faiss-cpu": "1.12.0"
+  }
+}

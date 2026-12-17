@@ -1,4 +1,4 @@
-"""SF-XL Small Test V1 path order, UTM coordinates and geographic positives."""
+"""SF-XL path order, UTM coordinates and geographic positives."""
 
 from dataclasses import dataclass
 from glob import escape, glob
@@ -32,6 +32,11 @@ class ImageSplit:
     paths: tuple[str, ...]
     utms: np.ndarray
     ordering: str
+
+    @property
+    def image_ids(self) -> tuple[str, ...]:
+        """SF-XL basenames identify individual views independently of the local root."""
+        return tuple(Path(path).name for path in self.paths)
 
     @classmethod
     def discover(cls, folder: Path) -> "ImageSplit":
@@ -96,7 +101,10 @@ class GroundTruth:
 
     @classmethod
     def build(cls, dataset: SmallTestV1) -> "GroundTruth":
-        db, queries = dataset.database, dataset.queries_v1
+        return cls.from_splits(dataset.database, dataset.queries_v1)
+
+    @classmethod
+    def from_splits(cls, db: ImageSplit, queries: ImageSplit) -> "GroundTruth":
         # Same Euclidean radius query as CosPlace TestDataset, in float64 UTM.
         neighbors = NearestNeighbors(n_jobs=-1).fit(db.utms)
         rows = neighbors.radius_neighbors(queries.utms, radius=RADIUS_M, return_distance=False)
@@ -123,7 +131,8 @@ class GroundTruth:
             (self.database_paths, self.database_utms),
             (self.query_paths, self.query_utms),
         ):
-            if not paths or not np.array_equal(utms, [parse_utm(path) for path in paths]):
+            if (not paths or utms.dtype != np.float64
+                    or not np.array_equal(utms, [parse_utm(path) for path in paths])):
                 raise ValueError("UTM coordinates do not match image paths in row order")
 
     @property
@@ -140,7 +149,11 @@ class GroundTruth:
         if self.database_paths != database.paths or self.query_paths != queries_v1.paths:
             raise ValueError("Descriptor row order does not match ground truth paths")
 
-    def save(self, path: str | Path) -> None:
+    def save(self, path: str | Path, *, include_ids: bool = False) -> None:
+        ids = {}
+        if include_ids:
+            ids["database_ids"] = [Path(p).name for p in self.database_paths]
+            ids["query_ids"] = [Path(p).name for p in self.query_paths]
         np.savez_compressed(
             path,
             threshold_m=RADIUS_M,
@@ -151,6 +164,7 @@ class GroundTruth:
             indptr=self.indptr,
             indices=self.indices,
             queries_without_positives=self.queries_without_positives,
+            **ids,
         )
 
     @classmethod

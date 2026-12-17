@@ -13,6 +13,7 @@ dependencies = [
     "numpy==2.2.6",
     "Pillow==12.1.1",
     "scikit-learn==1.7.2",
+    "scipy==1.16.3",
     "torch==2.8.0",
     "torchvision==0.23.0",
 ]
@@ -23,6 +24,11 @@ test = ["pytest==8.4.2"]
 [project.scripts]
 cosplace-extract = "cosplace_vpr.cli:main"
 cosplace-prepare-sf-xl = "cosplace_vpr.prepare:main"
+cosplace-prepare-train = "cosplace_vpr.data_cli:prepare_train_main"
+cosplace-prepare-val = "cosplace_vpr.data_cli:prepare_val_main"
+cosplace-evaluate-val = "cosplace_vpr.data_cli:evaluate_val_main"
+cosplace-inspect-train = "cosplace_vpr.data_cli:inspect_train_main"
+cosplace-audit-splits = "cosplace_vpr.data_cli:audit_main"
 cosplace-evaluate-baseline = "cosplace_vpr.evaluate:main"
 cosplace-evaluate-adapter = "cosplace_vpr.evaluate_adapter:main"
 
