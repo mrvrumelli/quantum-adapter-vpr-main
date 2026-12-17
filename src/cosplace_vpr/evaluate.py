@@ -1,4 +1,4 @@
-"""Shared Small Test V1 evaluation and the original frozen CosPlace baseline."""
+"""Exact SF-XL retrieval, metrics and frozen CosPlace baseline evaluation."""
 
 import argparse
 import csv
@@ -93,6 +93,7 @@ class EvaluationData:
     truth: GroundTruth
     manifest_hash: str
     model: dict
+    dataset: str = DATASET
 
 
 def load_evaluation_data(prepared: str | Path = DEFAULT_PREPARED) -> EvaluationData:
@@ -115,7 +116,7 @@ def evaluate_descriptors(data: EvaluationData) -> tuple[dict, Predictions, Score
     predictions = search_top20(data.database, data.queries)
     scores = score_predictions(predictions.database_indices, truth)
     metrics = {
-        "dataset": DATASET,
+        "dataset": data.dataset,
         "prepared_manifest_sha256": data.manifest_hash,
         "model": data.model,
         "database_count": len(truth.database_paths),
@@ -149,14 +150,15 @@ def evaluate_descriptors(data: EvaluationData) -> tuple[dict, Predictions, Score
             "torch": str(torch.__version__),
             "faiss-cpu": version("faiss-cpu"),
         },
-        "literature_reference_only": {
+    }
+    if data.dataset == DATASET:
+        metrics["literature_reference_only"] = {
             "dataset": "SF-XL Full Test V1",
             "source": "CosPlace, CVPR 2022, Table 4",
             "url": PAPER,
             "dimension": 512,
             "recall_percent": {"1": 64.7, "5": 73.3, "10": 76.6},
-        },
-    }
+        }
     return metrics, predictions, scores
 
 
@@ -171,7 +173,7 @@ def evaluate_baseline(
 
 
 def print_summary(metrics: dict, output: Path) -> None:
-    print(f"{DATASET} | CosPlace ResNet18-512 | FAISS CPU IndexFlatL2")
+    print(f"{metrics['dataset']} | CosPlace ResNet18-512 | FAISS CPU IndexFlatL2")
     print(f"Database {metrics['database_count']:,} | Queries {metrics['query_count']:,} | "
           f"Without positives {metrics['queries_without_positives_count']:,}\n")
     print(f"{'Metric':<12}{'Recall':>9}{'Successful':>13}{'Failed':>9}")
