@@ -1,0 +1,125 @@
+{
+  "global": {
+    "core": "GlobalQuantumCore",
+    "config": {
+      "num_qubits": 9,
+      "num_layers": 3,
+      "seed": 42,
+      "init_std": 0.01,
+      "chunk_size": null
+    },
+    "parameter_shape": [
+      3,
+      9,
+      3
+    ],
+    "synthetic": {
+      "max_unit_norm_error": 2.220446049250313e-16,
+      "zero_blocks": 0,
+      "state_shape": [
+        2,
+        1,
+        512
+      ]
+    },
+    "training_subset": {
+      "max_unit_norm_error": 6.661338147750939e-16,
+      "zero_blocks": 0,
+      "state_shape": [
+        4,
+        1,
+        512
+      ]
+    },
+    "projected_jacobian": {
+      "projections": 162,
+      "relative_threshold": 1e-10,
+      "rank": 77,
+      "largest": 19.492892677512213,
+      "smallest_retained": 6.669691563609741e-06,
+      "largest_discarded": 7.592915035354377e-15
+    }
+  },
+  "large": {
+    "core": "LargeQuantumCore",
+    "config": {
+      "num_qubits": 7,
+      "num_layers": 3,
+      "seed": 42,
+      "init_std": 0.01,
+      "chunk_size": null
+    },
+    "parameter_shape": [
+      3,
+      7,
+      3
+    ],
+    "synthetic": {
+      "max_unit_norm_error": 4.440892098500626e-16,
+      "zero_blocks": 0,
+      "state_shape": [
+        2,
+        4,
+        128
+      ]
+    },
+    "training_subset": {
+      "max_unit_norm_error": 4.440892098500626e-16,
+      "zero_blocks": 0,
+      "state_shape": [
+        4,
+        4,
+        128
+      ]
+    },
+    "projected_jacobian": {
+      "projections": 126,
+      "relative_threshold": 1e-10,
+      "rank": 59,
+      "largest": 33.139758810823714,
+      "smallest_retained": 0.0006340193863642764,
+      "largest_discarded": 1.3835705593031728e-14
+    }
+  },
+  "small": {
+    "core": "SmallQuantumCore",
+    "config": {
+      "num_qubits": 5,
+      "num_layers": 3,
+      "seed": 42,
+      "init_std": 0.01,
+      "chunk_size": null
+    },
+    "parameter_shape": [
+      3,
+      5,
+      3
+    ],
+    "synthetic": {
+      "max_unit_norm_error": 4.440892098500626e-16,
+      "zero_blocks": 0,
+      "state_shape": [
+        2,
+        16,
+        32
+      ]
+    },
+    "training_subset": {
+      "max_unit_norm_error": 4.440892098500626e-16,
+      "zero_blocks": 0,
+      "state_shape": [
+        4,
+        16,
+        32
+      ]
+    },
+    "projected_jacobian": {
+      "projections": 90,
+      "relative_threshold": 1e-10,
+      "rank": 41,
+      "largest": 54.1462589433155,
+      "smallest_retained": 0.0005838881907433221,
+      "largest_discarded": 2.202787756518605e-14
+    }
+  }
+}
