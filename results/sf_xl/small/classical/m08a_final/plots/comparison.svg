@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="450" viewBox="0 0 1240 450" role="img" aria-labelledby="title caption">
+<title id="title">Selected checkpoints · SF-XL Small Validation</title><desc id="caption">Dashed lines mark frozen performance. Rings mark tied scores. Error bars show one sample SD across three seeds.</desc>
+<rect width="1240" height="450" fill="#FCFDFE"/>
+<g font-family="Inter, Helvetica, Arial, sans-serif">
+<text x="37.00" y="45.00" font-size="26" fill="#162A46" text-anchor="start" font-weight="700">Selected checkpoints · SF-XL Small Validation</text>
+<text x="37.00" y="77.00" font-size="15" fill="#465F7B" text-anchor="start" font-weight="400">Dashed lines mark frozen performance. Rings mark tied scores. Error bars show one sample SD across three seeds.</text>
+<line x1="840.00" y1="36.00" x2="863.00" y2="36.00" stroke="#2855B6" stroke-width="3"/>
+<text x="871.00" y="42.00" font-size="15" fill="#2855B6" text-anchor="start" font-weight="600">Global</text>
+<line x1="966.00" y1="36.00" x2="989.00" y2="36.00" stroke="#C34D19" stroke-width="3"/>
+<text x="997.00" y="42.00" font-size="15" fill="#C34D19" text-anchor="start" font-weight="600">Large</text>
+<line x1="1092.00" y1="36.00" x2="1115.00" y2="36.00" stroke="#007769" stroke-width="3"/>
+<text x="1123.00" y="42.00" font-size="15" fill="#007769" text-anchor="start" font-weight="600">Small</text>
+<text x="249.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Recall@1 (%)</text>
+<text x="249.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Training seed</text>
+<text x="87.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">90.699</text>
+<line x1="97.00" y1="370.00" x2="401.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">90.745</text>
+<line x1="97.00" y1="312.50" x2="401.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">90.792</text>
+<line x1="97.00" y1="255.00" x2="401.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">90.838</text>
+<line x1="97.00" y1="197.50" x2="401.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">90.885</text>
+<line x1="97.00" y1="140.00" x2="401.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="97.00" y1="347.74" x2="401.00" y2="347.74" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="640.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Recall@1 gain (pp)</text>
+<text x="640.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Mean and sample SD</text>
+<text x="478.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-0.018</text>
+<line x1="488.00" y1="370.00" x2="792.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.028</text>
+<line x1="488.00" y1="312.50" x2="792.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.074</text>
+<line x1="488.00" y1="255.00" x2="792.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.120</text>
+<line x1="488.00" y1="197.50" x2="792.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.166</text>
+<line x1="488.00" y1="140.00" x2="792.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="488.00" y1="347.74" x2="792.00" y2="347.74" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="1031.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Recall@1 gain (pp)</text>
+<text x="1031.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Trainable parameters · log scale</text>
+<text x="869.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-0.018</text>
+<line x1="879.00" y1="370.00" x2="1183.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.028</text>
+<line x1="879.00" y1="312.50" x2="1183.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.074</text>
+<line x1="879.00" y1="255.00" x2="1183.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.120</text>
+<line x1="879.00" y1="197.50" x2="1183.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.166</text>
+<line x1="879.00" y1="140.00" x2="1183.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="879.00" y1="347.74" x2="1183.00" y2="347.74" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="913.10" y="395.00" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">1k</text>
+<text x="1010.54" y="395.00" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">10k</text>
+<text x="1107.97" y="395.00" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">100k</text>
+<text x="1154.46" y="395.00" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">300k</text>
+<text x="131.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">42</text>
+<circle cx="131" cy="224.09" r="7.0" fill="#2855B6" stroke="white"><title>global, 42, 90.816965</title></circle>
+<text x="249.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">123</text>
+<line x1="131.00" y1="224.09" x2="249.00" y2="162.26" stroke="#2855B6" stroke-width="2"/>
+<circle cx="249" cy="162.26" r="7.0" fill="#2855B6" stroke="white"><title>global, 123, 90.867009</title></circle>
+<text x="367.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">456</text>
+<line x1="249.00" y1="162.26" x2="367.00" y2="239.54" stroke="#2855B6" stroke-width="2"/>
+<circle cx="367" cy="239.54" r="7.0" fill="#2855B6" stroke="white"><title>global, 456, 90.804454</title></circle>
+<text x="536.00" y="395.00" font-size="14" fill="#2855B6" text-anchor="middle" font-weight="600">Global</text>
+<line x1="536.00" y1="248.37" x2="536.00" y2="165.62" stroke="#2855B6" stroke-width="2.5"/>
+<line x1="526.00" y1="248.37" x2="546.00" y2="248.37" stroke="#2855B6" stroke-width="2.5"/>
+<line x1="526.00" y1="165.62" x2="546.00" y2="165.62" stroke="#2855B6" stroke-width="2.5"/>
+<circle cx="536.00" cy="207.00" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global</title></circle>
+<text x="536.00" y="155.62" font-size="13" fill="#2855B6" text-anchor="middle" font-weight="600">+0.113</text>
+<circle cx="1148.84" cy="207.00" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global, 262,656 parameters, +0.11260 pp</title></circle>
+<text x="1148.84" y="191.00" font-size="14" fill="#2855B6" text-anchor="middle" font-weight="600">Global</text>
+<circle cx="131" cy="162.26" r="5.2" fill="#C34D19" stroke="white"><title>large, 42, 90.867009</title></circle>
+<line x1="131.00" y1="162.26" x2="249.00" y2="208.63" stroke="#C34D19" stroke-width="2"/>
+<circle cx="249" cy="208.63" r="5.2" fill="#C34D19" stroke="white"><title>large, 123, 90.829476</title></circle>
+<line x1="249.00" y1="208.63" x2="367.00" y2="239.54" stroke="#C34D19" stroke-width="2"/>
+<circle cx="367" cy="239.54" r="5.2" fill="#C34D19" stroke="white"><title>large, 456, 90.804454</title></circle>
+<text x="640.00" y="395.00" font-size="14" fill="#C34D19" text-anchor="middle" font-weight="600">Large</text>
+<line x1="640.00" y1="241.14" x2="640.00" y2="162.43" stroke="#C34D19" stroke-width="2.5"/>
+<line x1="630.00" y1="241.14" x2="650.00" y2="241.14" stroke="#C34D19" stroke-width="2.5"/>
+<line x1="630.00" y1="162.43" x2="650.00" y2="162.43" stroke="#C34D19" stroke-width="2.5"/>
+<circle cx="640.00" cy="201.78" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large</title></circle>
+<text x="640.00" y="152.43" font-size="13" fill="#C34D19" text-anchor="middle" font-weight="600">+0.117</text>
+<circle cx="1031.76" cy="201.78" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large, 16,512 parameters, +0.11677 pp</title></circle>
+<text x="1031.76" y="185.78" font-size="14" fill="#C34D19" text-anchor="middle" font-weight="600">Large</text>
+<circle cx="131" cy="193.17" r="3.4" fill="#007769" stroke="white"><title>small, 42, 90.841987</title></circle>
+<line x1="131.00" y1="193.17" x2="249.00" y2="162.26" stroke="#007769" stroke-width="2"/>
+<circle cx="249" cy="162.26" r="3.4" fill="#007769" stroke="white"><title>small, 123, 90.867009</title></circle>
+<line x1="249.00" y1="162.26" x2="367.00" y2="208.63" stroke="#007769" stroke-width="2"/>
+<circle cx="367" cy="208.63" r="3.4" fill="#007769" stroke="white"><title>small, 456, 90.829476</title></circle>
+<text x="744.00" y="395.00" font-size="14" fill="#007769" text-anchor="middle" font-weight="600">Small</text>
+<line x1="744.00" y1="210.03" x2="744.00" y2="162.26" stroke="#007769" stroke-width="2.5"/>
+<line x1="734.00" y1="210.03" x2="754.00" y2="210.03" stroke="#007769" stroke-width="2.5"/>
+<line x1="734.00" y1="162.26" x2="754.00" y2="162.26" stroke="#007769" stroke-width="2.5"/>
+<circle cx="744.00" cy="186.15" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small</title></circle>
+<text x="744.00" y="152.26" font-size="13" fill="#007769" text-anchor="middle" font-weight="600">+0.129</text>
+<circle cx="915.41" cy="186.15" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small, 1,056 parameters, +0.12928 pp</title></circle>
+<text x="915.41" y="170.15" font-size="14" fill="#007769" text-anchor="middle" font-weight="600">Small</text>
+</g>
+</svg>
