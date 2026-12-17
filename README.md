@@ -469,6 +469,10 @@ otherwise. No SF-XL download is needed to run the tests.
 
 ## M08-A — Train a classical adapter from M07 caches
 
+See the [seed 42 comparison](results/sf_xl/small/classical/m08a/README.md)
+for measured validation scores, learning curves, diagnostics, checkpoint
+hashes and commands to repeat each experiment.
+
 The shared trainer accepts a zero-initialized adapter. Each experiment branch
 provides its own `cosplace_vpr.train_adapter` entry point. Use the existing
 environment and verified `cache/sf_xl/small/{train,val}` directories. No images,
