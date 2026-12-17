@@ -20,6 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest==8.4.2"]
+quantum = ["PennyLane==0.43.1", "gast==0.6.0"]
 
 [project.scripts]
 cosplace-extract = "cosplace_vpr.cli:main"

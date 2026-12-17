@@ -592,3 +592,88 @@ geography with training locations and the Small and Full benchmarks differ.
 See the [measured evaluation](results/sf_xl/small/classical/m09a/README.md)
 for individual checkpoints, geographic groups, uncertainty, diagnostics,
 inference timings and [reproduction commands](results/sf_xl/small/classical/m09a/README.md#reproduction).
+
+## M06-B.1 — Quantum simulator cores
+
+**Incomplete until readout is designed.** This milestone ends at the simulator
+state. It produces no corrected descriptor. The classical adapters, weights and
+reports remain independent of these modules.
+
+Install the CPU reference environment from the project root using Python 3.11.
+The quantum pins extend the unchanged classical requirements. PennyLane 0.43.1
+imports `gast` during startup, so it is pinned explicitly. These commands do
+not require imagery, model weights, a GPU or a quantum device.
+
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements-quantum.txt
+python -m pip check
+python -m pytest -q -rs -k test_quantum
+```
+
+[Shared implementation](src/cosplace_vpr/quantum.py) uses PyTorch 2.8.0 and
+PennyLane `default.qubit` with the Torch interface, analytic backpropagation
+and no shots. Only CPU execution is supported here. The optional
+`quantum` package extra installs the direct dependencies. Use the requirements
+file for the full pinned environment.
+
+```python
+import torch
+from cosplace_vpr.quantum import QuantumConfig, QuantumCore
+
+config = QuantumConfig(num_qubits=7, num_layers=3, seed=42, init_std=0.01,
+                       chunk_size=5)
+core = QuantumCore(config)
+x = torch.nn.functional.normalize(torch.randn(2, 512), dim=1)
+out = core(x)
+assert out.states.shape == (2, 4, 128)
+assert torch.equal(out.original_descriptors, x)
+```
+
+Each experiment branch supplies its own class in `cosplace_vpr.quantum_core`.
+For a batch of size B the input is a real floating-point CPU tensor of shape
+`(B, 512)`. Blocks are consecutive slices in original order.
+
+| Branch | Core | Qubits | State and original block shape | Default angles |
+| --- | --- | ---: | --- | ---: |
+| global | GlobalQuantumCore | 9 | (B, 1, 512) | 81 |
+| large | LargeQuantumCore | 7 | (B, 4, 128) | 63 |
+| small | SmallQuantumCore | 5 | (B, 16, 32) | 45 |
+
+### State and parameter conventions
+
+* `original_blocks` is a view of the input. Treat both as read-only.
+  `block_norms`, `valid_block_mask` and its complement `zero_block_mask` have
+  shape (B, blocks). Norms and amplitudes use float64. Each nonzero block b
+  becomes b / ‖b‖₂ with its signs intact. Scaling by the largest magnitude
+  before computing the norm avoids underflow for tiny nonzero inputs.
+  There is no epsilon cutoff. Only exact zeros receive a |0…0⟩ placeholder
+  and retain norm zero. The same circuit evolves these placeholders.
+* `StatePrep` directly initializes ideal simulator memory with the normalized
+  vector. Index i maps to its n-bit binary representation in wire order
+  0 through n−1, most significant bit first. Physical amplitude preparation
+  would require a separate implementation and carries additional cost.
+* Each layer applies RY to all wires in increasing order, then RZ to all,
+  then RY to all. CNOTs follow sequentially from (0, 1) to (n−2, n−1).
+  There is no wraparound. Zero angles leave the CNOTs in place.
+* One float64 `theta[layer, wire, rotation]` is shared across every block
+  and batch item. A local seeded generator initializes independent normal
+  angles with mean zero and configurable standard deviation. The state dict
+  contains `theta` and a separate gradient-free `_initial_theta` buffer.
+  `initial_theta` returns a defensive copy. Restore with the same configuration.
+  Only the trainable angles participate in simulation.
+* For depth L and n qubits, there are 3Ln angles, 3Ln rotations and L(n−1)
+  CNOTs per application, excluding state preparation. Gate totals scale with
+  block count. The parameter count stays fixed. Optional `chunk_size` limits
+  the blocks broadcast per simulator call. Autograd retains the graphs of
+  all chunks until backward, so this does not cap total process memory.
+* `states` contains differentiable complex128 amplitudes for internal
+  verification. A hardware measurement cannot directly return this tensor.
+  No readout, residual rule or identity-preservation claim is implied.
+
+The tests use explicit three-qubit matrices and diagnostic scalar functions
+of real and imaginary state components. M07 compatibility checks stream just
+rows 0–3 from the training archive and skip if it is absent. To run the
+diagnostics and CPU benchmark on an experiment branch, execute
+`python -m scripts.m06b1 "$(git branch --show-current)"` from the project root.
+The diagnostic requires the existing M07 training cache.
