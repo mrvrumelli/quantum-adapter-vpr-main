@@ -731,3 +731,23 @@ rows 0–3 from the training archive and skip if it is absent. To run the
 diagnostics and CPU benchmark on an experiment branch, execute
 `python -m scripts.m06b1 "$(git branch --show-current)"` from the project root.
 The diagnostic requires the existing M07 training cache.
+
+## M06-B.1 — Small quantum core
+
+This branch adds [SmallQuantumCore](src/cosplace_vpr/quantum_core.py) alongside
+the unchanged [SmallResidualAdapter](src/cosplace_vpr/adapters.py).
+The descriptor splits into 16 consecutive 32-D blocks. All blocks use
+the same 5-qubit circuit and the same angles.
+At depth three, the single parameter tensor has shape `(3, 5, 3)`
+and contains 45 angles. Each application uses 45 rotations and 12 CNOTs.
+Each descriptor uses 720 rotations and 192 CNOTs, excluding amplitude preparation.
+The simulator stops at the state. Readout remains open.
+
+```python
+import torch
+from cosplace_vpr.quantum_core import SmallQuantumCore
+
+core = SmallQuantumCore(num_layers=3, seed=42, init_std=0.01)
+batch = torch.nn.functional.normalize(torch.randn(2, 512), dim=1)
+assert core(batch).states.shape == (2, 16, 32)
+```
