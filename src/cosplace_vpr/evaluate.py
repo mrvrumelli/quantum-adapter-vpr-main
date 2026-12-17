@@ -1,9 +1,11 @@
-"""Evaluate the original CosPlace baseline using only the prepared Small Test V1 files."""
+"""Exact SF-XL retrieval, metrics and frozen CosPlace baseline evaluation."""
 
 import argparse
 import csv
 import json
 import platform
+from collections.abc import Callable
+from dataclasses import dataclass
 from importlib.metadata import version
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -45,8 +47,9 @@ def _validate_model(database: DescriptorCache, queries: DescriptorCache) -> dict
     return identity
 
 
-def _write_results(
-    output: Path, metrics: dict, predictions: Predictions, scores: Scores, truth: GroundTruth
+def write_results(
+    output: Path, metrics: dict, predictions: Predictions, scores: Scores, truth: GroundTruth,
+    *, write_extra: Callable[[Path], None] | None = None,
 ) -> None:
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output) as temp:
@@ -75,29 +78,49 @@ def _write_results(
         (staged / "metrics.json").write_text(
             json.dumps(metrics, indent=2, allow_nan=False) + "\n", encoding="utf-8"
         )
-        for name in ("predictions.npz", "per_query.csv", "metrics.json"):
-            (staged / name).replace(output / name)
+        if write_extra is not None:
+            write_extra(staged)
+        for path in staged.iterdir():
+            if path.name != "metrics.json":
+                path.replace(output / path.name)
+        (staged / "metrics.json").replace(output / "metrics.json")
 
 
-def evaluate_baseline(
-    prepared: str | Path = DEFAULT_PREPARED, output: str | Path = DEFAULT_OUTPUT
-) -> dict:
-    """Validate cache integrity and alignment, then evaluate every query on CPU."""
+@dataclass(frozen=True)
+class EvaluationData:
+    database: torch.Tensor
+    queries: torch.Tensor
+    truth: GroundTruth
+    manifest_hash: str
+    model: dict
+    dataset: str = DATASET
+
+
+def load_evaluation_data(prepared: str | Path = DEFAULT_PREPARED) -> EvaluationData:
+    """Verify the prepared files, row alignment and frozen model identity."""
     prepared = Path(prepared).expanduser()
     manifest_path = prepared / "manifest.json"
     manifest_hash = extractor.sha256_file(manifest_path)
     database, queries, truth = load_prepared(prepared)
     if extractor.sha256_file(manifest_path) != manifest_hash:
         raise ValueError("The prepared manifest changed during loading")
-    model = _validate_model(database, queries)
-    predictions = search_top20(database.descriptors, queries.descriptors)
+    return EvaluationData(
+        database.descriptors, queries.descriptors, truth, manifest_hash,
+        _validate_model(database, queries),
+    )
+
+
+def evaluate_descriptors(data: EvaluationData) -> tuple[dict, Predictions, Scores]:
+    """Run the M04 search and scoring protocol on two aligned descriptor matrices."""
+    truth = data.truth
+    predictions = search_top20(data.database, data.queries)
     scores = score_predictions(predictions.database_indices, truth)
     metrics = {
-        "dataset": DATASET,
-        "prepared_manifest_sha256": manifest_hash,
-        "model": model,
-        "database_count": len(database.paths),
-        "query_count": len(queries.paths),
+        "dataset": data.dataset,
+        "prepared_manifest_sha256": data.manifest_hash,
+        "model": data.model,
+        "database_count": len(truth.database_paths),
+        "query_count": len(truth.query_paths),
         "positive_distance_m": RADIUS_M,
         "positive_pairs": len(truth.indices),
         **scores.summary(),
@@ -127,16 +150,40 @@ def evaluate_baseline(
             "torch": str(torch.__version__),
             "faiss-cpu": version("faiss-cpu"),
         },
-        "literature_reference_only": {
+    }
+    if data.dataset == DATASET:
+        metrics["literature_reference_only"] = {
             "dataset": "SF-XL Full Test V1",
             "source": "CosPlace, CVPR 2022, Table 4",
             "url": PAPER,
             "dimension": 512,
             "recall_percent": {"1": 64.7, "5": 73.3, "10": 76.6},
-        },
-    }
-    _write_results(Path(output).expanduser(), metrics, predictions, scores, truth)
+        }
+    return metrics, predictions, scores
+
+
+def evaluate_baseline(
+    prepared: str | Path = DEFAULT_PREPARED, output: str | Path = DEFAULT_OUTPUT
+) -> dict:
+    """Validate cache integrity and alignment, then evaluate every query on CPU."""
+    data = load_evaluation_data(prepared)
+    metrics, predictions, scores = evaluate_descriptors(data)
+    write_results(Path(output).expanduser(), metrics, predictions, scores, data.truth)
     return metrics
+
+
+def print_summary(metrics: dict, output: Path) -> None:
+    print(f"{metrics['dataset']} | CosPlace ResNet18-512 | FAISS CPU IndexFlatL2")
+    print(f"Database {metrics['database_count']:,} | Queries {metrics['query_count']:,} | "
+          f"Without positives {metrics['queries_without_positives_count']:,}\n")
+    print(f"{'Metric':<12}{'Recall':>9}{'Successful':>13}{'Failed':>9}")
+    for k, row in metrics["recall_at_k"].items():
+        print(f"{'Recall@' + k:<12}{row['recall_percent']:>8.2f}%"
+              f"{row['successful_queries']:>13,}{row['failed_queries']:>9,}")
+    print(f"\nMRR@20 (truncated mean reciprocal rank)  {metrics['mrr_at_20']:.6f}")
+    print(f"Theoretical maximum recall  {metrics['theoretical_max_recall_percent']:.2f}%")
+    print(f"Retrieval (index build + search)  {metrics['retrieval_time_seconds']:.6f} s")
+    print(f"Results saved in {output}")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -150,18 +197,7 @@ def main(argv: list[str] | None = None) -> None:
         metrics = evaluate_baseline(args.prepared, args.output)
     except (ImportError, OSError, RuntimeError, ValueError, KeyError, BadZipFile) as exc:
         parser.error(str(exc))
-
-    print(f"{DATASET} | CosPlace ResNet18-512 | FAISS CPU IndexFlatL2")
-    print(f"Database {metrics['database_count']:,} | Queries {metrics['query_count']:,} | "
-          f"Without positives {metrics['queries_without_positives_count']:,}\n")
-    print(f"{'Metric':<12}{'Recall':>9}{'Successful':>13}{'Failed':>9}")
-    for k, row in metrics["recall_at_k"].items():
-        print(f"{'Recall@' + k:<12}{row['recall_percent']:>8.2f}%"
-              f"{row['successful_queries']:>13,}{row['failed_queries']:>9,}")
-    print(f"\nMRR@20 (truncated mean reciprocal rank)  {metrics['mrr_at_20']:.6f}")
-    print(f"Theoretical maximum recall  {metrics['theoretical_max_recall_percent']:.2f}%")
-    print(f"Retrieval (index build + search)  {metrics['retrieval_time_seconds']:.6f} s")
-    print(f"Results saved in {args.output}")
+    print_summary(metrics, args.output)
 
 
 if __name__ == "__main__":
