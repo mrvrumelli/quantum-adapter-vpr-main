@@ -1,0 +1,83 @@
+{
+  "inputs": {
+    "train_manifest": "bac245e3df4c6e1298dd6d3747bd18e27dcbbab23f7a5dec63321538aabd04e7",
+    "validation_manifest": "8c46c2af4b44c666d0c63c16980cf46bddf58969512c421c125453ea506b6ba2",
+    "baseline_sha256": "5d017bf4647da74ebdbe29cab5ccbff15a1a35cc77cf62dc54ffdb5e3c53db19",
+    "anchor_sha256": "4d0135ab059862a76b5581fc2c3d8bbeb8278f4a8bfdc35d633a0efa4aa4691a",
+    "epoch_triplet_sha256": [
+      "f5c75d0db78f044cf63d67fb7974d273576cd404475ddfe8f3f86804f77bca75",
+      "f48194b15d03a87abf1c542b27658f61d3733b2db77f15210b63713fcd8db7c2",
+      "3464e737dc49573a765860557b90da41ccffc23cb8ad3f22423cccd3ed01d4d9"
+    ],
+    "unique_training_rows": 12230,
+    "reference_rows": 28237,
+    "ordered_descriptors_sha256": "bd2c9fd715f92f95ac63fc950a07b23985cec67be9b264da0ed2803c79c55626"
+  },
+  "runs": {
+    "global": {
+      "commit": "422af2af01d87742d5967be2f2efeb8166603712",
+      "reference_key": [
+        "GlobalQuantumCore",
+        3,
+        9,
+        1,
+        512,
+        "contiguous/wire-0-msb",
+        "95d2c8b93675da03e4b99eb294e7ff69bc5f40a2beaac5592cca3a79997e6e9f"
+      ],
+      "checkpoint": "build/quantum-pilot/global/epoch3.pt",
+      "checkpoint_sha256": "dc16dda6205c67fbe25e70eae568b263ccff34645264f400c9cd4e61251b4138",
+      "timing_triplets_per_s": {
+        "32": 222.6649109357228,
+        "64": 248.20154896499255,
+        "128": 252.2250734404433
+      }
+    },
+    "large": {
+      "commit": "af770a2fd13b8d8f479d9f83d16b4547cbdd4276",
+      "reference_key": [
+        "LargeQuantumCore",
+        3,
+        7,
+        4,
+        128,
+        "contiguous/wire-0-msb",
+        "0c3cd908f76d60a2d2af9f326693dc8e4242e108504988efc850bfff01f8e914"
+      ],
+      "checkpoint": "build/quantum-pilot/large/epoch3.pt",
+      "checkpoint_sha256": "2f27e8373defb2690ddf1677ca08f42fa3427aee18b263502cc905f854ddfdbb",
+      "timing_triplets_per_s": {
+        "32": 295.2443734138778,
+        "64": 326.68235604538717,
+        "128": 330.94047861708935
+      }
+    },
+    "small": {
+      "commit": "a2f8005c22d9d782484bf800a6fe6d8be669700d",
+      "reference_key": [
+        "SmallQuantumCore",
+        3,
+        5,
+        16,
+        32,
+        "contiguous/wire-0-msb",
+        "f6168e07a5119081d4b548a47600224ac646aca929fe97c1c77f262a0456b3d3"
+      ],
+      "checkpoint": "build/quantum-pilot/small/epoch3.pt",
+      "checkpoint_sha256": "ea8d552e3126ed8d0b7a744587e9d41d7610c3f0d16093e5eb65e09c045b44ff",
+      "timing_triplets_per_s": {
+        "32": 377.5135606024024,
+        "64": 424.142664088318,
+        "128": 423.97009949699105
+      }
+    }
+  },
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.11.9",
+  "software": {
+    "torch": "2.8.0",
+    "PennyLane": "0.43.1",
+    "numpy": "2.2.6",
+    "faiss-cpu": "1.12.0"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "seed": 42,
+  "anchors": 2048,
+  "epochs": 3,
+  "depth": 3,
+  "init_std": 0.01,
+  "loss": "cosine triplet",
+  "margin": 0.2,
+  "alpha": 0.1,
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "mining": "semi-hard",
+  "pool_size": 128,
+  "batch_candidates": [
+    32,
+    64,
+    128
+  ],
+  "triplet_batch_size": {
+    "global": 128,
+    "large": 128,
+    "small": 64
+  },
+  "inference_batch_size": 256,
+  "device": "cpu",
+  "threads": 4,
+  "simulator": "default.qubit",
+  "differentiation": "backprop",
+  "dtype": "complex128",
+  "readout": "computational basis probability difference",
+  "epoch_zero": {
+    "recall_1": 90.71687726760916,
+    "recall_5": 95.77129988740148,
+    "recall_10": 96.7596647066183,
+    "recall_20": 97.67296384336294,
+    "mrr_20": 0.9292368818144081
+  }
+}
