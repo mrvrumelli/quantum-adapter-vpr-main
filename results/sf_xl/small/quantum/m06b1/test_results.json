@@ -1,15 +1,16 @@
 {
   "pytest": "8.4.2",
   "selection": "test_quantum or test_adapters or test_branch_training_entry_point or test_triplets or test_m08a_report or test_pinned_roster_and_digest or test_tampered_checkpoint_rejected_before_loading or test_exact_adapter_shapes_and_counts or test_frozen_only_no_gradients_no_backbone_no_updates or test_group_bootstrap_resamples_intact_pairs_and_preserves_query_weights or test_seed_statistics_require_three_distinct_seeds or test_selection_uses_unrounded_mrr_then_earliest_epoch or test_effective_rank_and_warning_flags or test_cosine_hinge_easy_violating_and_hard or test_validation_rejects_reserved_data_before_scoring or test_pinned_hub_and_freeze or test_checkpoint_verified_before_hub_load or test_unavailable_devices_do_not_fall_back or test_cuda_index or test_cli_shows_where_it_looked_for_missing_image or test_utm_uses_basename_and_retains_precision or test_bad_coordinates",
+  "excluded": "Only selected, non-evaluating regression checks were run. Image I/O, CosPlace backbone execution, retrieval, Test V1, mining and optimizer updates are out of scope.",
   "branches": {
     "main": {
-      "commit": "009abdc4865ab7da2125a048b026e1ede3824067",
-      "quantum_passed": 43,
+      "commit": "483425ad4748b9cfd1aa9b5c65ac1abf8fa25b89",
+      "passed": 86,
+      "quantum_passed": 49,
       "classical_passed": 37,
-      "passed": 80,
+      "skipped": 0,
       "failed": 0,
       "errors": 0,
-      "skipped": 0,
       "deselected": 71,
       "passed_by_module": {
         "tests.test_cache": 1,
@@ -17,19 +18,22 @@
         "tests.test_m08a_report": 4,
         "tests.test_m09a": 8,
         "tests.test_quantum": 43,
+        "tests.test_quantum_diagnostics": 6,
         "tests.test_sf_xl": 7,
         "tests.test_training": 4,
         "tests.test_triplets": 9
-      }
+      },
+      "pre_quantum_commit": "ca4fe0791cbb61fa1e3df7972c35a9390d558130",
+      "unchanged_pre_quantum_files": 38
     },
     "global": {
-      "commit": "084bd3dac69d728aeca856075d4523f9bfc02e25",
-      "quantum_passed": 46,
+      "commit": "5f94ccad3e8de9006a45f5efe3963558b425106e",
+      "passed": 94,
+      "quantum_passed": 52,
       "classical_passed": 42,
-      "passed": 88,
+      "skipped": 0,
       "failed": 0,
       "errors": 0,
-      "skipped": 0,
       "deselected": 75,
       "passed_by_module": {
         "tests.test_adapters": 4,
@@ -39,20 +43,23 @@
         "tests.test_m09a": 8,
         "tests.test_quantum": 43,
         "tests.test_quantum_branch": 3,
+        "tests.test_quantum_diagnostics": 6,
         "tests.test_sf_xl": 7,
         "tests.test_train_adapter": 1,
         "tests.test_training": 4,
         "tests.test_triplets": 9
-      }
+      },
+      "pre_quantum_commit": "885bf6e7d7b9ee97d6042c56cadb1efbf4b79a8f",
+      "unchanged_pre_quantum_files": 44
     },
     "large": {
-      "commit": "2e6392db3aa22091d12937b2ddd0771f9277359d",
-      "quantum_passed": 46,
+      "commit": "c7b9222972eb1cab73f6da23f58d8e5467118acc",
+      "passed": 94,
+      "quantum_passed": 52,
       "classical_passed": 42,
-      "passed": 88,
+      "skipped": 0,
       "failed": 0,
       "errors": 0,
-      "skipped": 0,
       "deselected": 75,
       "passed_by_module": {
         "tests.test_adapters": 4,
@@ -62,20 +69,23 @@
         "tests.test_m09a": 8,
         "tests.test_quantum": 43,
         "tests.test_quantum_branch": 3,
+        "tests.test_quantum_diagnostics": 6,
         "tests.test_sf_xl": 7,
         "tests.test_train_adapter": 1,
         "tests.test_training": 4,
         "tests.test_triplets": 9
-      }
+      },
+      "pre_quantum_commit": "61101e9150f5efa845e5b08f7fc06ba7d0f672ed",
+      "unchanged_pre_quantum_files": 44
     },
     "small": {
-      "commit": "bff177bebc35ea26dd2a68f13e1e41b5283cf5a9",
-      "quantum_passed": 46,
+      "commit": "a8062c72261a9cadcaa69f8661d01b50932a2d0a",
+      "passed": 94,
+      "quantum_passed": 52,
       "classical_passed": 42,
-      "passed": 88,
+      "skipped": 0,
       "failed": 0,
       "errors": 0,
-      "skipped": 0,
       "deselected": 75,
       "passed_by_module": {
         "tests.test_adapters": 4,
@@ -85,20 +95,46 @@
         "tests.test_m09a": 8,
         "tests.test_quantum": 43,
         "tests.test_quantum_branch": 3,
+        "tests.test_quantum_diagnostics": 6,
         "tests.test_sf_xl": 7,
         "tests.test_train_adapter": 1,
         "tests.test_training": 4,
         "tests.test_triplets": 9
-      }
+      },
+      "pre_quantum_commit": "c6a30ed83b1cd1184d014a25872f1a467d9a2b67",
+      "unchanged_pre_quantum_files": 44
     }
   },
-  "excluded": "Only selected, non-evaluating regression checks were run. Image I/O, CosPlace backbone execution, retrieval, Test V1, mining and optimizer updates are out of scope.",
+  "identical_shared_files": [
+    "src/cosplace_vpr/quantum.py",
+    "requirements-quantum.txt",
+    "scripts/m06b1.py",
+    "tests/test_quantum.py",
+    "tests/test_quantum_diagnostics.py"
+  ],
   "classical_preservation": {
     "path": "results/sf_xl/small/classical",
     "files": 160,
     "checkpoints": 18,
     "before_sha256": "9fa6cee3436dc88f5d402216a7d25af722961dacebc8c18e36e04d845b31af7a",
     "after_sha256": "9fa6cee3436dc88f5d402216a7d25af722961dacebc8c18e36e04d845b31af7a",
-    "matched": true
+    "matched": true,
+    "reference_commit": "90324174972bbaa102f250bb005fd9bdb8067e2e",
+    "m08a_evaluation_manifest_sha256": "9e0a3bd26a8a926e34a003b8654fd8a895ed5e131ce3023a9e663b8a81a2ac74",
+    "m09a_files_compared_to_provenance": 50,
+    "verified_caches": {
+      "train": {
+        "descriptors.npz": "3b7542f024b6305691370b8245181f181f0350be67d2c4ef1170824760a4aef7",
+        "coordinates.npz": "49cbe1c0b1916686d98b9f1c783fe46c353b63b1dd4fbe5a1dd5fcba2a3f17ed",
+        "manifest.json": "bac245e3df4c6e1298dd6d3747bd18e27dcbbab23f7a5dec63321538aabd04e7"
+      },
+      "val": {
+        "database.npz": "2fe3223720c1c3310116200ee221b74139dea0304903604660e37f3a48cdad38",
+        "queries.npz": "24f49c9000881be67eec95283506b33f6aa99179690d5753c95c1b702463ad28",
+        "ground_truth.npz": "cda6a2e81a53be637b4fba47778f183d27f781364e2807762f53b9f762f4353f",
+        "manifest.json": "8c46c2af4b44c666d0c63c16980cf46bddf58969512c421c125453ea506b6ba2"
+      }
+    },
+    "test_v1_cache": "Excluded. Only the saved classical results were hashed."
   }
 }
