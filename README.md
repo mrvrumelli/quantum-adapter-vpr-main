@@ -731,3 +731,23 @@ rows 0–3 from the training archive and skip if it is absent. To run the
 diagnostics and CPU benchmark on an experiment branch, execute
 `python -m scripts.m06b1 "$(git branch --show-current)"` from the project root.
 The diagnostic requires the existing M07 training cache.
+
+## M06-B.1 — Large quantum core
+
+This branch adds [LargeQuantumCore](src/cosplace_vpr/quantum_core.py) alongside
+the unchanged [LargeResidualAdapter](src/cosplace_vpr/adapters.py).
+The descriptor splits into 4 consecutive 128-D blocks. All blocks use
+the same 7-qubit circuit and the same angles.
+At depth three, the single parameter tensor has shape `(3, 7, 3)`
+and contains 63 angles. Each application uses 63 rotations and 18 CNOTs.
+Each descriptor uses 252 rotations and 72 CNOTs, excluding amplitude preparation.
+The simulator stops at the state. Readout remains open.
+
+```python
+import torch
+from cosplace_vpr.quantum_core import LargeQuantumCore
+
+core = LargeQuantumCore(num_layers=3, seed=42, init_std=0.01)
+batch = torch.nn.functional.normalize(torch.randn(2, 512), dim=1)
+assert core(batch).states.shape == (2, 4, 128)
+```
