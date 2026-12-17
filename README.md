@@ -520,3 +520,76 @@ CosPlace `TestDataset`. Retrieval unit tests use synthetic descriptors.
 The baseline integration test repeats the complete evaluation in temporary
 output directories when the local prepared cache is available and skips
 otherwise. No SF-XL download is needed to run the tests.
+
+## M08-A — Train a classical adapter from M07 caches
+
+The shared trainer accepts a zero-initialized adapter. Each experiment branch
+provides its own `cosplace_vpr.train_adapter` entry point. Use the existing
+environment and verified `cache/sf_xl/small/{train,val}` directories. No images,
+feature extraction, downloads or Test V1 files are required for training.
+
+```bash
+git switch global  # repeat separately on large and small
+source .venv/bin/activate
+export OMP_NUM_THREADS=4
+python -m cosplace_vpr.train_adapter --help
+python -m cosplace_vpr.train_adapter --device cpu --seed 42 --pilot
+# Inspect the printed run directory, especially sampling_diagnostics.json and
+# training_history.csv. Continue the same run with the same code and settings.
+python -m cosplace_vpr.train_adapter --device cpu --seed 42 --resume "$RUN_DIR"
+```
+
+Set `RUN_DIR` to the directory printed by the pilot. Omitting both mode flags
+runs continuously. Each invocation without `--resume` creates a new directory in
+`results/sf_xl/small/classical/<branch>/` named by seed, strategy, configuration
+digest and UTC time. Completed runs cannot be resumed. The CPU is the default.
+Use `--device mps` or `--device cuda` on a compatible backend. Exact retrieval
+and frozen candidate search always use CPU FAISS with one thread. Use the
+same software, hardware and thread settings for comparisons across branches.
+
+### Protocol and interpretation
+
+* The positive is a different training row at most 25 m away. All negatives
+  are at least 50 m away. Both policies use the same M07 seed, epoch and
+  anchor. Epochs start at 1. Each calls `set_epoch` and shuffles all eligible
+  anchors once with seed + epoch, zero workers and no dropped rows.
+* `--strategy random` draws a uniform geographic negative. The default
+  `--strategy semi-hard --pool-size 128` searches the frozen training set in
+  chunks with exact inner product. The bound includes self and nearby rows
+  before geographic filtering. Among valid candidates satisfying
+  `s_pos - margin < s_neg < s_pos`, draw uniformly. An empty set uses the
+  same random draw as M07. The pilot profiles both policies on the ordered
+  first epoch before updating any weights. Each history row hashes ordered
+  little-endian int64 triplets for comparison across runs.
+* One adapter processes the concatenated anchor, positive and negative batch.
+  The objective is the mean of `relu(s_neg - s_pos + 0.2)` on its normalized
+  outputs. Active means strictly positive loss. Easy means zero loss, hard
+  means `s_neg >= s_pos`, and the other active triplets are semi-hard.
+  Defaults are AdamW, learning rate 0.001, weight decay 0.0001, float32,
+  residual scale 0.1 and batch size 256. Only adapter parameters are updated.
+* Epoch 0 checks the full frozen validation scores and first-hit ranks.
+  Every validation transforms both splits in evaluation mode and scores all
+  queries using M04 exact L2 search. Maximize unrounded Recall@1 then
+  MRR@20, keeping the earliest tie including epoch 0. Stop at 30 epochs
+  or after 5 epochs without a better score. Test V1 stays reserved.
+* Training loss and similarities are sample means measured before each update.
+  Gradient norm is the mean step L2 norm over all parameter gradients. Weight
+  norm includes bias and update norm is net displacement over the epoch.
+  Residual norms, scaled residual norms and input/output cosines are means on
+  the validation database. Variance is the mean population variance over the
+  512 coordinates. Effective rank is `exp(-sum(p * log(p)))` for the positive
+  eigenvalues of the centered population covariance normalized to sum to 1.
+  A constant matrix has rank 0.
+* Warnings flag zero-gradient or zero-update steps, mean gradient below
+  1e-10, zero net update, under 1% active triplets, mean scaled correction
+  above 1, variance below 1e-8, effective rank below 2 and validation below
+  initialization. These are diagnostic thresholds. Nonfinite values stop the run.
+* Each run stores configuration and provenance in `config.json`, both initial
+  distributions in `sampling_diagnostics.json`, per-epoch measurements in
+  `training_history.csv` and `validation_metrics.json`, and selection details
+  in `summary.json`. Training seconds cover sampling and optimization.
+  Validation seconds cover transformation, retrieval and descriptor diagnostics.
+  Both exclude setup and the initial mining comparison. Local
+  `best_checkpoint.pt` and `final_checkpoint.pt` include adapter and optimizer
+  states, epoch, history and provenance. Resume continues from the final
+  completed epoch and checks metadata against the original configuration.
