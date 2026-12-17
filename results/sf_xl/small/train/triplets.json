@@ -1,0 +1,55 @@
+{
+  "prepared_manifest_sha256": "bac245e3df4c6e1298dd6d3747bd18e27dcbbab23f7a5dec63321538aabd04e7",
+  "training_images": 59650,
+  "positive_radius_m": 25.0,
+  "negative_min_distance_m": 50.0,
+  "eligible_anchors": 59650,
+  "without_positives": 0,
+  "without_negatives": 0,
+  "directed_positive_pairs": 536850,
+  "directed_negative_pairs": 3557221582,
+  "positives_min_max": [
+    9,
+    9
+  ],
+  "negatives_min_max": [
+    59602,
+    59640
+  ],
+  "seed": 42,
+  "examples": [
+    {
+      "indices": [
+        0,
+        1,
+        46171
+      ],
+      "distances_m": [
+        2.220090088467236,
+        9438.582649243494
+      ]
+    },
+    {
+      "indices": [
+        1,
+        7,
+        51664
+      ],
+      "distances_m": [
+        5.61471281572457,
+        10070.640434059129
+      ]
+    },
+    {
+      "indices": [
+        2,
+        17,
+        57567
+      ],
+      "distances_m": [
+        1.4149558297804765,
+        11995.315735340027
+      ]
+    }
+  ]
+}

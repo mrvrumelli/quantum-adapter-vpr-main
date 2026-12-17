@@ -1,0 +1,248 @@
+{
+  "dataset": "SF-XL Small",
+  "radius_m": 25.0,
+  "identifier": "SF-XL basename",
+  "exact_duplicates": false,
+  "repeated_identifiers": true,
+  "splits": {
+    "train": {
+      "images": 59650,
+      "ordering": "sorted recursive *.jpg",
+      "resolutions": {
+        "512x512": 59650
+      },
+      "duplicate_ids": 0,
+      "duplicate_sha256": 0,
+      "distinct_coordinates": 44243
+    },
+    "val/database": {
+      "images": 8015,
+      "ordering": "sorted recursive *.jpg",
+      "resolutions": {
+        "512x512": 8015
+      },
+      "duplicate_ids": 0,
+      "duplicate_sha256": 0,
+      "distinct_coordinates": 862
+    },
+    "val/queries": {
+      "images": 7993,
+      "ordering": "sorted recursive *.jpg",
+      "resolutions": {
+        "512x512": 7993
+      },
+      "duplicate_ids": 0,
+      "duplicate_sha256": 0,
+      "distinct_coordinates": 861
+    },
+    "test/database": {
+      "images": 27191,
+      "ordering": "sorted recursive *.jpg",
+      "resolutions": {
+        "512x512": 27191
+      },
+      "duplicate_ids": 0,
+      "duplicate_sha256": 0,
+      "distinct_coordinates": 21700
+    },
+    "test/queries_v1": {
+      "images": 1000,
+      "ordering": "sorted recursive *.jpg",
+      "resolutions": {
+        "480x480": 46,
+        "480x495": 7,
+        "480x512": 4,
+        "480x529": 3,
+        "480x531": 1,
+        "480x548": 7,
+        "480x551": 2,
+        "480x568": 10,
+        "480x572": 2,
+        "480x590": 6,
+        "480x595": 4,
+        "480x614": 9,
+        "480x620": 2,
+        "480x640": 181,
+        "480x646": 5,
+        "480x666": 2,
+        "480x667": 11,
+        "480x676": 3,
+        "480x698": 7,
+        "480x708": 2,
+        "480x731": 23,
+        "480x744": 5,
+        "480x750": 1,
+        "480x768": 3,
+        "480x783": 3,
+        "480x808": 6,
+        "480x826": 19,
+        "480x853": 20,
+        "512x480": 1,
+        "513x480": 4,
+        "529x480": 1,
+        "551x480": 1,
+        "568x480": 1,
+        "572x480": 1,
+        "590x480": 3,
+        "600x480": 1,
+        "614x480": 4,
+        "620x480": 1,
+        "640x480": 256,
+        "646x480": 2,
+        "651x480": 1,
+        "660x480": 42,
+        "666x480": 3,
+        "667x480": 24,
+        "698x480": 10,
+        "708x480": 9,
+        "731x480": 83,
+        "744x480": 4,
+        "750x480": 1,
+        "768x480": 8,
+        "783x480": 25,
+        "808x480": 3,
+        "826x480": 62,
+        "853x480": 48,
+        "875x480": 2,
+        "903x480": 5
+      },
+      "duplicate_ids": 0,
+      "duplicate_sha256": 0,
+      "distinct_coordinates": 979
+    }
+  },
+  "comparisons": [
+    {
+      "left": "train",
+      "right": "val/database",
+      "shared_paths": 0,
+      "shared_sha256": 0,
+      "shared_ids": 0,
+      "shared_id_examples": [],
+      "matching_rgb_among_shared_ids": 0,
+      "shared_panorama_ids": 0,
+      "minimum_distance_m": 40.59400078829556,
+      "left_within_radius": 0,
+      "right_within_radius": 0
+    },
+    {
+      "left": "train",
+      "right": "val/queries",
+      "shared_paths": 0,
+      "shared_sha256": 0,
+      "shared_ids": 0,
+      "shared_id_examples": [],
+      "matching_rgb_among_shared_ids": 0,
+      "shared_panorama_ids": 0,
+      "minimum_distance_m": 40.5407104031699,
+      "left_within_radius": 0,
+      "right_within_radius": 0
+    },
+    {
+      "left": "train",
+      "right": "test/database",
+      "shared_paths": 0,
+      "shared_sha256": 0,
+      "shared_ids": 1,
+      "shared_id_examples": [
+        "@0544906.21@4176605.51@10@S@037.73563@-122.49035@FigipgtdQLJe3ta_Ywko-Q@@0@@@@201311@@.jpg"
+      ],
+      "matching_rgb_among_shared_ids": 0,
+      "shared_panorama_ids": 400,
+      "minimum_distance_m": 0.0,
+      "left_within_radius": 22568,
+      "right_within_radius": 7878
+    },
+    {
+      "left": "train",
+      "right": "test/queries_v1",
+      "shared_paths": 0,
+      "shared_sha256": 0,
+      "shared_ids": 0,
+      "shared_id_examples": [],
+      "matching_rgb_among_shared_ids": 0,
+      "shared_panorama_ids": 0,
+      "minimum_distance_m": 0.1421267039139652,
+      "left_within_radius": 2192,
+      "right_within_radius": 270
+    },
+    {
+      "left": "val/database",
+      "right": "val/queries",
+      "shared_paths": 0,
+      "shared_sha256": 0,
+      "shared_ids": 0,
+      "shared_id_examples": [],
+      "matching_rgb_among_shared_ids": 0,
+      "shared_panorama_ids": 0,
+      "minimum_distance_m": 0.0,
+      "left_within_radius": 8006,
+      "right_within_radius": 7993
+    },
+    {
+      "left": "val/database",
+      "right": "test/database",
+      "shared_paths": 0,
+      "shared_sha256": 0,
+      "shared_ids": 0,
+      "shared_id_examples": [],
+      "matching_rgb_among_shared_ids": 0,
+      "shared_panorama_ids": 8,
+      "minimum_distance_m": 0.0,
+      "left_within_radius": 2411,
+      "right_within_radius": 658
+    },
+    {
+      "left": "val/database",
+      "right": "test/queries_v1",
+      "shared_paths": 0,
+      "shared_sha256": 0,
+      "shared_ids": 0,
+      "shared_id_examples": [],
+      "matching_rgb_among_shared_ids": 0,
+      "shared_panorama_ids": 0,
+      "minimum_distance_m": 2.7335873867134026,
+      "left_within_radius": 223,
+      "right_within_radius": 27
+    },
+    {
+      "left": "val/queries",
+      "right": "test/database",
+      "shared_paths": 0,
+      "shared_sha256": 0,
+      "shared_ids": 0,
+      "shared_id_examples": [],
+      "matching_rgb_among_shared_ids": 0,
+      "shared_panorama_ids": 3,
+      "minimum_distance_m": 0.0,
+      "left_within_radius": 2437,
+      "right_within_radius": 663
+    },
+    {
+      "left": "val/queries",
+      "right": "test/queries_v1",
+      "shared_paths": 0,
+      "shared_sha256": 0,
+      "shared_ids": 0,
+      "shared_id_examples": [],
+      "matching_rgb_among_shared_ids": 0,
+      "shared_panorama_ids": 0,
+      "minimum_distance_m": 2.6994814313643927,
+      "left_within_radius": 248,
+      "right_within_radius": 30
+    },
+    {
+      "left": "test/database",
+      "right": "test/queries_v1",
+      "shared_paths": 0,
+      "shared_sha256": 0,
+      "shared_ids": 0,
+      "shared_id_examples": [],
+      "matching_rgb_among_shared_ids": 0,
+      "shared_panorama_ids": 0,
+      "minimum_distance_m": 0.08999999996740371,
+      "left_within_radius": 7665,
+      "right_within_radius": 966
+    }
+  ]
+}

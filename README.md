@@ -204,6 +204,163 @@ fails verification:
 python -m pytest -m integration tests/test_verify_cosplace.py
 ```
 
+## M07 — Shared Small Train and Validation data
+
+M07 prepares frozen descriptors and verifies the validation baseline. It
+does not train any model. The same cache works on `main`, `global`, `large`
+and `small`. Training triplets use only Small Train. Reserve Validation
+for future model selection and Test V1 for final evaluation.
+
+### Local inputs and preparation
+
+The local download contained the following JPEGs under `data/sf_xl/small/`.
+
+| Folder | Images | Distinct UTM positions | Resolution |
+| --- | ---: | ---: | --- |
+| `train/37.70/` through `train/37.81/` | 59,650 | 44,243 | 512 × 512 |
+| `val/database/` | 8,015 | 862 | 512 × 512 |
+| `val/queries/` | 7,993 | 861 | 512 × 512 |
+
+Train is one collection in 12 latitude folders. Each SF-XL filename begins
+with `@easting@northing@10@S@` and includes a panorama ID and heading.
+Multiple views can share one position. The full basename identifies a view
+across relocations. The coordinates retain float64 precision in meters.
+No path lists or separate metadata files were present. The loaders sort
+recursive `*.jpg` paths as strings, or follow a complete
+`<folder>_images_paths.txt` list when provided.
+
+After [installation](#install), run from the project root with the local
+images and pinned Torch Hub files in place.
+
+```bash
+source .venv/bin/activate
+export TORCH_HOME="$PWD/.torch"
+cosplace-audit-splits --root data/sf_xl/small --output results/sf_xl/small/split_audit.json
+cosplace-prepare-train --device mps --batch-size 16
+cosplace-prepare-val --device mps --batch-size 16
+cosplace-inspect-train --positive-radius 25 --negative-min-distance 50 --seed 42 --examples 3
+cosplace-evaluate-val
+```
+
+Preparation accepts `--root` for the individual train or validation directory
+and `--cache-dir` for its cache. CPU is the default. MPS, CUDA and explicit
+CUDA indices are supported when available. This run used Apple MPS and
+batches of 16 for all three 512 × 512 collections. It used the frozen,
+pinned ResNet18-512 in evaluation mode at native resolution without
+augmentation. The inspection and evaluation commands work offline from the
+cache and accept `--cache-dir`.
+
+| Cache under `cache/sf_xl/small/` | Files |
+| --- | --- |
+| `train/` | `descriptors.npz`, `coordinates.npz`, `manifest.json` |
+| `val/` | `database.npz`, `queries.npz`, `ground_truth.npz`, `manifest.json` |
+
+Descriptor archives store ordered absolute paths, image SHA-256 digests,
+unit float32 vectors of width 512, extraction settings, model and checkpoint
+identity and software versions. Coordinate and ground truth archives bind view
+IDs to the rows. Validation uses CSR offsets and database indices at 25 m.
+Archives load with `allow_pickle=False`. Manifests bind the dataset, counts,
+ordering and archive hashes. Preparation rechecks source paths and file
+hashes before reusing a published cache. Device and batch size apply to
+new extraction. Use a separate directory for changed inputs or a new extraction.
+Do not commit the data or caches.
+
+### Geographic triplet sampling
+
+The provisional defaults allow positives at distances **≤ 25 m** and
+negatives at **≥ 50 m**. The open interval between them is excluded.
+A distinct view at the same coordinates is eligible. The anchor itself is
+always excluded. A spatial tree finds nearby rows. Compact arrays store
+positive rows and excluded negative rows. Sampling selects a uniform rank
+among the remaining negatives without enumerating all distant pairs.
+
+At these radii, all **59,650** anchors have both kinds of candidates.
+Each has 9 positives and 59,602 to 59,640 negatives. This gives 536,850
+directed positive pairs and 3,557,221,582 implicit negative pairs. The
+[seed 42 report](results/sf_xl/small/train/triplets.json) records the first
+three draws and training manifest hash. All 59,650 sampled triplets passed
+an independent distance check.
+
+```python
+from torch.utils.data import DataLoader
+from cosplace_vpr.triplets import TripletDataset
+
+triplets = TripletDataset(seed=42, return_distances=True)
+print(triplets.geography.summary())
+item = triplets[0]
+print(item["indices"], item["distances_m"])
+batch = next(iter(DataLoader(triplets, batch_size=16)))
+print(batch["anchor"].shape)  # (16, 512)
+```
+
+Each item returns `anchor`, `positive` and `negative` tensors of shape
+`(512,)`, their three zero-based train indices and optionally the positive
+and negative distances in meters. The same seed, epoch and anchor reproduce
+the same random draw regardless of access order. Use `set_epoch(n)` to
+change draws. The optional `negative_selector` callback accepts the anchor,
+positive, geographic index, train descriptors and generator. Every draw
+passes the same geographic validation. The dataset opens neither JPEGs nor
+model weights.
+
+### Frozen Small Validation baseline
+
+[Measured metrics](results/sf_xl/small/val/baseline/metrics.json) use exact
+FAISS CPU `IndexFlatL2` and all 7,993 queries, including any with empty
+ground truth. There were **74,326** positive pairs and **0** empty queries.
+The theoretical maximum Recall was 100%.
+
+| Metric | Successful queries | Recall |
+| --- | ---: | ---: |
+| Recall@1 | 7,251 | 90.72% |
+| Recall@5 | 7,655 | 95.77% |
+| Recall@10 | 7,734 | 96.76% |
+| Recall@20 | 7,807 | 97.67% |
+
+MRR@20 was **0.929237**. Index construction and search took **0.399797 s**
+on this run. Timing varies by machine. The evaluator writes `metrics.json`,
+`predictions.npz` and `per_query.csv` in `results/sf_xl/small/val/baseline/`.
+Use `--output` to keep another run separate. Validation and Test V1 have
+different images, ground truth and denominators.
+
+### Split audit
+
+The [raw-image audit](results/sf_xl/small/split_audit.json) found no shared
+resolved paths or JPEG SHA-256 hashes across the five image collections.
+All within-split view IDs and JPEG hashes were unique. One basename recurs
+in Train and the Test V1 database, panorama `FigipgtdQLJe3ta_Ywko-Q` at
+heading 0°. Both the JPEG bytes and decoded RGB pixels differ. These are
+related views, and both records remain in their official splits.
+
+Train and Validation have no image pair within 25 m. The closest pair is
+about 40.54 m apart. Of the Test V1 images, 7,878 database views and 270
+queries lie within 25 m of a Train view. The Train and Test V1 databases
+share 400 panorama IDs. The [SF-XL split definition in the CosPlace paper](https://openaccess.thecvf.com/content/CVPR2022/papers/Berton_Rethinking_Visual_Geo-Localization_for_Large-Scale_Applications_CVPR_2022_paper.pdf#page=3)
+allows geographic overlap across the city. Proximity alone does not establish
+image duplication. The audit reports overlaps and exits with an error on
+exact duplicates. Review its output before preparing a new download.
+Test V1 descriptors never enter the training sampler.
+
+### Keeping the experiment branches synchronized
+
+Commit shared data changes on `main`. Merge that commit into each experiment
+independently, without merging experiment branches into one another. For
+future updates, run the following from the project root after committing on
+`main` and checking the working tree is clean.
+
+```bash
+source .venv/bin/activate
+export TORCH_HOME="$PWD/.torch"
+for branch in global large small; do
+  git switch "$branch" || break
+  git merge main || break
+  python -m pytest -o addopts="" -q -rs || break
+done
+```
+
+The cache directories are shared across checkouts. Tests use synthetic data
+by default. The integration suite also checks the prepared local caches when
+available and writes temporary evaluation outputs.
+
 ## Prepare SF-XL Small Test V1
 
 **Small Test V1 is for pipeline verification only.** Its database differs
