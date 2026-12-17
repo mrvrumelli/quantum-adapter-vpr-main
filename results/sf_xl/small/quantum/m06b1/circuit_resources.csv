@@ -1,4 +1,4 @@
-architecture,blocks,width,qubits,depth,parameters,rotations_per_block,cnots_per_block,rotations_per_descriptor,cnots_per_descriptor
-global,1,512,9,3,81,81,24,81,24
-large,4,128,7,3,63,63,18,252,72
-small,16,32,5,3,45,45,12,720,192
+architecture,blocks,width,qubits,depth,parameters,applications_per_descriptor,pqc_wire_depth,rotations_per_block,cnots_per_block,rotations_per_descriptor,cnots_per_descriptor
+global,1,512,9,3,81,1,21,81,24,81,24
+large,4,128,7,3,63,4,19,63,18,252,72
+small,16,32,5,3,45,16,17,45,12,720,192
