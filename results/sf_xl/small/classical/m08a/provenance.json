@@ -1,0 +1,146 @@
+{
+  "common": {
+    "training": {
+      "strategy": "semi-hard",
+      "pool_size": 128,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "margin": 0.2,
+      "alpha": 0.1,
+      "batch_size": 256,
+      "max_epochs": 30,
+      "patience": 5,
+      "seed": 42,
+      "device": "cpu",
+      "optimizer": "AdamW",
+      "dtype": "float32",
+      "num_workers": 0,
+      "drop_last": false,
+      "shuffle": true
+    },
+    "mining": {
+      "strategy": "semi-hard",
+      "pool_size": 128,
+      "positive_radius_m": 25,
+      "negative_min_distance_m": 50,
+      "index": "faiss.IndexFlatIP, frozen train only",
+      "fallback": "uniform geographic negative",
+      "faiss_threads": 1
+    },
+    "train_manifest_sha256": "bac245e3df4c6e1298dd6d3747bd18e27dcbbab23f7a5dec63321538aabd04e7",
+    "validation_manifest_sha256": "8c46c2af4b44c666d0c63c16980cf46bddf58969512c421c125453ea506b6ba2",
+    "cosplace_checkpoint_sha256": "db09310a175e325fe25e7a460b41886ab9357b19c41d370a9ed3ed81bc9abf9f",
+    "software": {
+      "python": "3.11.9",
+      "torch": "2.8.0",
+      "numpy": "2.2.6",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.7.2",
+      "faiss-cpu": "1.12.0"
+    },
+    "hardware": {
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "machine": "arm64",
+      "cpu_count": 10,
+      "device": "cpu",
+      "torch_threads": 4,
+      "cuda_available": false,
+      "mps_available": false,
+      "gpu": null
+    },
+    "eligible_anchors": 59650,
+    "directed_positive_pairs": 536850,
+    "validation_counts": [
+      8015,
+      7993,
+      74326
+    ]
+  },
+  "cache_sha256": {
+    "train": {
+      "descriptors.npz": "3b7542f024b6305691370b8245181f181f0350be67d2c4ef1170824760a4aef7",
+      "coordinates.npz": "49cbe1c0b1916686d98b9f1c783fe46c353b63b1dd4fbe5a1dd5fcba2a3f17ed",
+      "manifest.json": "bac245e3df4c6e1298dd6d3747bd18e27dcbbab23f7a5dec63321538aabd04e7"
+    },
+    "val": {
+      "database.npz": "2fe3223720c1c3310116200ee221b74139dea0304903604660e37f3a48cdad38",
+      "queries.npz": "24f49c9000881be67eec95283506b33f6aa99179690d5753c95c1b702463ad28",
+      "ground_truth.npz": "cda6a2e81a53be637b4fba47778f183d27f781364e2807762f53b9f762f4353f",
+      "manifest.json": "8c46c2af4b44c666d0c63c16980cf46bddf58969512c421c125453ea506b6ba2"
+    }
+  },
+  "experiments": {
+    "global": {
+      "git_commit": "6054392b9a17bb655437507476f9c3290497a8f3",
+      "architecture": "GlobalResidualAdapter",
+      "module": "GlobalResidualAdapter(\n  (linear): Linear(in_features=512, out_features=512, bias=True)\n)",
+      "trainable_parameters": 262656,
+      "directory": "results/sf_xl/small/classical/global/seed42-semi-hard-2be0fa3519-20261217T144727145802Z",
+      "checkpoints": {
+        "best": {
+          "epoch": 1,
+          "sha256": "9c633385234336e185d1f08732b554911873eb79843ec7a0ad3aa4b8f52dd01c",
+          "hits_at_1": 7259,
+          "verified": true
+        },
+        "final": {
+          "epoch": 6,
+          "sha256": "b6af6c37016847335cdf83684a274130a8b0c267fa5a95e0ff59246249877415",
+          "hits_at_1": 7236,
+          "verified": true
+        }
+      },
+      "status": "early_stopped",
+      "train_seconds": 29.54684812272899,
+      "validation_seconds": 2.004813499050215
+    },
+    "large": {
+      "git_commit": "d20255459197dd7632f8d37d3b95d0d9cb6366fa",
+      "architecture": "LargeResidualAdapter",
+      "module": "LargeResidualAdapter(\n  (linear): Linear(in_features=128, out_features=128, bias=True)\n)",
+      "trainable_parameters": 16512,
+      "directory": "results/sf_xl/small/classical/large/seed42-semi-hard-2be0fa3519-20261217T144550089709Z",
+      "checkpoints": {
+        "best": {
+          "epoch": 9,
+          "sha256": "1d09e6a16d8b99020bebe338f5504c135f4cdc1184d2f7d5e5a6a0089883df1d",
+          "hits_at_1": 7263,
+          "verified": true
+        },
+        "final": {
+          "epoch": 14,
+          "sha256": "615b54f20d50bab9b5bd1de102a35e46b43f34b9eef03b84e929465fbb6042cb",
+          "hits_at_1": 7259,
+          "verified": true
+        }
+      },
+      "status": "early_stopped",
+      "train_seconds": 61.64984991378151,
+      "validation_seconds": 4.060101997107267
+    },
+    "small": {
+      "git_commit": "d259c9f79b2704d2086c067dcd42176a18075317",
+      "architecture": "SmallResidualAdapter",
+      "module": "SmallResidualAdapter(\n  (linear): Linear(in_features=32, out_features=32, bias=True)\n)",
+      "trainable_parameters": 1056,
+      "directory": "results/sf_xl/small/classical/small/seed42-semi-hard-2be0fa3519-20261217T144136929936Z",
+      "checkpoints": {
+        "best": {
+          "epoch": 5,
+          "sha256": "d490cb775221f1df1e2e340d43659f13c9e92293f5fe15ef8e01bc63cf16560b",
+          "hits_at_1": 7261,
+          "verified": true
+        },
+        "final": {
+          "epoch": 10,
+          "sha256": "8972788622036280cca8919e38f90d6a6fcbfcab40f4b435eb38f27ce96f09a4",
+          "hits_at_1": 7257,
+          "verified": true
+        }
+      },
+      "status": "early_stopped",
+      "train_seconds": 42.54398387577385,
+      "validation_seconds": 3.085749626159668
+    }
+  }
+}
