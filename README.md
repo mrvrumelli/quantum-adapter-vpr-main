@@ -521,6 +521,30 @@ The baseline integration test repeats the complete evaluation in temporary
 output directories when the local prepared cache is available and skips
 otherwise. No SF-XL download is needed to run the tests.
 
+## M08-A — Three-seed results on SF-XL Small Validation
+
+All nine selected checkpoints improved Recall@1 over the frozen **90.7169%**
+on this validation split. The table gives means ± sample standard deviations
+across seeds 42, 123 and 456. Changes are in percentage points.
+
+| Adapter | Parameters | Selected R@1 (%) | ΔR@1 (pp) | Selected MRR@20 | Final R@1 (%) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Global | 262,656 | 90.8295 ± 0.0331 | +0.1126 ± 0.0331 | 0.930359 ± 0.000197 | 90.4833 ± 0.0506 |
+| Large | 16,512 | 90.8336 ± 0.0315 | +0.1168 ± 0.0315 | 0.930145 ± 0.000179 | 90.7753 ± 0.0382 |
+| Small | 1,056 | 90.8462 ± 0.0191 | +0.1293 ± 0.0191 | 0.930126 ± 0.000139 | 90.8211 ± 0.0402 |
+
+Small averaged one additional correct first match over Large. Global
+selected epoch 1 in every run and finished below the frozen baseline each
+time. These are exploratory validation results. The same split determined
+checkpoint selection, and nearby queries may be correlated.
+
+The [complete report](results/sf_xl/small/classical/m08a_final/README.md)
+includes per-seed scores, paired query changes, learning curves and
+reproduction commands. All 18 checkpoints reproduced their recorded
+validation metrics. The [frozen M09-A manifest](results/sf_xl/small/classical/m08a_final/evaluation_manifest.json)
+retains all nine selected checkpoints. The weights remain local.
+Trained adapters have not been evaluated on Test V1.
+
 ## M08-A — Train a classical adapter from M07 caches
 
 See the [seed 42 comparison](results/sf_xl/small/classical/m08a/README.md)
