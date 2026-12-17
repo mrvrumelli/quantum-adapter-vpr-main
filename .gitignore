@@ -14,3 +14,5 @@ data/
 *.pth
 .DS_Store
 data/
+*.pt
+results/sf_xl/small/classical/*/seed*/
