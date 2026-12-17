@@ -1,0 +1,62 @@
+{
+  "test_v1": {
+    "database": {
+      "rows": 27191,
+      "dimension": 512,
+      "mean_norm": 1.0,
+      "descriptor_variance": 0.0019273643853805883,
+      "effective_rank": 327.84847436462144,
+      "original_adapted_cosine": 0.9958236813545227,
+      "residual_norm": 0.9150619506835938,
+      "scaled_residual_norm": 0.09150619804859161,
+      "max_descriptor_change": 0.022139068692922592,
+      "max_l2_change": 0.1140788197517395,
+      "nonfinite": 0,
+      "possible_collapse": false
+    },
+    "queries": {
+      "rows": 1000,
+      "dimension": 512,
+      "mean_norm": 1.0,
+      "descriptor_variance": 0.0018909169086628401,
+      "effective_rank": 257.90262312397755,
+      "original_adapted_cosine": 0.9958139061927795,
+      "residual_norm": 0.9164680242538452,
+      "scaled_residual_norm": 0.09164680540561676,
+      "max_descriptor_change": 0.01957332156598568,
+      "max_l2_change": 0.10556215047836304,
+      "nonfinite": 0,
+      "possible_collapse": false
+    }
+  },
+  "validation": {
+    "database": {
+      "rows": 8015,
+      "dimension": 512,
+      "mean_norm": 1.0,
+      "descriptor_variance": 0.0019384907635888135,
+      "effective_rank": 361.99365733862606,
+      "original_adapted_cosine": 0.9958107471466064,
+      "residual_norm": 0.9165662527084351,
+      "scaled_residual_norm": 0.09165661782026291,
+      "max_descriptor_change": 0.023413781076669693,
+      "max_l2_change": 0.11456546932458878,
+      "nonfinite": 0,
+      "possible_collapse": false
+    },
+    "queries": {
+      "rows": 7993,
+      "dimension": 512,
+      "mean_norm": 1.0,
+      "descriptor_variance": 0.0019382878793966548,
+      "effective_rank": 361.775383352893,
+      "original_adapted_cosine": 0.9958153367042542,
+      "residual_norm": 0.9160460829734802,
+      "scaled_residual_norm": 0.09160461276769638,
+      "max_descriptor_change": 0.022039880976080894,
+      "max_l2_change": 0.114362932741642,
+      "nonfinite": 0,
+      "possible_collapse": false
+    }
+  }
+}

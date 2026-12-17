@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="450" viewBox="0 0 1240 450" role="img" aria-labelledby="title caption">
+<title id="title">Query changes at rank 1</title><desc id="caption">Each pair shows corrected queries above zero and broken queries below zero, relative to the same 1,000 frozen outcomes.</desc>
+<rect width="1240" height="450" fill="#FCFDFE"/>
+<g font-family="Inter, Helvetica, Arial, sans-serif">
+<text x="37.00" y="45.00" font-size="26" fill="#162A46" text-anchor="start" font-weight="700">Query changes at rank 1</text>
+<text x="37.00" y="77.00" font-size="15" fill="#465F7B" text-anchor="start" font-weight="400">Each pair shows corrected queries above zero and broken queries below zero, relative to the same 1,000 frozen outcomes.</text>
+<line x1="840.00" y1="36.00" x2="863.00" y2="36.00" stroke="#2855B6" stroke-width="3"/>
+<text x="871.00" y="42.00" font-size="15" fill="#2855B6" text-anchor="start" font-weight="600">Global</text>
+<line x1="966.00" y1="36.00" x2="989.00" y2="36.00" stroke="#C34D19" stroke-width="3"/>
+<text x="997.00" y="42.00" font-size="15" fill="#C34D19" text-anchor="start" font-weight="600">Large</text>
+<line x1="1092.00" y1="36.00" x2="1115.00" y2="36.00" stroke="#007769" stroke-width="3"/>
+<text x="1123.00" y="42.00" font-size="15" fill="#007769" text-anchor="start" font-weight="600">Small</text>
+<text x="249.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Global</text>
+<text x="249.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Training seed</text>
+<text x="87.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-14</text>
+<line x1="97.00" y1="370.00" x2="401.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-7</text>
+<line x1="97.00" y1="312.50" x2="401.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0</text>
+<line x1="97.00" y1="255.00" x2="401.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">7</text>
+<line x1="97.00" y1="197.50" x2="401.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">14</text>
+<line x1="97.00" y1="140.00" x2="401.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="97.00" y1="255.00" x2="401.00" y2="255.00" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="147.67" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">42</text>
+<text x="249.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">123</text>
+<text x="350.33" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">456</text>
+<line x1="147.67" y1="255.00" x2="147.67" y2="197.50" stroke="#2855B6" stroke-width="23"/>
+<text x="147.67" y="188.50" font-size="14" fill="#162A46" text-anchor="middle" font-weight="400">+7</text>
+<line x1="147.67" y1="255.00" x2="147.67" y2="287.86" stroke="#8494A8" stroke-width="23"/>
+<text x="147.67" y="306.86" font-size="14" fill="#162A46" text-anchor="middle" font-weight="400">-4</text>
+<line x1="249.00" y1="255.00" x2="249.00" y2="222.14" stroke="#2855B6" stroke-width="23"/>
+<text x="249.00" y="213.14" font-size="14" fill="#162A46" text-anchor="middle" font-weight="400">+4</text>
+<line x1="249.00" y1="255.00" x2="249.00" y2="271.43" stroke="#8494A8" stroke-width="23"/>
+<text x="249.00" y="290.43" font-size="14" fill="#162A46" text-anchor="middle" font-weight="400">-2</text>
+<line x1="350.33" y1="255.00" x2="350.33" y2="213.93" stroke="#2855B6" stroke-width="23"/>
+<text x="350.33" y="204.93" font-size="14" fill="#162A46" text-anchor="middle" font-weight="400">+5</text>
+<line x1="350.33" y1="255.00" x2="350.33" y2="279.64" stroke="#8494A8" stroke-width="23"/>
+<text x="350.33" y="298.64" font-size="14" fill="#162A46" text-anchor="middle" font-weight="400">-3</text>
+<text x="640.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Large</text>
+<text x="640.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Training seed</text>
+<text x="478.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-14</text>
+<line x1="488.00" y1="370.00" x2="792.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-7</text>
+<line x1="488.00" y1="312.50" x2="792.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0</text>
+<line x1="488.00" y1="255.00" x2="792.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">7</text>
+<line x1="488.00" y1="197.50" x2="792.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">14</text>
+<line x1="488.00" y1="140.00" x2="792.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="488.00" y1="255.00" x2="792.00" y2="255.00" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="538.67" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">42</text>
+<text x="640.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">123</text>
+<text x="741.33" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">456</text>
+<line x1="538.67" y1="255.00" x2="538.67" y2="181.07" stroke="#C34D19" stroke-width="23"/>
+<text x="538.67" y="172.07" font-size="14" fill="#162A46" text-anchor="middle" font-weight="400">+9</text>
+<line x1="538.67" y1="255.00" x2="538.67" y2="312.50" stroke="#8494A8" stroke-width="23"/>
+<text x="538.67" y="331.50" font-size="14" fill="#162A46" text-anchor="middle" font-weight="400">-7</text>
+<line x1="640.00" y1="255.00" x2="640.00" y2="164.64" stroke="#C34D19" stroke-width="23"/>
+<text x="640.00" y="155.64" font-size="14" fill="#162A46" text-anchor="middle" font-weight="400">+11</text>
+<line x1="640.00" y1="255.00" x2="640.00" y2="345.36" stroke="#8494A8" stroke-width="23"/>
+<text x="640.00" y="364.36" font-size="14" fill="#162A46" text-anchor="middle" font-weight="400">-11</text>
+<line x1="741.33" y1="255.00" x2="741.33" y2="197.50" stroke="#C34D19" stroke-width="23"/>
+<text x="741.33" y="188.50" font-size="14" fill="#162A46" text-anchor="middle" font-weight="400">+7</text>
+<line x1="741.33" y1="255.00" x2="741.33" y2="263.21" stroke="#8494A8" stroke-width="23"/>
+<text x="741.33" y="282.21" font-size="14" fill="#162A46" text-anchor="middle" font-weight="400">-1</text>
+<text x="1031.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Small</text>
+<text x="1031.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Training seed</text>
+<text x="869.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-14</text>
+<line x1="879.00" y1="370.00" x2="1183.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-7</text>
+<line x1="879.00" y1="312.50" x2="1183.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0</text>
+<line x1="879.00" y1="255.00" x2="1183.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">7</text>
+<line x1="879.00" y1="197.50" x2="1183.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">14</text>
+<line x1="879.00" y1="140.00" x2="1183.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="879.00" y1="255.00" x2="1183.00" y2="255.00" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="929.67" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">42</text>
+<text x="1031.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">123</text>
+<text x="1132.33" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">456</text>
+<line x1="929.67" y1="255.00" x2="929.67" y2="213.93" stroke="#007769" stroke-width="23"/>
+<text x="929.67" y="204.93" font-size="14" fill="#162A46" text-anchor="middle" font-weight="400">+5</text>
+<line x1="929.67" y1="255.00" x2="929.67" y2="279.64" stroke="#8494A8" stroke-width="23"/>
+<text x="929.67" y="298.64" font-size="14" fill="#162A46" text-anchor="middle" font-weight="400">-3</text>
+<line x1="1031.00" y1="255.00" x2="1031.00" y2="197.50" stroke="#007769" stroke-width="23"/>
+<text x="1031.00" y="188.50" font-size="14" fill="#162A46" text-anchor="middle" font-weight="400">+7</text>
+<line x1="1031.00" y1="255.00" x2="1031.00" y2="271.43" stroke="#8494A8" stroke-width="23"/>
+<text x="1031.00" y="290.43" font-size="14" fill="#162A46" text-anchor="middle" font-weight="400">-2</text>
+<line x1="1132.33" y1="255.00" x2="1132.33" y2="222.14" stroke="#007769" stroke-width="23"/>
+<text x="1132.33" y="213.14" font-size="14" fill="#162A46" text-anchor="middle" font-weight="400">+4</text>
+<line x1="1132.33" y1="255.00" x2="1132.33" y2="271.43" stroke="#8494A8" stroke-width="23"/>
+<text x="1132.33" y="290.43" font-size="14" fill="#162A46" text-anchor="middle" font-weight="400">-2</text>
+</g>
+</svg>

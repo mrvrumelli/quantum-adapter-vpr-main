@@ -1,0 +1,177 @@
+{
+  "frozen_plan_sha256": "9e0a3bd26a8a926e34a003b8654fd8a895ed5e131ce3023a9e663b8a81a2ac74",
+  "cache_sha256": {
+    "train": {
+      "manifest.json": "bac245e3df4c6e1298dd6d3747bd18e27dcbbab23f7a5dec63321538aabd04e7",
+      "descriptors.npz": "3b7542f024b6305691370b8245181f181f0350be67d2c4ef1170824760a4aef7",
+      "coordinates.npz": "49cbe1c0b1916686d98b9f1c783fe46c353b63b1dd4fbe5a1dd5fcba2a3f17ed"
+    },
+    "val": {
+      "manifest.json": "8c46c2af4b44c666d0c63c16980cf46bddf58969512c421c125453ea506b6ba2",
+      "database.npz": "2fe3223720c1c3310116200ee221b74139dea0304903604660e37f3a48cdad38",
+      "queries.npz": "24f49c9000881be67eec95283506b33f6aa99179690d5753c95c1b702463ad28",
+      "ground_truth.npz": "cda6a2e81a53be637b4fba47778f183d27f781364e2807762f53b9f762f4353f"
+    },
+    "test_v1": {
+      "manifest.json": "dda128fd9ccdb31db53c4d07179553357923c5982ab5e07b345f8df45a801097",
+      "database.npz": "5cd2c8f8c9382a7dec1258d99af2b23bea9ab1ab77354ba1cc275a55613cdaa1",
+      "queries_v1.npz": "95cb4743770425cbbb700cc2e5cabcfe46739bb4838031c4fde42f86ec07eda0",
+      "ground_truth.npz": "d4028e193dffe27ff4154a708bc1bb8402c7703a4daa3cfc288a88b1985a9db1"
+    }
+  },
+  "m05_report_sha256": "1fbc2d9595a3fc009da10d50bc7659eed4a1fdf10e509cdca04832ddcc3ffebc",
+  "torch_threads": 4,
+  "device": "cpu",
+  "dtype": "float32",
+  "batch_size": 256,
+  "faiss_threads": 1,
+  "evaluator_sha256": "28e87861b65edb461113b18ad0df605a42826f5d5fb50d65b5b6e1df96d86b73",
+  "test_manifest_sha256": "dda128fd9ccdb31db53c4d07179553357923c5982ab5e07b345f8df45a801097",
+  "cosplace_checkpoint_sha256": "db09310a175e325fe25e7a460b41886ab9357b19c41d370a9ed3ed81bc9abf9f",
+  "validation_baseline": {
+    "recall_1": 90.71687726760916,
+    "recall_5": 95.77129988740148,
+    "recall_10": 96.7596647066183,
+    "recall_20": 97.67296384336294,
+    "mrr_20": 0.9292368818144081
+  },
+  "test_baseline": {
+    "recall_1": 67.7,
+    "recall_5": 77.8,
+    "recall_10": 81.8,
+    "recall_20": 85.0,
+    "mrr_20": 0.7233605245030167
+  },
+  "m04_ordered_predictions_and_distances_match": true,
+  "near_queries": 270,
+  "spatial_cells": 537,
+  "runs": [
+    "global/seed42",
+    "global/seed123",
+    "global/seed456",
+    "large/seed42",
+    "large/seed123",
+    "large/seed456",
+    "small/seed42",
+    "small/seed123",
+    "small/seed456"
+  ],
+  "files": {
+    "baseline": {
+      "metrics.json": "99e9ea754610cfc12289d0ace63926c43c0e5c8d8dfd0f859784990fa8445346",
+      "predictions.npz": "ac09b3682e1cbb4ec698e2bd6c2f943ba7a1d9d9b15c67480b42e3e1a38389c5",
+      "per_query.csv": "e42d98288aef0937717d03d2b6423aa67b7d43ccc84c8d239411971fb99c0fa9",
+      "descriptor_diagnostics.json": "e193b3bdc0da0e74ff16630b90a257d655009e69781a2f250f70d92311a5de4e",
+      "provenance.json": "e961e044d1e10e8f31560a032b8a8d4ffac1b0b9b5091170e4d0cf8f1ef20975"
+    },
+    "global/seed42": {
+      "metrics.json": "04b20887e93c391672a9e0e20c6adb2b745be82396858bb416e21cc88607defa",
+      "predictions.npz": "dd1322f975017cd4d9c5c5e4f80cb3a4aa5e62f43d893dfcbd23103c72fa206c",
+      "per_query.csv": "3b76f48035b3fd49e801c43b70461d11e4bcc6af3f60cc7e5067eb8db03c1234",
+      "descriptor_diagnostics.json": "b3fe124ae87c649da863c4911088882255d81ded12d5c324e50d5941f319e8ed",
+      "provenance.json": "f640dee6e980db3f0651e40dd29f8bef26618183e732094edb7d375e678726c0"
+    },
+    "global/seed123": {
+      "metrics.json": "6f81c1d6bb54da493e1883925b705ae39ce80af29dfe09375cba2233b18d183d",
+      "predictions.npz": "146d721f3e2a6b238cd612240954adde44ed1638a651c6f05f1a89a4afce3a2b",
+      "per_query.csv": "5c3d404875ca4b8cce1b4b1db9751f3bbe55b758c88893b071cbf734101546a4",
+      "descriptor_diagnostics.json": "bc529378a679862bf80448e8ad52349f71eb3cdc76c302f80d8e15a74a3a5ee0",
+      "provenance.json": "9aeff8133ca2dc8c2df0b8f76ecbb0acb7eb90aebe1a7dd1daa90bfbc00ce861"
+    },
+    "global/seed456": {
+      "metrics.json": "85f9cd16252527b5e5174f053c81660c7372065d09f4b5857bfb19d5417ba8f2",
+      "predictions.npz": "111521633a9c3bce2f131240d4ab1604c6d0d6b0820464df8761573723a03ad0",
+      "per_query.csv": "deaf2b24edb03a800832e417cc839f951bf3f579eef36dc1fda870cd53de29fa",
+      "descriptor_diagnostics.json": "83fa56cc4d77e08f2e039794597f5676d55de7b3ac9a9e492bdf64eba4239b88",
+      "provenance.json": "534a14c3b454106ed3d9ce6fa77faebef4221d6e16552502babffc547beb8a6b"
+    },
+    "large/seed42": {
+      "metrics.json": "b5a51e99f56d2f60631b5fe5b7f158dd7362e97e4c9501660b7036bf98caf0ef",
+      "predictions.npz": "fc0fe7fc39cc7ffe2469c043521ac9129a01afb49a4b1e5242cb6f91de9c919e",
+      "per_query.csv": "2df503fcdadad19d56399b7bccfef0dc4ddff5064d4832b5df9a7653dc75accf",
+      "descriptor_diagnostics.json": "73d65ffec81547d08ac875232586a6c117e3eea045451aa5642c79da5c53d31a",
+      "provenance.json": "1be08615e56205c6d8ef2fdd7ed8063729540b65171ba3a3eb655e9f0f5ba5f1"
+    },
+    "large/seed123": {
+      "metrics.json": "aa2524c13bc8f6915762db203111b9dc30a7f21c2d3ec047fec1f05f32dad5ea",
+      "predictions.npz": "3992d969b526c05179a287ad43ea64db3ef2a2681267762f0f41333bbc71cf5a",
+      "per_query.csv": "913cc229fbef0e85cfbacf791af79439c45f3cfe639906dbd3f60e2e7bc28003",
+      "descriptor_diagnostics.json": "5e2007765966950bcf2453814ebd25ea9f360b814788cbfa5930e5e8cf86eefc",
+      "provenance.json": "eeb6a370f3d963879eb32b60c3fb164f61cd5a1d808d76ce9160712ba2e3857b"
+    },
+    "large/seed456": {
+      "metrics.json": "d6f2027ce0e7c6d68672541472fb09ae8453e171e403bd4d27e1a794b5580b35",
+      "predictions.npz": "0f39e8578704c7c83f7bd90a3434af85b9007610cf427a32416d45ca998abc08",
+      "per_query.csv": "a018a2bc0683793cffa24f0a93d477a37c6288bac4e1930909e86cc667435b04",
+      "descriptor_diagnostics.json": "9f1fc8f419ed44bec38134398d5749364a2effb3baaddb4e87d7cf9cd124c5b1",
+      "provenance.json": "178cc8666f30d218363a06986039a6a93a34ee388f578ffde63c7ebc61223694"
+    },
+    "small/seed42": {
+      "metrics.json": "f4d7e916af10c644d41af0bb32a4354882d4e3c26c2e08465ad9e9274be6d575",
+      "predictions.npz": "b04a9e796d5fbce1e99049499a7b26e32389670ec732bcecc935ce2fea31ca20",
+      "per_query.csv": "5e4b30964bf88364407c4e01c39dfb1c4c611027c1495429b3abdc6466bf01f8",
+      "descriptor_diagnostics.json": "05cf5b9b578d9a1482318220af9596459377f29b99a646d88e816c3ac8f8fdfa",
+      "provenance.json": "32347036b56b86c549eeae373090e66685ebafc511b8563091ef6a71ca569eba"
+    },
+    "small/seed123": {
+      "metrics.json": "499b6b30e30a39ef3fbae3ea13712de2266870ad8c20c199accf1e91b4215864",
+      "predictions.npz": "285b5361771e0bb5d06b731d4009a07a9256b357d4e69bdc810dd804b21ab051",
+      "per_query.csv": "41e5a3931318e1e1ccac6e5a7992a447be283b83fa90adb263e4f6b6487b633b",
+      "descriptor_diagnostics.json": "179e52688b41a256a73a8f69705a49616a0cda1aee527e04412d73a2238c4c36",
+      "provenance.json": "0a54224f3dc6b8139131a8308ca1938fcfe95ff5029c07039d7b46d286748866"
+    },
+    "small/seed456": {
+      "metrics.json": "a3d9b812a56c73049fe46f6af63c649c47d969fe52612d5d8d58fa2235b05339",
+      "predictions.npz": "f1c0370c47d07c478b3fa11f79779a5505dfdb2d706d45a6db67fa6d2ce72571",
+      "per_query.csv": "39678967b1ebf77e1aabc94977787cb51e5234d930ea548d538af7704da9ec19",
+      "descriptor_diagnostics.json": "396c1b853f4b89e2024bf380d1f2e193dc798a84493521b9c243f11d4072181d",
+      "provenance.json": "c2aad311a3b59ac075aefdfc504eb1cf54c164d980fb2bb1d627d9ddc43b63e8"
+    }
+  },
+  "m07_overlap": [
+    {
+      "left": "train",
+      "right": "test/database",
+      "shared_paths": 0,
+      "shared_sha256": 0,
+      "shared_ids": 1,
+      "shared_id_examples": [
+        "@0544906.21@4176605.51@10@S@037.73563@-122.49035@FigipgtdQLJe3ta_Ywko-Q@@0@@@@201311@@.jpg"
+      ],
+      "matching_rgb_among_shared_ids": 0,
+      "shared_panorama_ids": 400,
+      "minimum_distance_m": 0.0,
+      "left_within_radius": 22568,
+      "right_within_radius": 7878
+    },
+    {
+      "left": "train",
+      "right": "test/queries_v1",
+      "shared_paths": 0,
+      "shared_sha256": 0,
+      "shared_ids": 0,
+      "shared_id_examples": [],
+      "matching_rgb_among_shared_ids": 0,
+      "shared_panorama_ids": 0,
+      "minimum_distance_m": 0.1421267039139652,
+      "left_within_radius": 2192,
+      "right_within_radius": 270
+    }
+  ],
+  "reporter_sha256": "0fd09df8e2285014484d0140d3b59bdea1ab7a15f747731950e8e9021d35ce8c",
+  "bootstrap": {
+    "replicates": 100000,
+    "seed": 20261217,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "streams": [
+      "paired query",
+      "paired occupied UTM cells, 250 m floor grid"
+    ],
+    "cells": 537,
+    "singletons": 308,
+    "max_size": 13
+  }
+}
