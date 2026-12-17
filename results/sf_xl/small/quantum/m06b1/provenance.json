@@ -1,16 +1,16 @@
 {
   "global": {
     "sample": {
-      "indices": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "rows_sha256": "7ee15fcee7edafed4657dcbad092cbb0955a6a38037e658073a57efce68f44d2",
-      "archive_sha256_from_manifest": "3b7542f024b6305691370b8245181f181f0350be67d2c4ef1170824760a4aef7"
+      "rows_sha256": "62329f0c08983c75afd2ee80df7f996f587f0301cf53af30842b31b420448611",
+      "archive_sha256_from_manifest": "3b7542f024b6305691370b8245181f181f0350be67d2c4ef1170824760a4aef7",
+      "indices_sha256": "4d66798f9313500082a0dd74413c88ba7a25972fab1fb34513cdc610dae208d1",
+      "total_rows": 59650,
+      "count": 1024,
+      "method": "np.linspace(0, total_rows-1, count, dtype=int)"
     },
-    "commit": "084bd3dac69d728aeca856075d4523f9bfc02e25",
+    "diagnostic_batch": 64,
+    "near_zero_threshold": 1e-10,
+    "commit": "5f94ccad3e8de9006a45f5efe3963558b425106e",
     "platform": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.11.9",
     "torch": "2.8.0",
@@ -22,16 +22,16 @@
   },
   "large": {
     "sample": {
-      "indices": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "rows_sha256": "7ee15fcee7edafed4657dcbad092cbb0955a6a38037e658073a57efce68f44d2",
-      "archive_sha256_from_manifest": "3b7542f024b6305691370b8245181f181f0350be67d2c4ef1170824760a4aef7"
+      "rows_sha256": "62329f0c08983c75afd2ee80df7f996f587f0301cf53af30842b31b420448611",
+      "archive_sha256_from_manifest": "3b7542f024b6305691370b8245181f181f0350be67d2c4ef1170824760a4aef7",
+      "indices_sha256": "4d66798f9313500082a0dd74413c88ba7a25972fab1fb34513cdc610dae208d1",
+      "total_rows": 59650,
+      "count": 1024,
+      "method": "np.linspace(0, total_rows-1, count, dtype=int)"
     },
-    "commit": "2e6392db3aa22091d12937b2ddd0771f9277359d",
+    "diagnostic_batch": 64,
+    "near_zero_threshold": 1e-10,
+    "commit": "c7b9222972eb1cab73f6da23f58d8e5467118acc",
     "platform": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.11.9",
     "torch": "2.8.0",
@@ -43,16 +43,16 @@
   },
   "small": {
     "sample": {
-      "indices": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "rows_sha256": "7ee15fcee7edafed4657dcbad092cbb0955a6a38037e658073a57efce68f44d2",
-      "archive_sha256_from_manifest": "3b7542f024b6305691370b8245181f181f0350be67d2c4ef1170824760a4aef7"
+      "rows_sha256": "62329f0c08983c75afd2ee80df7f996f587f0301cf53af30842b31b420448611",
+      "archive_sha256_from_manifest": "3b7542f024b6305691370b8245181f181f0350be67d2c4ef1170824760a4aef7",
+      "indices_sha256": "4d66798f9313500082a0dd74413c88ba7a25972fab1fb34513cdc610dae208d1",
+      "total_rows": 59650,
+      "count": 1024,
+      "method": "np.linspace(0, total_rows-1, count, dtype=int)"
     },
-    "commit": "bff177bebc35ea26dd2a68f13e1e41b5283cf5a9",
+    "diagnostic_batch": 64,
+    "near_zero_threshold": 1e-10,
+    "commit": "a8062c72261a9cadcaa69f8661d01b50932a2d0a",
     "platform": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.11.9",
     "torch": "2.8.0",

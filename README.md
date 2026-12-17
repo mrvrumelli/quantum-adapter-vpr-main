@@ -649,7 +649,10 @@ inference timings and [reproduction commands](results/sf_xl/small/classical/m09a
 
 ## M06-B.1 — Quantum simulator cores
 
-See the [measured CPU results, circuit diagrams and reproduction commands](results/sf_xl/small/quantum/m06b1/README.md).
+All three cores passed [final verification](results/sf_xl/small/quantum/m06b1/README.md)
+on synthetic inputs and the same 1,024 M07 training descriptors. The report
+includes circuit diagrams, block norm distributions, gradient checks,
+CPU benchmarks and reproduction commands.
 
 **Incomplete until readout is designed.** This milestone ends at the simulator
 state. It produces no corrected descriptor. The classical adapters, weights and
@@ -728,8 +731,8 @@ For a batch of size B the input is a real floating-point CPU tensor of shape
   No readout, residual rule or identity-preservation claim is implied.
 
 The tests use explicit three-qubit matrices and diagnostic scalar functions
-of real and imaginary state components. M07 compatibility checks stream just
-rows 0–3 from the training archive and skip if it is absent. To run the
+of real and imaginary state components. The cache smoke tests use rows 0–3 and skip if the archive is absent.
+The final audit samples 1,024 evenly spaced training rows. To run the
 diagnostics and CPU benchmark on an experiment branch, execute
 `python -m scripts.m06b1 "$(git branch --show-current)"` from the project root.
 The diagnostic requires the existing M07 training cache.

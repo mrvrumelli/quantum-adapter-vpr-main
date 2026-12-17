@@ -13,20 +13,29 @@
       9,
       3
     ],
+    "interface": {
+      "max_shared_gradient_error": 1.9984014443252818e-15,
+      "max_individual_error": 0.0,
+      "snapshot_in_state_dict": true
+    },
     "synthetic": {
-      "max_unit_norm_error": 2.220446049250313e-16,
+      "max_unit_norm_error": 9.992007221626409e-16,
       "zero_blocks": 0,
+      "max_encoding_norm_error": 7.771561172376096e-16,
+      "negative_components": 262079,
       "state_shape": [
-        2,
+        1024,
         1,
         512
       ]
     },
     "training_subset": {
-      "max_unit_norm_error": 6.661338147750939e-16,
+      "max_unit_norm_error": 1.1102230246251565e-15,
       "zero_blocks": 0,
+      "max_encoding_norm_error": 8.881784197001252e-16,
+      "negative_components": 260454,
       "state_shape": [
-        4,
+        1024,
         1,
         512
       ]
@@ -54,20 +63,29 @@
       7,
       3
     ],
+    "interface": {
+      "max_shared_gradient_error": 5.551115123125783e-16,
+      "max_individual_error": 0.0,
+      "snapshot_in_state_dict": true
+    },
     "synthetic": {
-      "max_unit_norm_error": 4.440892098500626e-16,
+      "max_unit_norm_error": 8.881784197001252e-16,
       "zero_blocks": 0,
+      "max_encoding_norm_error": 4.440892098500626e-16,
+      "negative_components": 262079,
       "state_shape": [
-        2,
+        1024,
         4,
         128
       ]
     },
     "training_subset": {
-      "max_unit_norm_error": 4.440892098500626e-16,
+      "max_unit_norm_error": 8.881784197001252e-16,
       "zero_blocks": 0,
+      "max_encoding_norm_error": 4.440892098500626e-16,
+      "negative_components": 260454,
       "state_shape": [
-        4,
+        1024,
         4,
         128
       ]
@@ -95,20 +113,29 @@
       5,
       3
     ],
+    "interface": {
+      "max_shared_gradient_error": 4.440892098500626e-16,
+      "max_individual_error": 0.0,
+      "snapshot_in_state_dict": true
+    },
     "synthetic": {
-      "max_unit_norm_error": 4.440892098500626e-16,
+      "max_unit_norm_error": 6.661338147750939e-16,
       "zero_blocks": 0,
+      "max_encoding_norm_error": 3.3306690738754696e-16,
+      "negative_components": 262079,
       "state_shape": [
-        2,
+        1024,
         16,
         32
       ]
     },
     "training_subset": {
-      "max_unit_norm_error": 4.440892098500626e-16,
+      "max_unit_norm_error": 6.661338147750939e-16,
       "zero_blocks": 0,
+      "max_encoding_norm_error": 3.3306690738754696e-16,
+      "negative_components": 260454,
       "state_shape": [
-        4,
+        1024,
         16,
         32
       ]
