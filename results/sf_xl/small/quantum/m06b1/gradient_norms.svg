@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="450" viewBox="0 0 1240 450" role="img" aria-labelledby="title caption">
+<title id="title">State gradient norms</title><desc id="caption">Gradients of a diagnostic scalar averaged over 1,024 descriptors. Each dot represents one parameter group.</desc>
+<rect width="1240" height="450" fill="#FCFDFE"/>
+<g font-family="Inter, Helvetica, Arial, sans-serif">
+<text x="37.00" y="45.00" font-size="26" fill="#162A46" text-anchor="start" font-weight="700">State gradient norms</text>
+<text x="37.00" y="77.00" font-size="15" fill="#465F7B" text-anchor="start" font-weight="400">Gradients of a diagnostic scalar averaged over 1,024 descriptors. Each dot represents one parameter group.</text>
+<line x1="840.00" y1="36.00" x2="863.00" y2="36.00" stroke="#2855B6" stroke-width="3"/>
+<text x="871.00" y="42.00" font-size="15" fill="#2855B6" text-anchor="start" font-weight="600">Global</text>
+<line x1="966.00" y1="36.00" x2="989.00" y2="36.00" stroke="#C34D19" stroke-width="3"/>
+<text x="997.00" y="42.00" font-size="15" fill="#C34D19" text-anchor="start" font-weight="600">Large</text>
+<line x1="1092.00" y1="36.00" x2="1115.00" y2="36.00" stroke="#007769" stroke-width="3"/>
+<text x="1123.00" y="42.00" font-size="15" fill="#007769" text-anchor="start" font-weight="600">Small</text>
+<text x="249.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Synthetic · all and by layer</text>
+<text x="249.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">L2 norm of angle gradients</text>
+<text x="87.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.00</text>
+<line x1="97.00" y1="370.00" x2="401.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.07</text>
+<line x1="97.00" y1="312.50" x2="401.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.14</text>
+<line x1="97.00" y1="255.00" x2="401.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.21</text>
+<line x1="97.00" y1="197.50" x2="401.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.28</text>
+<line x1="97.00" y1="140.00" x2="401.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="135.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">All</text>
+<line x1="119.00" y1="370.00" x2="119.00" y2="290.74" stroke="#2855B6" stroke-width="5"/>
+<circle cx="119.00" cy="290.74" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global · All · 0.096492</title></circle>
+<line x1="135.00" y1="370.00" x2="135.00" y2="218.38" stroke="#C34D19" stroke-width="5"/>
+<circle cx="135.00" cy="218.38" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large · All · 0.184578</title></circle>
+<line x1="151.00" y1="370.00" x2="151.00" y2="171.52" stroke="#007769" stroke-width="5"/>
+<circle cx="151.00" cy="171.52" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small · All · 0.241631</title></circle>
+<text x="211.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">L1</text>
+<line x1="195.00" y1="370.00" x2="195.00" y2="321.98" stroke="#2855B6" stroke-width="5"/>
+<circle cx="195.00" cy="321.98" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global · L1 · 0.058459</title></circle>
+<line x1="211.00" y1="370.00" x2="211.00" y2="281.67" stroke="#C34D19" stroke-width="5"/>
+<circle cx="211.00" cy="281.67" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large · L1 · 0.107533</title></circle>
+<line x1="227.00" y1="370.00" x2="227.00" y2="221.04" stroke="#007769" stroke-width="5"/>
+<circle cx="227.00" cy="221.04" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small · L1 · 0.181340</title></circle>
+<text x="287.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">L2</text>
+<line x1="271.00" y1="370.00" x2="271.00" y2="318.61" stroke="#2855B6" stroke-width="5"/>
+<circle cx="271.00" cy="318.61" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global · L2 · 0.062560</title></circle>
+<line x1="287.00" y1="370.00" x2="287.00" y2="274.27" stroke="#C34D19" stroke-width="5"/>
+<circle cx="287.00" cy="274.27" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large · L2 · 0.116541</title></circle>
+<line x1="303.00" y1="370.00" x2="303.00" y2="280.36" stroke="#007769" stroke-width="5"/>
+<circle cx="303.00" cy="280.36" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small · L2 · 0.109123</title></circle>
+<text x="363.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">L3</text>
+<line x1="347.00" y1="370.00" x2="347.00" y2="333.45" stroke="#2855B6" stroke-width="5"/>
+<circle cx="347.00" cy="333.45" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global · L3 · 0.044493</title></circle>
+<line x1="363.00" y1="370.00" x2="363.00" y2="292.40" stroke="#C34D19" stroke-width="5"/>
+<circle cx="363.00" cy="292.40" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large · L3 · 0.094465</title></circle>
+<line x1="379.00" y1="370.00" x2="379.00" y2="274.23" stroke="#007769" stroke-width="5"/>
+<circle cx="379.00" cy="274.23" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small · L3 · 0.116591</title></circle>
+<text x="640.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">M07 · all and by layer</text>
+<text x="640.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">L2 norm of angle gradients</text>
+<text x="478.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.00</text>
+<line x1="488.00" y1="370.00" x2="792.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.40</text>
+<line x1="488.00" y1="312.50" x2="792.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.80</text>
+<line x1="488.00" y1="255.00" x2="792.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">1.20</text>
+<line x1="488.00" y1="197.50" x2="792.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">1.60</text>
+<line x1="488.00" y1="140.00" x2="792.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="526.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">All</text>
+<line x1="510.00" y1="370.00" x2="510.00" y2="316.72" stroke="#2855B6" stroke-width="5"/>
+<circle cx="510.00" cy="316.72" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global · All · 0.370626</title></circle>
+<line x1="526.00" y1="370.00" x2="526.00" y2="291.26" stroke="#C34D19" stroke-width="5"/>
+<circle cx="526.00" cy="291.26" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large · All · 0.547734</title></circle>
+<line x1="542.00" y1="370.00" x2="542.00" y2="195.26" stroke="#007769" stroke-width="5"/>
+<circle cx="542.00" cy="195.26" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small · All · 1.215551</title></circle>
+<text x="602.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">L1</text>
+<line x1="586.00" y1="370.00" x2="586.00" y2="340.01" stroke="#2855B6" stroke-width="5"/>
+<circle cx="586.00" cy="340.01" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global · L1 · 0.208613</title></circle>
+<line x1="602.00" y1="370.00" x2="602.00" y2="316.86" stroke="#C34D19" stroke-width="5"/>
+<circle cx="602.00" cy="316.86" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large · L1 · 0.369661</title></circle>
+<line x1="618.00" y1="370.00" x2="618.00" y2="263.04" stroke="#007769" stroke-width="5"/>
+<circle cx="618.00" cy="263.04" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small · L1 · 0.744096</title></circle>
+<text x="678.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">L2</text>
+<line x1="662.00" y1="370.00" x2="662.00" y2="341.81" stroke="#2855B6" stroke-width="5"/>
+<circle cx="662.00" cy="341.81" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global · L2 · 0.196118</title></circle>
+<line x1="678.00" y1="370.00" x2="678.00" y2="324.98" stroke="#C34D19" stroke-width="5"/>
+<circle cx="678.00" cy="324.98" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large · L2 · 0.313216</title></circle>
+<line x1="694.00" y1="370.00" x2="694.00" y2="257.69" stroke="#007769" stroke-width="5"/>
+<circle cx="694.00" cy="257.69" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small · L2 · 0.781291</title></circle>
+<text x="754.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">L3</text>
+<line x1="738.00" y1="370.00" x2="738.00" y2="336.17" stroke="#2855B6" stroke-width="5"/>
+<circle cx="738.00" cy="336.17" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global · L3 · 0.235334</title></circle>
+<line x1="754.00" y1="370.00" x2="754.00" y2="333.28" stroke="#C34D19" stroke-width="5"/>
+<circle cx="754.00" cy="333.28" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large · L3 · 0.255458</title></circle>
+<line x1="770.00" y1="370.00" x2="770.00" y2="289.52" stroke="#007769" stroke-width="5"/>
+<circle cx="770.00" cy="289.52" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small · L3 · 0.559883</title></circle>
+<text x="1031.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">M07 · by rotation slot</text>
+<text x="1031.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">L2 norm of angle gradients</text>
+<text x="869.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.00</text>
+<line x1="879.00" y1="370.00" x2="1183.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.40</text>
+<line x1="879.00" y1="312.50" x2="1183.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.80</text>
+<line x1="879.00" y1="255.00" x2="1183.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">1.20</text>
+<line x1="879.00" y1="197.50" x2="1183.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">1.60</text>
+<line x1="879.00" y1="140.00" x2="1183.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="929.67" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">First RY</text>
+<line x1="913.67" y1="370.00" x2="913.67" y2="342.72" stroke="#2855B6" stroke-width="5"/>
+<circle cx="913.67" cy="342.72" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global · First RY · 0.189753</title></circle>
+<line x1="929.67" y1="370.00" x2="929.67" y2="329.20" stroke="#C34D19" stroke-width="5"/>
+<circle cx="929.67" cy="329.20" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large · First RY · 0.283793</title></circle>
+<line x1="945.67" y1="370.00" x2="945.67" y2="288.21" stroke="#007769" stroke-width="5"/>
+<circle cx="945.67" cy="288.21" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small · First RY · 0.568989</title></circle>
+<text x="1031.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">RZ</text>
+<line x1="1015.00" y1="370.00" x2="1015.00" y2="333.32" stroke="#2855B6" stroke-width="5"/>
+<circle cx="1015.00" cy="333.32" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global · RZ · 0.255171</title></circle>
+<line x1="1031.00" y1="370.00" x2="1031.00" y2="316.29" stroke="#C34D19" stroke-width="5"/>
+<circle cx="1031.00" cy="316.29" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large · RZ · 0.373603</title></circle>
+<line x1="1047.00" y1="370.00" x2="1047.00" y2="238.96" stroke="#007769" stroke-width="5"/>
+<circle cx="1047.00" cy="238.96" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small · RZ · 0.911577</title></circle>
+<text x="1132.33" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Last RY</text>
+<line x1="1116.33" y1="370.00" x2="1116.33" y2="342.63" stroke="#2855B6" stroke-width="5"/>
+<circle cx="1116.33" cy="342.63" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global · Last RY · 0.190382</title></circle>
+<line x1="1132.33" y1="370.00" x2="1132.33" y2="329.37" stroke="#C34D19" stroke-width="5"/>
+<circle cx="1132.33" cy="329.37" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large · Last RY · 0.282657</title></circle>
+<line x1="1148.33" y1="370.00" x2="1148.33" y2="288.32" stroke="#007769" stroke-width="5"/>
+<circle cx="1148.33" cy="288.32" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small · Last RY · 0.568192</title></circle>
+</g>
+</svg>
