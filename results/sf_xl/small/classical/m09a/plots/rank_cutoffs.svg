@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="450" viewBox="0 0 1240 450" role="img" aria-labelledby="title caption">
+<title id="title">Retrieval by rank</title><desc id="caption">Left, frozen values in gray and adapter means. Center, changes from frozen Recall. Right, MRR@20 by seed with its frozen reference.</desc>
+<rect width="1240" height="450" fill="#FCFDFE"/>
+<g font-family="Inter, Helvetica, Arial, sans-serif">
+<text x="37.00" y="45.00" font-size="26" fill="#162A46" text-anchor="start" font-weight="700">Retrieval by rank</text>
+<text x="37.00" y="77.00" font-size="15" fill="#465F7B" text-anchor="start" font-weight="400">Left, frozen values in gray and adapter means. Center, changes from frozen Recall. Right, MRR@20 by seed with its frozen reference.</text>
+<line x1="840.00" y1="36.00" x2="863.00" y2="36.00" stroke="#2855B6" stroke-width="3"/>
+<text x="871.00" y="42.00" font-size="15" fill="#2855B6" text-anchor="start" font-weight="600">Global</text>
+<line x1="966.00" y1="36.00" x2="989.00" y2="36.00" stroke="#C34D19" stroke-width="3"/>
+<text x="997.00" y="42.00" font-size="15" fill="#C34D19" text-anchor="start" font-weight="600">Large</text>
+<line x1="1092.00" y1="36.00" x2="1115.00" y2="36.00" stroke="#007769" stroke-width="3"/>
+<text x="1123.00" y="42.00" font-size="15" fill="#007769" text-anchor="start" font-weight="600">Small</text>
+<text x="249.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Mean Recall@K (%)</text>
+<text x="249.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Rank cutoff K</text>
+<text x="87.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">60</text>
+<line x1="97.00" y1="370.00" x2="401.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">70</text>
+<line x1="97.00" y1="312.50" x2="401.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">80</text>
+<line x1="97.00" y1="255.00" x2="401.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">90</text>
+<line x1="97.00" y1="197.50" x2="401.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">100</text>
+<line x1="97.00" y1="140.00" x2="401.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="640.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Mean Recall@K change (pp)</text>
+<text x="640.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Rank cutoff K</text>
+<text x="478.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-0.6</text>
+<line x1="488.00" y1="370.00" x2="792.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-0.3</text>
+<line x1="488.00" y1="312.50" x2="792.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.0</text>
+<line x1="488.00" y1="255.00" x2="792.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.3</text>
+<line x1="488.00" y1="197.50" x2="792.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.6</text>
+<line x1="488.00" y1="140.00" x2="792.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="488.00" y1="255.00" x2="792.00" y2="255.00" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="1031.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">MRR@20</text>
+<text x="1031.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Training seed</text>
+<text x="869.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.72200</text>
+<line x1="879.00" y1="370.00" x2="1183.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.72325</text>
+<line x1="879.00" y1="312.50" x2="1183.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.72450</text>
+<line x1="879.00" y1="255.00" x2="1183.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.72575</text>
+<line x1="879.00" y1="197.50" x2="1183.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.72700</text>
+<line x1="879.00" y1="140.00" x2="1183.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="879.00" y1="307.42" x2="1183.00" y2="307.42" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="135.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">1</text>
+<text x="211.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">5</text>
+<text x="287.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">10</text>
+<text x="363.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">20</text>
+<text x="526.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">1</text>
+<text x="602.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">5</text>
+<text x="678.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">10</text>
+<text x="754.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">20</text>
+<text x="929.67" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">42</text>
+<text x="1031.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">123</text>
+<text x="1132.33" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">456</text>
+<circle cx="114.00" cy="325.72" r="5.6" fill="#162A46" stroke="white" stroke-width="1.5"><title>Frozen</title></circle>
+<text x="135.00" y="310.72" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">67.7</text>
+<circle cx="128.00" cy="324.38" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global 67.933%</title></circle>
+<line x1="511.00" y1="255.00" x2="511.00" y2="210.28" stroke="#2855B6" stroke-width="2"/>
+<circle cx="511.00" cy="210.28" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global +0.233 pp</title></circle>
+<circle cx="142.00" cy="324.19" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large 67.967%</title></circle>
+<line x1="526.00" y1="255.00" x2="526.00" y2="203.89" stroke="#C34D19" stroke-width="2"/>
+<circle cx="526.00" cy="203.89" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large +0.267 pp</title></circle>
+<circle cx="156.00" cy="324.00" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small 68.000%</title></circle>
+<line x1="541.00" y1="255.00" x2="541.00" y2="197.50" stroke="#007769" stroke-width="2"/>
+<circle cx="541.00" cy="197.50" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small +0.300 pp</title></circle>
+<circle cx="190.00" cy="267.65" r="5.6" fill="#162A46" stroke="white" stroke-width="1.5"><title>Frozen</title></circle>
+<text x="211.00" y="252.65" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">77.8</text>
+<circle cx="204.00" cy="268.61" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global 77.633%</title></circle>
+<line x1="587.00" y1="255.00" x2="587.00" y2="286.94" stroke="#2855B6" stroke-width="2"/>
+<circle cx="587.00" cy="286.94" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global -0.167 pp</title></circle>
+<circle cx="218.00" cy="269.57" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large 77.467%</title></circle>
+<line x1="602.00" y1="255.00" x2="602.00" y2="318.89" stroke="#C34D19" stroke-width="2"/>
+<circle cx="602.00" cy="318.89" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large -0.333 pp</title></circle>
+<circle cx="232.00" cy="269.57" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small 77.467%</title></circle>
+<line x1="617.00" y1="255.00" x2="617.00" y2="318.89" stroke="#007769" stroke-width="2"/>
+<circle cx="617.00" cy="318.89" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small -0.333 pp</title></circle>
+<circle cx="266.00" cy="244.65" r="5.6" fill="#162A46" stroke="white" stroke-width="1.5"><title>Frozen</title></circle>
+<text x="287.00" y="229.65" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">81.8</text>
+<circle cx="280.00" cy="245.99" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global 81.567%</title></circle>
+<line x1="663.00" y1="255.00" x2="663.00" y2="299.72" stroke="#2855B6" stroke-width="2"/>
+<circle cx="663.00" cy="299.72" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global -0.233 pp</title></circle>
+<circle cx="294.00" cy="245.61" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large 81.633%</title></circle>
+<line x1="678.00" y1="255.00" x2="678.00" y2="286.94" stroke="#C34D19" stroke-width="2"/>
+<circle cx="678.00" cy="286.94" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large -0.167 pp</title></circle>
+<circle cx="308.00" cy="247.72" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small 81.267%</title></circle>
+<line x1="693.00" y1="255.00" x2="693.00" y2="357.22" stroke="#007769" stroke-width="2"/>
+<circle cx="693.00" cy="357.22" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small -0.533 pp</title></circle>
+<circle cx="342.00" cy="226.25" r="5.6" fill="#162A46" stroke="white" stroke-width="1.5"><title>Frozen</title></circle>
+<text x="363.00" y="211.25" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">85.0</text>
+<circle cx="356.00" cy="225.87" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global 85.067%</title></circle>
+<line x1="739.00" y1="255.00" x2="739.00" y2="242.22" stroke="#2855B6" stroke-width="2"/>
+<circle cx="739.00" cy="242.22" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global +0.067 pp</title></circle>
+<circle cx="370.00" cy="225.87" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large 85.067%</title></circle>
+<line x1="754.00" y1="255.00" x2="754.00" y2="242.22" stroke="#C34D19" stroke-width="2"/>
+<circle cx="754.00" cy="242.22" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large +0.067 pp</title></circle>
+<circle cx="384.00" cy="227.21" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small 84.833%</title></circle>
+<line x1="769.00" y1="255.00" x2="769.00" y2="286.94" stroke="#007769" stroke-width="2"/>
+<circle cx="769.00" cy="286.94" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small -0.167 pp</title></circle>
+<circle cx="914.67" cy="301.65" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global 0.7234859488292925</title></circle>
+<circle cx="1016.00" cy="293.38" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global 0.72366563036207</title></circle>
+<circle cx="1117.33" cy="326.12" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global 0.7229540211809173</title></circle>
+<circle cx="929.67" cy="290.33" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large 0.7237319566226686</title></circle>
+<circle cx="1031.00" cy="353.43" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large 0.7223603223359027</title></circle>
+<circle cx="1132.33" cy="182.41" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large 0.726078009224178</title></circle>
+<circle cx="944.67" cy="287.56" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small 0.7237921853859934</title></circle>
+<circle cx="1046.00" cy="206.23" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small 0.7255602396571437</title></circle>
+<circle cx="1147.33" cy="299.70" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small 0.72352830025152</title></circle>
+</g>
+</svg>

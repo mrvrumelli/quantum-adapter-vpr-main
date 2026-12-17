@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="450" viewBox="0 0 1240 450" role="img" aria-labelledby="title caption">
+<title id="title">Small Test V1   /   First matches</title><desc id="caption">Dots show Recall@1. Dashed lines mark frozen performance. Middle and right intervals measure different sources of variation.</desc>
+<rect width="1240" height="450" fill="#FCFDFE"/>
+<g font-family="Inter, Helvetica, Arial, sans-serif">
+<text x="37.00" y="45.00" font-size="26" fill="#162A46" text-anchor="start" font-weight="700">Small Test V1   /   First matches</text>
+<text x="37.00" y="77.00" font-size="15" fill="#465F7B" text-anchor="start" font-weight="400">Dots show Recall@1. Dashed lines mark frozen performance. Middle and right intervals measure different sources of variation.</text>
+<line x1="840.00" y1="36.00" x2="863.00" y2="36.00" stroke="#2855B6" stroke-width="3"/>
+<text x="871.00" y="42.00" font-size="15" fill="#2855B6" text-anchor="start" font-weight="600">Global</text>
+<line x1="966.00" y1="36.00" x2="989.00" y2="36.00" stroke="#C34D19" stroke-width="3"/>
+<text x="997.00" y="42.00" font-size="15" fill="#C34D19" text-anchor="start" font-weight="600">Large</text>
+<line x1="1092.00" y1="36.00" x2="1115.00" y2="36.00" stroke="#007769" stroke-width="3"/>
+<text x="1123.00" y="42.00" font-size="15" fill="#007769" text-anchor="start" font-weight="600">Small</text>
+<text x="249.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Recall@1 (%)</text>
+<text x="249.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Training seed</text>
+<text x="87.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">67.50</text>
+<line x1="97.00" y1="370.00" x2="401.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">67.75</text>
+<line x1="97.00" y1="312.50" x2="401.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">68.00</text>
+<line x1="97.00" y1="255.00" x2="401.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">68.25</text>
+<line x1="97.00" y1="197.50" x2="401.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">68.50</text>
+<line x1="97.00" y1="140.00" x2="401.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="97.00" y1="324.00" x2="401.00" y2="324.00" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="640.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Mean Recall@1 (%)</text>
+<text x="640.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">± one sample SD across seeds</text>
+<text x="478.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">67.50</text>
+<line x1="488.00" y1="370.00" x2="792.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">67.75</text>
+<line x1="488.00" y1="312.50" x2="792.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">68.00</text>
+<line x1="488.00" y1="255.00" x2="792.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">68.25</text>
+<line x1="488.00" y1="197.50" x2="792.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">68.50</text>
+<line x1="488.00" y1="140.00" x2="792.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="488.00" y1="324.00" x2="792.00" y2="324.00" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="1031.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Mean change (pp)</text>
+<text x="1031.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Paired 95% query bootstrap</text>
+<text x="869.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-0.5</text>
+<line x1="879.00" y1="370.00" x2="1183.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-0.1</text>
+<line x1="879.00" y1="312.50" x2="1183.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.3</text>
+<line x1="879.00" y1="255.00" x2="1183.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.7</text>
+<line x1="879.00" y1="197.50" x2="1183.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">1.1</text>
+<line x1="879.00" y1="140.00" x2="1183.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="879.00" y1="298.12" x2="1183.00" y2="298.12" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="147.67" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">42</text>
+<text x="249.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">123</text>
+<text x="350.33" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">456</text>
+<text x="538.67" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Global</text>
+<text x="640.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Large</text>
+<text x="741.33" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Small</text>
+<text x="929.67" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Global</text>
+<text x="1031.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Large</text>
+<text x="1132.33" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Small</text>
+<circle cx="132.67" cy="255.00" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global, 42, 68.0%</title></circle>
+<circle cx="234.00" cy="278.00" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global, 123, 67.9%</title></circle>
+<circle cx="335.33" cy="278.00" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global, 456, 67.9%</title></circle>
+<line x1="538.67" y1="283.61" x2="538.67" y2="257.05" stroke="#2855B6" stroke-width="2"/>
+<line x1="529.67" y1="283.61" x2="547.67" y2="283.61" stroke="#2855B6" stroke-width="2"/>
+<line x1="529.67" y1="257.05" x2="547.67" y2="257.05" stroke="#2855B6" stroke-width="2"/>
+<circle cx="538.67" cy="270.33" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>67.933333 [67.875598, 67.991068]</title></circle>
+<text x="538.67" y="245.05" font-size="13" fill="#2855B6" text-anchor="middle" font-weight="400">67.933</text>
+<line x1="929.67" y1="331.67" x2="929.67" y2="192.71" stroke="#2855B6" stroke-width="2"/>
+<line x1="920.67" y1="331.67" x2="938.67" y2="331.67" stroke="#2855B6" stroke-width="2"/>
+<line x1="920.67" y1="192.71" x2="938.67" y2="192.71" stroke="#2855B6" stroke-width="2"/>
+<circle cx="929.67" cy="264.58" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>0.233333 [-0.233333, 0.733333]</title></circle>
+<circle cx="147.67" cy="278.00" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large, 42, 67.9%</title></circle>
+<circle cx="249.00" cy="324.00" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large, 123, 67.7%</title></circle>
+<circle cx="350.33" cy="186.00" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large, 456, 68.3%</title></circle>
+<line x1="640.00" y1="332.93" x2="640.00" y2="192.40" stroke="#C34D19" stroke-width="2"/>
+<line x1="631.00" y1="332.93" x2="649.00" y2="332.93" stroke="#C34D19" stroke-width="2"/>
+<line x1="631.00" y1="192.40" x2="649.00" y2="192.40" stroke="#C34D19" stroke-width="2"/>
+<circle cx="640.00" cy="262.67" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>67.966667 [67.661162, 68.272172]</title></circle>
+<text x="640.00" y="180.40" font-size="13" fill="#C34D19" text-anchor="middle" font-weight="400">67.967</text>
+<line x1="1031.00" y1="346.04" x2="1031.00" y2="168.75" stroke="#C34D19" stroke-width="2"/>
+<line x1="1022.00" y1="346.04" x2="1040.00" y2="346.04" stroke="#C34D19" stroke-width="2"/>
+<line x1="1022.00" y1="168.75" x2="1040.00" y2="168.75" stroke="#C34D19" stroke-width="2"/>
+<circle cx="1031.00" cy="259.79" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>0.266667 [-0.333333, 0.900000]</title></circle>
+<circle cx="162.67" cy="278.00" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small, 42, 67.9%</title></circle>
+<circle cx="264.00" cy="209.00" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small, 123, 68.2%</title></circle>
+<circle cx="365.33" cy="278.00" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small, 456, 67.9%</title></circle>
+<line x1="741.33" y1="294.84" x2="741.33" y2="215.16" stroke="#007769" stroke-width="2"/>
+<line x1="732.33" y1="294.84" x2="750.33" y2="294.84" stroke="#007769" stroke-width="2"/>
+<line x1="732.33" y1="215.16" x2="750.33" y2="215.16" stroke="#007769" stroke-width="2"/>
+<circle cx="741.33" cy="255.00" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>68.000000 [67.826795, 68.173205]</title></circle>
+<text x="741.33" y="203.16" font-size="13" fill="#007769" text-anchor="middle" font-weight="400">68.000</text>
+<line x1="1132.33" y1="322.08" x2="1132.33" y2="178.33" stroke="#007769" stroke-width="2"/>
+<line x1="1123.33" y1="322.08" x2="1141.33" y2="322.08" stroke="#007769" stroke-width="2"/>
+<line x1="1123.33" y1="178.33" x2="1141.33" y2="178.33" stroke="#007769" stroke-width="2"/>
+<circle cx="1132.33" cy="255.00" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>0.300000 [-0.166667, 0.833333]</title></circle>
+</g>
+</svg>
