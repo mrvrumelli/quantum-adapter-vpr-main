@@ -1,0 +1,150 @@
+{
+  "dataset": "SF-XL Small Test V1",
+  "prepared_manifest_sha256": "dda128fd9ccdb31db53c4d07179553357923c5982ab5e07b345f8df45a801097",
+  "model": {
+    "repository": "gmberton/CosPlace",
+    "revision": "52b56e95ea62245281281f3bafd7b9390d19a0fd",
+    "entrypoint": "get_trained_model",
+    "backbone": "ResNet18",
+    "dimension": 512,
+    "checkpoint_url": "https://github.com/gmberton/CosPlace/releases/download/v1.0/resnet18_512_cosplace.pth",
+    "checkpoint_sha256": "db09310a175e325fe25e7a460b41886ab9357b19c41d370a9ed3ed81bc9abf9f"
+  },
+  "database_count": 27191,
+  "query_count": 1000,
+  "positive_distance_m": 25.0,
+  "positive_pairs": 10473,
+  "recall_at_k": {
+    "1": {
+      "recall_percent": 67.7,
+      "successful_queries": 677,
+      "failed_queries": 323
+    },
+    "5": {
+      "recall_percent": 77.3,
+      "successful_queries": 773,
+      "failed_queries": 227
+    },
+    "10": {
+      "recall_percent": 81.7,
+      "successful_queries": 817,
+      "failed_queries": 183
+    },
+    "20": {
+      "recall_percent": 84.8,
+      "successful_queries": 848,
+      "failed_queries": 152
+    }
+  },
+  "mrr_at_20": 0.7223603223359027,
+  "queries_without_positives_count": 34,
+  "theoretical_max_recall_percent": 96.6,
+  "retrieval_time_seconds": 0.07147216680459678,
+  "index_build_seconds": 0.007309457985684276,
+  "search_seconds": 0.0641627088189125,
+  "settings": {
+    "index": "faiss.IndexFlatL2",
+    "device": "cpu",
+    "faiss_omp_threads": 1,
+    "distance": "squared L2, ascending",
+    "exact": true,
+    "dtype": "float32",
+    "l2_normalized": true,
+    "requested_k": 20,
+    "returned_k": 20,
+    "recall_cutoffs": [
+      1,
+      5,
+      10,
+      20
+    ],
+    "denominator": "All queries, including those without positives",
+    "mrr_at_20": "Truncated mean reciprocal rank. Zero for no positive in the top 20.",
+    "index_base": 0,
+    "rank_base": 1
+  },
+  "software": {
+    "python": "3.11.9",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "numpy": "2.2.6",
+    "torch": "2.8.0",
+    "faiss-cpu": "1.12.0"
+  },
+  "literature_reference_only": {
+    "dataset": "SF-XL Full Test V1",
+    "source": "CosPlace, CVPR 2022, Table 4",
+    "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Berton_Rethinking_Visual_Geo-Localization_for_Large-Scale_Applications_CVPR_2022_paper.pdf#page=7",
+    "dimension": 512,
+    "recall_percent": {
+      "1": 64.7,
+      "5": 73.3,
+      "10": 76.6
+    }
+  },
+  "timing": {
+    "database_transform_seconds": 0.052284790901467204,
+    "database_diagnostic_seconds": 0.16214695805683732,
+    "queries_transform_seconds": 0.002407791092991829,
+    "queries_diagnostic_seconds": 0.03138799988664687,
+    "transform_seconds": 0.05469258199445903,
+    "retrieval_seconds": 0.07147216680459678,
+    "index_seconds": 0.007309457985684276,
+    "search_seconds": 0.0641627088189125,
+    "evaluation_seconds": 0.13184803980402648,
+    "with_diagnostics_seconds": 0.32538299774751067
+  },
+  "adapter": {
+    "architecture": "large",
+    "seed": 123,
+    "adapter_class": "LargeResidualAdapter",
+    "source_git_commit": "d20255459197dd7632f8d37d3b95d0d9cb6366fa",
+    "trainable_parameters": 16512,
+    "checkpoint_path": "results/sf_xl/small/classical/large/seed123-semi-hard-3fe778dddb-20261217T155455066429Z/best_checkpoint.pt",
+    "checkpoint_sha256": "660fc8db9dde3694162cf5c8919034d247bde5a81d5e065e834b904251db6c68",
+    "best_epoch": 13,
+    "training": {
+      "strategy": "semi-hard",
+      "pool_size": 128,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "margin": 0.2,
+      "alpha": 0.1,
+      "batch_size": 256,
+      "max_epochs": 30,
+      "patience": 5,
+      "seed": 123,
+      "device": "cpu",
+      "optimizer": "AdamW",
+      "dtype": "float32",
+      "num_workers": 0,
+      "drop_last": false,
+      "shuffle": true
+    },
+    "mining": {
+      "strategy": "semi-hard",
+      "pool_size": 128,
+      "positive_radius_m": 25,
+      "negative_min_distance_m": 50,
+      "index": "faiss.IndexFlatIP, frozen train only",
+      "fallback": "uniform geographic negative",
+      "faiss_threads": 1
+    },
+    "train_manifest_sha256": "bac245e3df4c6e1298dd6d3747bd18e27dcbbab23f7a5dec63321538aabd04e7",
+    "validation_manifest_sha256": "8c46c2af4b44c666d0c63c16980cf46bddf58969512c421c125453ea506b6ba2",
+    "cosplace_checkpoint_sha256": "db09310a175e325fe25e7a460b41886ab9357b19c41d370a9ed3ed81bc9abf9f",
+    "best_validation_metrics": {
+      "recall_1": 90.8294757913174,
+      "recall_5": 95.82134367571625,
+      "recall_10": 96.88477417740523,
+      "recall_20": 97.74802952583511,
+      "mrr_20": 0.930011617111625
+    }
+  },
+  "changes": {
+    "delta_recall_1_pp": 0.0,
+    "delta_recall_5_pp": -0.5,
+    "delta_recall_10_pp": -0.09999999999999432,
+    "delta_recall_20_pp": -0.20000000000000284,
+    "delta_mrr_20": -0.0010002021671139394
+  }
+}

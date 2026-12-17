@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="450" viewBox="0 0 1240 450" role="img" aria-labelledby="title caption">
+<title id="title">Parameter count and inference cost</title><desc id="caption">CPU float32, four PyTorch threads and one FAISS thread. Timings cover one full database and query pass per checkpoint.</desc>
+<rect width="1240" height="450" fill="#FCFDFE"/>
+<g font-family="Inter, Helvetica, Arial, sans-serif">
+<text x="37.00" y="45.00" font-size="26" fill="#162A46" text-anchor="start" font-weight="700">Parameter count and inference cost</text>
+<text x="37.00" y="77.00" font-size="15" fill="#465F7B" text-anchor="start" font-weight="400">CPU float32, four PyTorch threads and one FAISS thread. Timings cover one full database and query pass per checkpoint.</text>
+<line x1="840.00" y1="36.00" x2="863.00" y2="36.00" stroke="#2855B6" stroke-width="3"/>
+<text x="871.00" y="42.00" font-size="15" fill="#2855B6" text-anchor="start" font-weight="600">Global</text>
+<line x1="966.00" y1="36.00" x2="989.00" y2="36.00" stroke="#C34D19" stroke-width="3"/>
+<text x="997.00" y="42.00" font-size="15" fill="#C34D19" text-anchor="start" font-weight="600">Large</text>
+<line x1="1092.00" y1="36.00" x2="1115.00" y2="36.00" stroke="#007769" stroke-width="3"/>
+<text x="1123.00" y="42.00" font-size="15" fill="#007769" text-anchor="start" font-weight="600">Small</text>
+<text x="249.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Mean Recall@1 (%)</text>
+<text x="249.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Trainable parameters · log scale</text>
+<text x="87.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">67.50</text>
+<line x1="97.00" y1="370.00" x2="401.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">67.75</text>
+<line x1="97.00" y1="312.50" x2="401.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">68.00</text>
+<line x1="97.00" y1="255.00" x2="401.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">68.25</text>
+<line x1="97.00" y1="197.50" x2="401.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">68.50</text>
+<line x1="97.00" y1="140.00" x2="401.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="97.00" y1="324.00" x2="401.00" y2="324.00" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="640.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Adapter transform (ms)</text>
+<text x="640.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Training seed</text>
+<text x="478.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0</text>
+<line x1="488.00" y1="370.00" x2="792.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">25</text>
+<line x1="488.00" y1="312.50" x2="792.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">50</text>
+<line x1="488.00" y1="255.00" x2="792.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">75</text>
+<line x1="488.00" y1="197.50" x2="792.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">100</text>
+<line x1="488.00" y1="140.00" x2="792.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="1031.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Full evaluation (ms)</text>
+<text x="1031.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Dashed line is frozen evaluation</text>
+<text x="869.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0</text>
+<line x1="879.00" y1="370.00" x2="1183.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">50</text>
+<line x1="879.00" y1="312.50" x2="1183.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">100</text>
+<line x1="879.00" y1="255.00" x2="1183.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">150</text>
+<line x1="879.00" y1="197.50" x2="1183.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">200</text>
+<line x1="879.00" y1="140.00" x2="1183.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="879.00" y1="280.88" x2="1183.00" y2="280.88" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="538.67" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">42</text>
+<text x="640.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">123</text>
+<text x="741.33" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">456</text>
+<text x="929.67" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">42</text>
+<text x="1031.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">123</text>
+<text x="1132.33" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">456</text>
+<circle cx="523.67" cy="199.15" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global</title></circle>
+<circle cx="914.67" cy="195.32" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global</title></circle>
+<circle cx="625.00" cy="210.79" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global</title></circle>
+<circle cx="1016.00" cy="201.34" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global</title></circle>
+<circle cx="726.33" cy="204.15" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global</title></circle>
+<circle cx="1117.33" cy="197.49" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global</title></circle>
+<circle cx="360.09" cy="270.33" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global</title></circle>
+<text x="360.09" y="255.33" font-size="14" fill="#2855B6" text-anchor="middle" font-weight="600">Global</text>
+<text x="360.09" y="395.00" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">262,656</text>
+<circle cx="538.67" cy="235.05" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large</title></circle>
+<circle cx="929.67" cy="212.53" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large</title></circle>
+<circle cx="640.00" cy="244.21" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large</title></circle>
+<circle cx="1031.00" cy="218.37" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large</title></circle>
+<circle cx="741.33" cy="247.18" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large</title></circle>
+<circle cx="1132.33" cy="218.80" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large</title></circle>
+<circle cx="245.94" cy="262.67" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large</title></circle>
+<text x="245.94" y="247.67" font-size="14" fill="#C34D19" text-anchor="middle" font-weight="600">Large</text>
+<text x="245.94" y="395.00" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">16,512</text>
+<circle cx="553.67" cy="232.27" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small</title></circle>
+<circle cx="944.67" cy="212.09" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small</title></circle>
+<circle cx="655.00" cy="227.42" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small</title></circle>
+<circle cx="1046.00" cy="208.48" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small</title></circle>
+<circle cx="756.33" cy="246.77" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small</title></circle>
+<circle cx="1147.33" cy="218.66" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small</title></circle>
+<circle cx="132.50" cy="255.00" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small</title></circle>
+<text x="132.50" y="240.00" font-size="14" fill="#007769" text-anchor="middle" font-weight="600">Small</text>
+<text x="132.50" y="395.00" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">1,056</text>
+</g>
+</svg>
