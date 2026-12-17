@@ -1,0 +1,62 @@
+{
+  "test_v1": {
+    "database": {
+      "rows": 27191,
+      "dimension": 512,
+      "mean_norm": 1.0,
+      "descriptor_variance": 0.0019332983804865077,
+      "effective_rank": 327.0100390883649,
+      "original_adapted_cosine": 0.9934808015823364,
+      "residual_norm": 1.1366453170776367,
+      "scaled_residual_norm": 0.11366452276706696,
+      "max_descriptor_change": 0.03466410934925079,
+      "max_l2_change": 0.20465785264968872,
+      "nonfinite": 0,
+      "possible_collapse": false
+    },
+    "queries": {
+      "rows": 1000,
+      "dimension": 512,
+      "mean_norm": 1.0,
+      "descriptor_variance": 0.0018923254897454684,
+      "effective_rank": 257.21660481841514,
+      "original_adapted_cosine": 0.9934581518173218,
+      "residual_norm": 1.1394529342651367,
+      "scaled_residual_norm": 0.11394529789686203,
+      "max_descriptor_change": 0.029673300683498383,
+      "max_l2_change": 0.18836769461631775,
+      "nonfinite": 0,
+      "possible_collapse": false
+    }
+  },
+  "validation": {
+    "database": {
+      "rows": 8015,
+      "dimension": 512,
+      "mean_norm": 1.0,
+      "descriptor_variance": 0.0019443226250020415,
+      "effective_rank": 361.3588030174524,
+      "original_adapted_cosine": 0.9933130741119385,
+      "residual_norm": 1.1480331420898438,
+      "scaled_residual_norm": 0.11480331420898438,
+      "max_descriptor_change": 0.03489844128489494,
+      "max_l2_change": 0.2162354588508606,
+      "nonfinite": 0,
+      "possible_collapse": false
+    },
+    "queries": {
+      "rows": 7993,
+      "dimension": 512,
+      "mean_norm": 1.0,
+      "descriptor_variance": 0.0019445091863603322,
+      "effective_rank": 361.11242709394537,
+      "original_adapted_cosine": 0.9933024048805237,
+      "residual_norm": 1.149009108543396,
+      "scaled_residual_norm": 0.11490093171596527,
+      "max_descriptor_change": 0.03475010395050049,
+      "max_l2_change": 0.21642372012138367,
+      "nonfinite": 0,
+      "possible_collapse": false
+    }
+  }
+}

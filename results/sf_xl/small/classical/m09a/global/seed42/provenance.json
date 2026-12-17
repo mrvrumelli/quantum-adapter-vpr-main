@@ -1,0 +1,95 @@
+{
+  "frozen_plan_sha256": "9e0a3bd26a8a926e34a003b8654fd8a895ed5e131ce3023a9e663b8a81a2ac74",
+  "cache_sha256": {
+    "train": {
+      "manifest.json": "bac245e3df4c6e1298dd6d3747bd18e27dcbbab23f7a5dec63321538aabd04e7",
+      "descriptors.npz": "3b7542f024b6305691370b8245181f181f0350be67d2c4ef1170824760a4aef7",
+      "coordinates.npz": "49cbe1c0b1916686d98b9f1c783fe46c353b63b1dd4fbe5a1dd5fcba2a3f17ed"
+    },
+    "val": {
+      "manifest.json": "8c46c2af4b44c666d0c63c16980cf46bddf58969512c421c125453ea506b6ba2",
+      "database.npz": "2fe3223720c1c3310116200ee221b74139dea0304903604660e37f3a48cdad38",
+      "queries.npz": "24f49c9000881be67eec95283506b33f6aa99179690d5753c95c1b702463ad28",
+      "ground_truth.npz": "cda6a2e81a53be637b4fba47778f183d27f781364e2807762f53b9f762f4353f"
+    },
+    "test_v1": {
+      "manifest.json": "dda128fd9ccdb31db53c4d07179553357923c5982ab5e07b345f8df45a801097",
+      "database.npz": "5cd2c8f8c9382a7dec1258d99af2b23bea9ab1ab77354ba1cc275a55613cdaa1",
+      "queries_v1.npz": "95cb4743770425cbbb700cc2e5cabcfe46739bb4838031c4fde42f86ec07eda0",
+      "ground_truth.npz": "d4028e193dffe27ff4154a708bc1bb8402c7703a4daa3cfc288a88b1985a9db1"
+    }
+  },
+  "m05_report_sha256": "1fbc2d9595a3fc009da10d50bc7659eed4a1fdf10e509cdca04832ddcc3ffebc",
+  "torch_threads": 4,
+  "device": "cpu",
+  "dtype": "float32",
+  "batch_size": 256,
+  "faiss_threads": 1,
+  "evaluator_sha256": "28e87861b65edb461113b18ad0df605a42826f5d5fb50d65b5b6e1df96d86b73",
+  "test_manifest_sha256": "dda128fd9ccdb31db53c4d07179553357923c5982ab5e07b345f8df45a801097",
+  "cosplace_checkpoint_sha256": "db09310a175e325fe25e7a460b41886ab9357b19c41d370a9ed3ed81bc9abf9f",
+  "validation_baseline": {
+    "recall_1": 90.71687726760916,
+    "recall_5": 95.77129988740148,
+    "recall_10": 96.7596647066183,
+    "recall_20": 97.67296384336294,
+    "mrr_20": 0.9292368818144081
+  },
+  "test_baseline": {
+    "recall_1": 67.7,
+    "recall_5": 77.8,
+    "recall_10": 81.8,
+    "recall_20": 85.0,
+    "mrr_20": 0.7233605245030167
+  },
+  "m04_ordered_predictions_and_distances_match": true,
+  "adapter": {
+    "architecture": "global",
+    "seed": 42,
+    "adapter_class": "GlobalResidualAdapter",
+    "source_git_commit": "6054392b9a17bb655437507476f9c3290497a8f3",
+    "trainable_parameters": 262656,
+    "checkpoint_path": "results/sf_xl/small/classical/global/seed42-semi-hard-2be0fa3519-20261217T144727145802Z/best_checkpoint.pt",
+    "checkpoint_sha256": "9c633385234336e185d1f08732b554911873eb79843ec7a0ad3aa4b8f52dd01c",
+    "best_epoch": 1,
+    "training": {
+      "strategy": "semi-hard",
+      "pool_size": 128,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "margin": 0.2,
+      "alpha": 0.1,
+      "batch_size": 256,
+      "max_epochs": 30,
+      "patience": 5,
+      "seed": 42,
+      "device": "cpu",
+      "optimizer": "AdamW",
+      "dtype": "float32",
+      "num_workers": 0,
+      "drop_last": false,
+      "shuffle": true
+    },
+    "mining": {
+      "strategy": "semi-hard",
+      "pool_size": 128,
+      "positive_radius_m": 25,
+      "negative_min_distance_m": 50,
+      "index": "faiss.IndexFlatIP, frozen train only",
+      "fallback": "uniform geographic negative",
+      "faiss_threads": 1
+    },
+    "train_manifest_sha256": "bac245e3df4c6e1298dd6d3747bd18e27dcbbab23f7a5dec63321538aabd04e7",
+    "validation_manifest_sha256": "8c46c2af4b44c666d0c63c16980cf46bddf58969512c421c125453ea506b6ba2",
+    "cosplace_checkpoint_sha256": "db09310a175e325fe25e7a460b41886ab9357b19c41d370a9ed3ed81bc9abf9f",
+    "best_validation_metrics": {
+      "recall_1": 90.81696484423871,
+      "recall_5": 95.83385462279495,
+      "recall_10": 96.90979607156262,
+      "recall_20": 97.81058426122857,
+      "mrr_20": 0.93018881967776
+    }
+  },
+  "predictions_sha256": "dd1322f975017cd4d9c5c5e4f80cb3a4aa5e62f43d893dfcbd23103c72fa206c",
+  "per_query_sha256": "3b76f48035b3fd49e801c43b70461d11e4bcc6af3f60cc7e5067eb8db03c1234"
+}

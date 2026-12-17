@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="450" viewBox="0 0 1240 450" role="img" aria-labelledby="title caption">
+<title id="title">Where validation gains transferred</title><desc id="caption">Left and center, one point per checkpoint against each split’s frozen score. Right, means with the entire Test V1 database.</desc>
+<rect width="1240" height="450" fill="#FCFDFE"/>
+<g font-family="Inter, Helvetica, Arial, sans-serif">
+<text x="37.00" y="45.00" font-size="26" fill="#162A46" text-anchor="start" font-weight="700">Where validation gains transferred</text>
+<text x="37.00" y="77.00" font-size="15" fill="#465F7B" text-anchor="start" font-weight="400">Left and center, one point per checkpoint against each split’s frozen score. Right, means with the entire Test V1 database.</text>
+<line x1="840.00" y1="36.00" x2="863.00" y2="36.00" stroke="#2855B6" stroke-width="3"/>
+<text x="871.00" y="42.00" font-size="15" fill="#2855B6" text-anchor="start" font-weight="600">Global</text>
+<line x1="966.00" y1="36.00" x2="989.00" y2="36.00" stroke="#C34D19" stroke-width="3"/>
+<text x="997.00" y="42.00" font-size="15" fill="#C34D19" text-anchor="start" font-weight="600">Large</text>
+<line x1="1092.00" y1="36.00" x2="1115.00" y2="36.00" stroke="#007769" stroke-width="3"/>
+<text x="1123.00" y="42.00" font-size="15" fill="#007769" text-anchor="start" font-weight="600">Small</text>
+<text x="249.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Test change in Recall@1 (pp)</text>
+<text x="249.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Validation change in Recall@1 (pp)</text>
+<text x="87.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-0.10</text>
+<line x1="97.00" y1="370.00" x2="401.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.10</text>
+<line x1="97.00" y1="312.50" x2="401.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.30</text>
+<line x1="97.00" y1="255.00" x2="401.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.50</text>
+<line x1="97.00" y1="197.50" x2="401.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.70</text>
+<line x1="97.00" y1="140.00" x2="401.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="97.00" y1="341.25" x2="401.00" y2="341.25" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="97.00" y="395.00" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">0.000</text>
+<text x="173.00" y="395.00" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">0.045</text>
+<text x="249.00" y="395.00" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">0.090</text>
+<text x="325.00" y="395.00" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">0.135</text>
+<text x="401.00" y="395.00" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">0.180</text>
+<circle cx="266.04" cy="255.00" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global 42</title></circle>
+<circle cx="350.56" cy="283.75" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global 123</title></circle>
+<circle cx="244.91" cy="283.75" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global 456</title></circle>
+<circle cx="350.56" cy="283.75" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large 42</title></circle>
+<circle cx="287.17" cy="341.25" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large 123</title></circle>
+<circle cx="244.91" cy="168.75" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large 456</title></circle>
+<circle cx="308.30" cy="283.75" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small 42</title></circle>
+<circle cx="350.56" cy="197.50" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small 123</title></circle>
+<circle cx="287.17" cy="283.75" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small 456</title></circle>
+<text x="640.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Test change in MRR@20</text>
+<text x="640.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Validation change in MRR@20</text>
+<text x="478.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-0.00150</text>
+<line x1="488.00" y1="370.00" x2="792.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-0.00025</text>
+<line x1="488.00" y1="312.50" x2="792.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.00100</text>
+<line x1="488.00" y1="255.00" x2="792.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.00225</text>
+<line x1="488.00" y1="197.50" x2="792.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.00350</text>
+<line x1="488.00" y1="140.00" x2="792.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="488.00" y1="301.00" x2="792.00" y2="301.00" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="488.00" y="395.00" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">0.0000</text>
+<text x="564.00" y="395.00" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">0.0004</text>
+<text x="640.00" y="395.00" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">0.0008</text>
+<text x="716.00" y="395.00" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">0.0012</text>
+<text x="792.00" y="395.00" font-size="13" fill="#465F7B" text-anchor="middle" font-weight="400">0.0016</text>
+<circle cx="668.87" cy="295.23" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global 42</title></circle>
+<circle cx="742.27" cy="286.97" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global 123</title></circle>
+<circle cx="692.67" cy="319.70" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global 456</title></circle>
+<circle cx="699.14" cy="283.91" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large 42</title></circle>
+<circle cx="635.20" cy="347.01" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large 123</title></circle>
+<circle cx="647.40" cy="176.00" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large 456</title></circle>
+<circle cx="640.46" cy="281.14" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small 42</title></circle>
+<circle cx="687.36" cy="199.81" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small 123</title></circle>
+<circle cx="642.75" cy="293.28" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small 456</title></circle>
+<text x="1031.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Mean Recall@1 change (pp)</text>
+<text x="1031.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Distance to nearest train image</text>
+<text x="869.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-0.6</text>
+<line x1="879.00" y1="370.00" x2="1183.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-0.3</text>
+<line x1="879.00" y1="312.50" x2="1183.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.0</text>
+<line x1="879.00" y1="255.00" x2="1183.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.3</text>
+<line x1="879.00" y1="197.50" x2="1183.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.6</text>
+<line x1="879.00" y1="140.00" x2="1183.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="879.00" y1="255.00" x2="1183.00" y2="255.00" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="955.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">≤ 25 m</text>
+<text x="1107.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">&gt; 25 m</text>
+<line x1="940.00" y1="255.00" x2="940.00" y2="325.99" stroke="#2855B6" stroke-width="2"/>
+<circle cx="940.00" cy="325.99" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global -0.370 pp</title></circle>
+<line x1="955.00" y1="255.00" x2="955.00" y2="302.33" stroke="#C34D19" stroke-width="2"/>
+<circle cx="955.00" cy="302.33" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large -0.247 pp</title></circle>
+<line x1="970.00" y1="255.00" x2="970.00" y2="255.00" stroke="#007769" stroke-width="2"/>
+<circle cx="970.00" cy="255.00" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small -0.000 pp</title></circle>
+<line x1="1092.00" y1="255.00" x2="1092.00" y2="167.48" stroke="#2855B6" stroke-width="2"/>
+<circle cx="1092.00" cy="167.48" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global +0.457 pp</title></circle>
+<line x1="1107.00" y1="255.00" x2="1107.00" y2="167.48" stroke="#C34D19" stroke-width="2"/>
+<circle cx="1107.00" cy="167.48" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large +0.457 pp</title></circle>
+<line x1="1122.00" y1="255.00" x2="1122.00" y2="176.23" stroke="#007769" stroke-width="2"/>
+<circle cx="1122.00" cy="176.23" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small +0.411 pp</title></circle>
+</g>
+</svg>

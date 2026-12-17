@@ -541,7 +541,7 @@ includes per-seed scores, paired query changes, learning curves and
 reproduction commands. All 18 checkpoints reproduced their recorded
 validation metrics. The [frozen M09-A manifest](results/sf_xl/small/classical/m08a_final/evaluation_manifest.json)
 retains all nine selected checkpoints. The weights remain local.
-Trained adapters have not been evaluated on Test V1.
+Test V1 stayed reserved until the M09-A evaluation below.
 
 ## M08-A — Train a classical adapter from M07 caches
 
@@ -597,7 +597,7 @@ same software, hardware and thread settings for comparisons across branches.
   Every validation transforms both splits in evaluation mode and scores all
   queries using M04 exact L2 search. Maximize unrounded Recall@1 then
   MRR@20, keeping the earliest tie including epoch 0. Stop at 30 epochs
-  or after 5 epochs without a better score. Test V1 stays reserved.
+  or after 5 epochs without a better score. Test V1 is excluded from selection.
 * Training loss and similarities are sample means measured before each update.
   Gradient norm is the mean step L2 norm over all parameter gradients. Weight
   norm includes bias and update norm is net displacement over the epoch.
@@ -619,3 +619,28 @@ same software, hardware and thread settings for comparisons across branches.
   `best_checkpoint.pt` and `final_checkpoint.pt` include adapter and optimizer
   states, epoch, history and provenance. Resume continues from the final
   completed epoch and checks metadata against the original configuration.
+
+
+## M09-A — Classical adapters on SF-XL Small Test V1
+
+All nine validation-selected checkpoints were evaluated without training or
+feature extraction. The frozen M04 baseline matched all 20,000 ordered
+indices and distances exactly. Results below use all 1,000 queries, including
+34 without positives. Recall is in percent. Changes are percentage points.
+
+| Model | R@1 mean ± sample SD | ΔR@1 | R@5 | R@10 | R@20 | MRR@20 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Frozen CosPlace | 67.700 | — | 77.800 | 81.800 | 85.000 | 0.723361 |
+| Global | 67.933 ± 0.058 | +0.233 | 77.633 | 81.567 | 85.067 | 0.723369 |
+| Large | 67.967 ± 0.306 | +0.267 | 77.467 | 81.633 | 85.067 | 0.724057 |
+| Small | 68.000 ± 0.173 | +0.300 | 77.467 | 81.267 | 84.833 | 0.724294 |
+
+Global and Small improved Recall@1 for all three seeds. Large improved
+twice and tied once. Small also improved MRR@20 for every seed. All nine
+runs reduced Recall@5 and Recall@10. The exploratory paired intervals for
+each architecture's mean top-1 change include zero. The test queries share
+geography with training locations and the Small and Full benchmarks differ.
+
+See the [measured evaluation](results/sf_xl/small/classical/m09a/README.md)
+for individual checkpoints, geographic groups, uncertainty, diagnostics,
+inference timings and [reproduction commands](results/sf_xl/small/classical/m09a/README.md#reproduction).

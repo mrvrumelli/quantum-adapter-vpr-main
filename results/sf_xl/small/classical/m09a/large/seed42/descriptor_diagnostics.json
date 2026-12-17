@@ -1,0 +1,62 @@
+{
+  "test_v1": {
+    "database": {
+      "rows": 27191,
+      "dimension": 512,
+      "mean_norm": 1.0,
+      "descriptor_variance": 0.0019292805979512883,
+      "effective_rank": 320.82328643829635,
+      "original_adapted_cosine": 0.9882873296737671,
+      "residual_norm": 1.5343865156173706,
+      "scaled_residual_norm": 0.15343865752220154,
+      "max_descriptor_change": 0.046656928956508636,
+      "max_l2_change": 0.22352811694145203,
+      "nonfinite": 0,
+      "possible_collapse": false
+    },
+    "queries": {
+      "rows": 1000,
+      "dimension": 512,
+      "mean_norm": 1.0,
+      "descriptor_variance": 0.0018927005758949283,
+      "effective_rank": 253.40510861938384,
+      "original_adapted_cosine": 0.9882299900054932,
+      "residual_norm": 1.5384713411331177,
+      "scaled_residual_norm": 0.15384714305400848,
+      "max_descriptor_change": 0.043473463505506516,
+      "max_l2_change": 0.1952793449163437,
+      "nonfinite": 0,
+      "possible_collapse": false
+    }
+  },
+  "validation": {
+    "database": {
+      "rows": 8015,
+      "dimension": 512,
+      "mean_norm": 1.0,
+      "descriptor_variance": 0.0019404615321872406,
+      "effective_rank": 354.04043790336453,
+      "original_adapted_cosine": 0.9881893992424011,
+      "residual_norm": 1.5401561260223389,
+      "scaled_residual_norm": 0.15401561558246613,
+      "max_descriptor_change": 0.04633576050400734,
+      "max_l2_change": 0.22321996092796326,
+      "nonfinite": 0,
+      "possible_collapse": false
+    },
+    "queries": {
+      "rows": 7993,
+      "dimension": 512,
+      "mean_norm": 1.0,
+      "descriptor_variance": 0.0019403251035150853,
+      "effective_rank": 353.7162140555246,
+      "original_adapted_cosine": 0.9882012009620667,
+      "residual_norm": 1.539470911026001,
+      "scaled_residual_norm": 0.15394708514213562,
+      "max_descriptor_change": 0.054078441113233566,
+      "max_l2_change": 0.22061285376548767,
+      "nonfinite": 0,
+      "possible_collapse": false
+    }
+  }
+}

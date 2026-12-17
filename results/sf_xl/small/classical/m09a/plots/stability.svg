@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="450" viewBox="0 0 1240 450" role="img" aria-labelledby="title caption">
+<title id="title">Descriptor stability</title><desc id="caption">Means across seeds on the Test V1 database and queries. Rank change is relative to each collection’s own frozen descriptors.</desc>
+<rect width="1240" height="450" fill="#FCFDFE"/>
+<g font-family="Inter, Helvetica, Arial, sans-serif">
+<text x="37.00" y="45.00" font-size="26" fill="#162A46" text-anchor="start" font-weight="700">Descriptor stability</text>
+<text x="37.00" y="77.00" font-size="15" fill="#465F7B" text-anchor="start" font-weight="400">Means across seeds on the Test V1 database and queries. Rank change is relative to each collection’s own frozen descriptors.</text>
+<line x1="840.00" y1="36.00" x2="863.00" y2="36.00" stroke="#2855B6" stroke-width="3"/>
+<text x="871.00" y="42.00" font-size="15" fill="#2855B6" text-anchor="start" font-weight="600">Global</text>
+<line x1="966.00" y1="36.00" x2="989.00" y2="36.00" stroke="#C34D19" stroke-width="3"/>
+<text x="997.00" y="42.00" font-size="15" fill="#C34D19" text-anchor="start" font-weight="600">Large</text>
+<line x1="1092.00" y1="36.00" x2="1115.00" y2="36.00" stroke="#007769" stroke-width="3"/>
+<text x="1123.00" y="42.00" font-size="15" fill="#007769" text-anchor="start" font-weight="600">Small</text>
+<text x="249.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Effective rank change</text>
+<text x="249.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Descriptor collection</text>
+<text x="87.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-10</text>
+<line x1="97.00" y1="370.00" x2="401.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-7</text>
+<line x1="97.00" y1="312.50" x2="401.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-4</text>
+<line x1="97.00" y1="255.00" x2="401.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">-1</text>
+<line x1="97.00" y1="197.50" x2="401.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">2</text>
+<line x1="97.00" y1="140.00" x2="401.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="97.00" y1="178.33" x2="401.00" y2="178.33" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="173.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Database</text>
+<text x="325.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Queries</text>
+<circle cx="158.00" cy="223.23" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global -2.34244</title></circle>
+<circle cx="173.00" cy="341.69" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large -8.52283</title></circle>
+<circle cx="188.00" cy="206.08" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small -1.44784</title></circle>
+<circle cx="310.00" cy="210.40" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global -1.67318</title></circle>
+<circle cx="325.00" cy="287.77" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large -5.70963</title></circle>
+<circle cx="340.00" cy="197.74" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small -1.01230</title></circle>
+<text x="640.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Original–adapted cosine</text>
+<text x="640.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Descriptor collection</text>
+<text x="478.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.984</text>
+<line x1="488.00" y1="370.00" x2="792.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.989</text>
+<line x1="488.00" y1="312.50" x2="792.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.994</text>
+<line x1="488.00" y1="255.00" x2="792.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.999</text>
+<line x1="488.00" y1="197.50" x2="792.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">1.004</text>
+<line x1="488.00" y1="140.00" x2="792.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="488.00" y1="186.00" x2="792.00" y2="186.00" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="564.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Database</text>
+<text x="716.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Queries</text>
+<circle cx="549.00" cy="261.40" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global 0.99344</title></circle>
+<circle cx="564.00" cy="322.13" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large 0.98816</title></circle>
+<circle cx="579.00" cy="212.49" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small 0.99770</title></circle>
+<circle cx="701.00" cy="261.55" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global 0.99343</title></circle>
+<circle cx="716.00" cy="322.71" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large 0.98811</title></circle>
+<circle cx="731.00" cy="212.26" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small 0.99772</title></circle>
+<text x="1031.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Mean scaled correction</text>
+<text x="1031.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Descriptor collection</text>
+<text x="869.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.00</text>
+<line x1="879.00" y1="370.00" x2="1183.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.05</text>
+<line x1="879.00" y1="312.50" x2="1183.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.10</text>
+<line x1="879.00" y1="255.00" x2="1183.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.15</text>
+<line x1="879.00" y1="197.50" x2="1183.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.20</text>
+<line x1="879.00" y1="140.00" x2="1183.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="879.00" y1="370.00" x2="1183.00" y2="370.00" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="955.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Database</text>
+<text x="1107.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Queries</text>
+<circle cx="940.00" cy="238.94" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global 0.11396</title></circle>
+<circle cx="955.00" cy="199.83" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large 0.14798</title></circle>
+<circle cx="970.00" cy="292.08" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small 0.06776</title></circle>
+<circle cx="1092.00" cy="238.73" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>global 0.11415</title></circle>
+<circle cx="1107.00" cy="199.41" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>large 0.14834</title></circle>
+<circle cx="1122.00" cy="292.40" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>small 0.06748</title></circle>
+</g>
+</svg>
