@@ -1,0 +1,104 @@
+{
+  "pytest": "8.4.2",
+  "selection": "test_quantum or test_adapters or test_branch_training_entry_point or test_triplets or test_m08a_report or test_pinned_roster_and_digest or test_tampered_checkpoint_rejected_before_loading or test_exact_adapter_shapes_and_counts or test_frozen_only_no_gradients_no_backbone_no_updates or test_group_bootstrap_resamples_intact_pairs_and_preserves_query_weights or test_seed_statistics_require_three_distinct_seeds or test_selection_uses_unrounded_mrr_then_earliest_epoch or test_effective_rank_and_warning_flags or test_cosine_hinge_easy_violating_and_hard or test_validation_rejects_reserved_data_before_scoring or test_pinned_hub_and_freeze or test_checkpoint_verified_before_hub_load or test_unavailable_devices_do_not_fall_back or test_cuda_index or test_cli_shows_where_it_looked_for_missing_image or test_utm_uses_basename_and_retains_precision or test_bad_coordinates",
+  "branches": {
+    "main": {
+      "commit": "009abdc4865ab7da2125a048b026e1ede3824067",
+      "quantum_passed": 43,
+      "classical_passed": 37,
+      "passed": 80,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "deselected": 71,
+      "passed_by_module": {
+        "tests.test_cache": 1,
+        "tests.test_extractor": 4,
+        "tests.test_m08a_report": 4,
+        "tests.test_m09a": 8,
+        "tests.test_quantum": 43,
+        "tests.test_sf_xl": 7,
+        "tests.test_training": 4,
+        "tests.test_triplets": 9
+      }
+    },
+    "global": {
+      "commit": "084bd3dac69d728aeca856075d4523f9bfc02e25",
+      "quantum_passed": 46,
+      "classical_passed": 42,
+      "passed": 88,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "deselected": 75,
+      "passed_by_module": {
+        "tests.test_adapters": 4,
+        "tests.test_cache": 1,
+        "tests.test_extractor": 4,
+        "tests.test_m08a_report": 4,
+        "tests.test_m09a": 8,
+        "tests.test_quantum": 43,
+        "tests.test_quantum_branch": 3,
+        "tests.test_sf_xl": 7,
+        "tests.test_train_adapter": 1,
+        "tests.test_training": 4,
+        "tests.test_triplets": 9
+      }
+    },
+    "large": {
+      "commit": "2e6392db3aa22091d12937b2ddd0771f9277359d",
+      "quantum_passed": 46,
+      "classical_passed": 42,
+      "passed": 88,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "deselected": 75,
+      "passed_by_module": {
+        "tests.test_adapters": 4,
+        "tests.test_cache": 1,
+        "tests.test_extractor": 4,
+        "tests.test_m08a_report": 4,
+        "tests.test_m09a": 8,
+        "tests.test_quantum": 43,
+        "tests.test_quantum_branch": 3,
+        "tests.test_sf_xl": 7,
+        "tests.test_train_adapter": 1,
+        "tests.test_training": 4,
+        "tests.test_triplets": 9
+      }
+    },
+    "small": {
+      "commit": "bff177bebc35ea26dd2a68f13e1e41b5283cf5a9",
+      "quantum_passed": 46,
+      "classical_passed": 42,
+      "passed": 88,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "deselected": 75,
+      "passed_by_module": {
+        "tests.test_adapters": 4,
+        "tests.test_cache": 1,
+        "tests.test_extractor": 4,
+        "tests.test_m08a_report": 4,
+        "tests.test_m09a": 8,
+        "tests.test_quantum": 43,
+        "tests.test_quantum_branch": 3,
+        "tests.test_sf_xl": 7,
+        "tests.test_train_adapter": 1,
+        "tests.test_training": 4,
+        "tests.test_triplets": 9
+      }
+    }
+  },
+  "excluded": "Only selected, non-evaluating regression checks were run. Image I/O, CosPlace backbone execution, retrieval, Test V1, mining and optimizer updates are out of scope.",
+  "classical_preservation": {
+    "path": "results/sf_xl/small/classical",
+    "files": 160,
+    "checkpoints": 18,
+    "before_sha256": "9fa6cee3436dc88f5d402216a7d25af722961dacebc8c18e36e04d845b31af7a",
+    "after_sha256": "9fa6cee3436dc88f5d402216a7d25af722961dacebc8c18e36e04d845b31af7a",
+    "matched": true
+  }
+}

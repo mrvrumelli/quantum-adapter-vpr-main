@@ -1,0 +1,65 @@
+{
+  "global": {
+    "sample": {
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rows_sha256": "7ee15fcee7edafed4657dcbad092cbb0955a6a38037e658073a57efce68f44d2",
+      "archive_sha256_from_manifest": "3b7542f024b6305691370b8245181f181f0350be67d2c4ef1170824760a4aef7"
+    },
+    "commit": "084bd3dac69d728aeca856075d4523f9bfc02e25",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.11.9",
+    "torch": "2.8.0",
+    "pennylane": "0.43.1",
+    "numpy": "2.2.6",
+    "threads": 4,
+    "warmups": 2,
+    "repeats": 7
+  },
+  "large": {
+    "sample": {
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rows_sha256": "7ee15fcee7edafed4657dcbad092cbb0955a6a38037e658073a57efce68f44d2",
+      "archive_sha256_from_manifest": "3b7542f024b6305691370b8245181f181f0350be67d2c4ef1170824760a4aef7"
+    },
+    "commit": "2e6392db3aa22091d12937b2ddd0771f9277359d",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.11.9",
+    "torch": "2.8.0",
+    "pennylane": "0.43.1",
+    "numpy": "2.2.6",
+    "threads": 4,
+    "warmups": 2,
+    "repeats": 7
+  },
+  "small": {
+    "sample": {
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rows_sha256": "7ee15fcee7edafed4657dcbad092cbb0955a6a38037e658073a57efce68f44d2",
+      "archive_sha256_from_manifest": "3b7542f024b6305691370b8245181f181f0350be67d2c4ef1170824760a4aef7"
+    },
+    "commit": "bff177bebc35ea26dd2a68f13e1e41b5283cf5a9",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.11.9",
+    "torch": "2.8.0",
+    "pennylane": "0.43.1",
+    "numpy": "2.2.6",
+    "threads": 4,
+    "warmups": 2,
+    "repeats": 7
+  }
+}
