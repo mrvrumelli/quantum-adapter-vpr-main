@@ -1,0 +1,19 @@
+# CPU reference environment for M06-B.1, including the classical/test pins.
+-r requirements.txt
+PennyLane==0.43.1
+pennylane-lightning==0.43.0
+appdirs==1.4.4
+autograd==1.9.1
+autoray==0.8.0
+cachetools==8.0.5
+certifi==2026.11.20
+charset-normalizer==3.5.3
+diastatic-malt==2.15.3
+gast==0.6.0
+idna==3.22
+requests==2.34.2
+rustworkx==0.18.1
+scipy-openblas32==0.3.34.481.6
+termcolor==3.4.0
+tomlkit==0.15.3
+urllib3==2.8.1
