@@ -729,3 +729,22 @@ rows 0–3 from the training archive and skip if it is absent. To run the
 diagnostics and CPU benchmark on an experiment branch, execute
 `python -m scripts.m06b1 "$(git branch --show-current)"` from the project root.
 The diagnostic requires the existing M07 training cache.
+
+## M06-B.1 — Global quantum core
+
+This branch adds [GlobalQuantumCore](src/cosplace_vpr/quantum_core.py) alongside
+the unchanged [GlobalResidualAdapter](src/cosplace_vpr/adapters.py).
+The full 512-D input goes through a single nine-qubit circuit.
+At depth three, the single parameter tensor has shape `(3, 9, 3)`
+and contains 81 angles. Each application uses 81 rotations and 24 CNOTs.
+Each descriptor uses 81 rotations and 24 CNOTs, excluding amplitude preparation.
+The simulator stops at the state. Readout remains open.
+
+```python
+import torch
+from cosplace_vpr.quantum_core import GlobalQuantumCore
+
+core = GlobalQuantumCore(num_layers=3, seed=42, init_std=0.01)
+batch = torch.nn.functional.normalize(torch.randn(2, 512), dim=1)
+assert core(batch).states.shape == (2, 1, 512)
+```
