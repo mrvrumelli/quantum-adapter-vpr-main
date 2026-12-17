@@ -645,6 +645,34 @@ See the [measured evaluation](results/sf_xl/small/classical/m09a/README.md)
 for individual checkpoints, geographic groups, uncertainty, diagnostics,
 inference timings and [reproduction commands](results/sf_xl/small/classical/m09a/README.md#reproduction).
 
+## M06-B.2 and M08-B — Short quantum pilots
+
+The [pilot results and reproduction commands](results/sf_xl/small/quantum/pilot/README.md)
+cover three epochs on the same 2,048 training anchors and a complete
+Small Validation evaluation. The [probability adapter](src/cosplace_vpr/quantum_adapter.py)
+wraps the unchanged branch core. The M06-B.1 sections below describe the
+earlier state-only interface.
+
+After installing `requirements-quantum.txt`, use the corresponding branch
+class. For example, on `large` run
+
+```python
+import torch
+from cosplace_vpr.quantum_core import LargeQuantumCore
+from cosplace_vpr.quantum_adapter import QuantumResidualAdapter
+
+adapter = QuantumResidualAdapter(LargeQuantumCore(seed=42, num_layers=3))
+x = torch.nn.functional.normalize(torch.randn(8, 512), dim=1)
+reference = adapter.prepare_reference(x)
+y = adapter(x, reference=reference)
+assert y.shape == x.shape
+```
+
+For repeated batches, prepare the frozen bank once and supply
+`adapter(x[ids], reference=reference, indices=ids)`. The cache checks the
+snapshot, layout and input values. A standalone call without a bank computes
+a fresh frozen reference. The pilot always passes the bank.
+
 ## M06-B.1 — Quantum simulator cores
 
 All three cores passed [final verification](results/sf_xl/small/quantum/m06b1/README.md)
@@ -652,7 +680,7 @@ on synthetic inputs and the same 1,024 M07 training descriptors. The report
 includes circuit diagrams, block norm distributions, gradient checks,
 CPU benchmarks and reproduction commands.
 
-**Incomplete until readout is designed.** This milestone ends at the simulator
+**M06-B.1 scope.** This milestone ends at the simulator
 state. It produces no corrected descriptor. The classical adapters, weights and
 reports remain independent of these modules.
 
