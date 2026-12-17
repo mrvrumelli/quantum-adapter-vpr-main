@@ -1,0 +1,5 @@
+0: ─╭|Ψ⟩──RY──RZ──RY─╭●──RY──RZ──RY─────╭●───RY──RZ──RY─────╭●────────────┤  State
+1: ─├|Ψ⟩──RY──RZ──RY─╰X─╭●───RY──RZ──RY─╰X──╭●───RY──RZ──RY─╰X──╭●────────┤  State
+2: ─├|Ψ⟩──RY──RZ──RY────╰X──╭●───RY──RZ──RY─╰X──╭●───RY──RZ──RY─╰X──╭●────┤  State
+3: ─├|Ψ⟩──RY──RZ──RY────────╰X──╭●───RY──RZ──RY─╰X──╭●───RY──RZ──RY─╰X─╭●─┤  State
+4: ─╰|Ψ⟩──RY──RZ──RY────────────╰X───RY──RZ──RY─────╰X───RY──RZ──RY────╰X─┤  State

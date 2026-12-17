@@ -595,6 +595,8 @@ inference timings and [reproduction commands](results/sf_xl/small/classical/m09a
 
 ## M06-B.1 — Quantum simulator cores
 
+See the [measured CPU results, circuit diagrams and reproduction commands](results/sf_xl/small/quantum/m06b1/README.md).
+
 **Incomplete until readout is designed.** This milestone ends at the simulator
 state. It produces no corrected descriptor. The classical adapters, weights and
 reports remain independent of these modules.
