@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="450" viewBox="0 0 1240 450" role="img" aria-labelledby="title caption">
+<title id="title">Small MLP  ·  SF-XL Small Validation</title><desc id="caption">Dots mark selected epochs. Dashed lines show frozen scores. Each curve ends at early stopping.</desc>
+<rect width="1240" height="450" fill="#FCFDFE"/>
+<g font-family="Inter, Helvetica, Arial, sans-serif">
+<text x="37.00" y="45.00" font-size="26" fill="#162A46" text-anchor="start" font-weight="700">Small MLP  ·  SF-XL Small Validation</text>
+<text x="37.00" y="77.00" font-size="15" fill="#465F7B" text-anchor="start" font-weight="400">Dots mark selected epochs. Dashed lines show frozen scores. Each curve ends at early stopping.</text>
+<line x1="840.00" y1="36.00" x2="863.00" y2="36.00" stroke="#2855B6" stroke-width="3"/>
+<text x="871.00" y="42.00" font-size="15" fill="#2855B6" text-anchor="start" font-weight="600">Seed 42</text>
+<line x1="966.00" y1="36.00" x2="989.00" y2="36.00" stroke="#C34D19" stroke-width="3"/>
+<text x="997.00" y="42.00" font-size="15" fill="#C34D19" text-anchor="start" font-weight="600">Seed 123</text>
+<line x1="1092.00" y1="36.00" x2="1115.00" y2="36.00" stroke="#007769" stroke-width="3"/>
+<text x="1123.00" y="42.00" font-size="15" fill="#007769" text-anchor="start" font-weight="600">Seed 456</text>
+<text x="249.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Train hinge loss</text>
+<text x="249.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Epoch</text>
+<text x="87.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.01286</text>
+<line x1="97.00" y1="370.00" x2="401.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.01312</text>
+<line x1="97.00" y1="312.50" x2="401.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.01338</text>
+<line x1="97.00" y1="255.00" x2="401.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.01364</text>
+<line x1="97.00" y1="197.50" x2="401.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="87.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.01389</text>
+<line x1="97.00" y1="140.00" x2="401.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="97.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">0</text>
+<text x="154.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">3</text>
+<text x="211.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">6</text>
+<text x="268.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">9</text>
+<text x="325.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">12</text>
+<text x="401.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">16</text>
+<polyline points="116.00,192.50 135.00,237.53 154.00,186.47 173.00,266.34 192.00,303.40 211.00,288.85 230.00,316.03 249.00,317.48 268.00,326.32 287.00,303.38" stroke="#2855B6" stroke-width="2.5" fill="none" stroke-linejoin="round"><title>Seed 42</title></polyline>
+<polyline points="116.00,202.55 135.00,233.63 154.00,266.50 173.00,297.40 192.00,292.15 211.00,244.20 230.00,332.33 249.00,267.86 268.00,323.33 287.00,317.54" stroke="#C34D19" stroke-width="2.5" fill="none" stroke-linejoin="round"><title>Seed 123</title></polyline>
+<polyline points="116.00,209.60 135.00,162.26 154.00,231.76 173.00,261.07 192.00,277.41 211.00,230.70 230.00,240.68 249.00,331.74 268.00,285.12 287.00,283.38 306.00,276.80 325.00,335.06 344.00,341.30 363.00,347.74 382.00,317.06 401.00,264.17" stroke="#007769" stroke-width="2.5" fill="none" stroke-linejoin="round"><title>Seed 456</title></polyline>
+<circle cx="192.00" cy="303.40" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>Seed 42, epoch 5, 0.013162</title></circle>
+<circle cx="192.00" cy="292.15" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>Seed 123, epoch 5, 0.013213</title></circle>
+<circle cx="306.00" cy="276.80" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>Seed 456, epoch 11, 0.013282</title></circle>
+<text x="640.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Validation R@1 (%)</text>
+<text x="640.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Epoch</text>
+<text x="478.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">90.663</text>
+<line x1="488.00" y1="370.00" x2="792.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">90.737</text>
+<line x1="488.00" y1="312.50" x2="792.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">90.811</text>
+<line x1="488.00" y1="255.00" x2="792.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">90.884</text>
+<line x1="488.00" y1="197.50" x2="792.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="478.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">90.958</text>
+<line x1="488.00" y1="140.00" x2="792.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="488.00" y1="328.22" x2="792.00" y2="328.22" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="488.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">0</text>
+<text x="545.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">3</text>
+<text x="602.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">6</text>
+<text x="659.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">9</text>
+<text x="716.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">12</text>
+<text x="792.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">16</text>
+<polyline points="488.00,328.22 507.00,328.22 526.00,337.98 545.00,279.41 564.00,279.41 583.00,220.83 602.00,240.36 621.00,269.64 640.00,240.36 659.00,279.41 678.00,279.41" stroke="#2855B6" stroke-width="2.5" fill="none" stroke-linejoin="round"><title>Seed 42</title></polyline>
+<polyline points="488.00,328.22 507.00,328.22 526.00,347.74 545.00,328.22 564.00,259.88 583.00,162.26 602.00,230.59 621.00,230.59 640.00,201.31 659.00,240.36 678.00,259.88" stroke="#C34D19" stroke-width="2.5" fill="none" stroke-linejoin="round"><title>Seed 123</title></polyline>
+<polyline points="488.00,328.22 507.00,328.22 526.00,308.69 545.00,279.41 564.00,289.17 583.00,289.17 602.00,289.17 621.00,279.41 640.00,259.88 659.00,347.74 678.00,337.98 697.00,230.59 716.00,289.17 735.00,289.17 754.00,328.22 773.00,269.64 792.00,318.46" stroke="#007769" stroke-width="2.5" fill="none" stroke-linejoin="round"><title>Seed 456</title></polyline>
+<circle cx="583.00" cy="220.83" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>Seed 42, epoch 5, 90.854498</title></circle>
+<circle cx="583.00" cy="162.26" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>Seed 123, epoch 5, 90.929563</title></circle>
+<circle cx="697.00" cy="230.59" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>Seed 456, epoch 11, 90.841987</title></circle>
+<text x="1031.00" y="114.00" font-size="17" fill="#162A46" text-anchor="middle" font-weight="600">Validation MRR@20</text>
+<text x="1031.00" y="428.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">Epoch</text>
+<text x="869.00" y="375.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.92881</text>
+<line x1="879.00" y1="370.00" x2="1183.00" y2="370.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="317.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.92922</text>
+<line x1="879.00" y1="312.50" x2="1183.00" y2="312.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="260.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.92964</text>
+<line x1="879.00" y1="255.00" x2="1183.00" y2="255.00" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="202.50" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.93006</text>
+<line x1="879.00" y1="197.50" x2="1183.00" y2="197.50" stroke="#D7E1EB" stroke-width="1"/>
+<text x="869.00" y="145.00" font-size="13" fill="#465F7B" text-anchor="end" font-weight="400">0.93048</text>
+<line x1="879.00" y1="140.00" x2="1183.00" y2="140.00" stroke="#D7E1EB" stroke-width="1"/>
+<line x1="879.00" y1="310.85" x2="1183.00" y2="310.85" stroke="#657993" stroke-width="1.7" stroke-dasharray="6 5"/>
+<text x="879.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">0</text>
+<text x="936.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">3</text>
+<text x="993.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">6</text>
+<text x="1050.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">9</text>
+<text x="1107.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">12</text>
+<text x="1183.00" y="395.00" font-size="14" fill="#465F7B" text-anchor="middle" font-weight="400">16</text>
+<polyline points="879.00,310.85 898.00,303.27 917.00,292.07 936.00,253.07 955.00,255.37 974.00,215.81 993.00,246.48 1012.00,272.42 1031.00,248.15 1050.00,299.21 1069.00,300.52" stroke="#2855B6" stroke-width="2.5" fill="none" stroke-linejoin="round"><title>Seed 42</title></polyline>
+<polyline points="879.00,310.85 898.00,287.67 917.00,301.85 936.00,289.23 955.00,223.39 974.00,162.26 993.00,209.47 1012.00,246.32 1031.00,208.92 1050.00,233.20 1069.00,260.99" stroke="#C34D19" stroke-width="2.5" fill="none" stroke-linejoin="round"><title>Seed 123</title></polyline>
+<polyline points="879.00,310.85 898.00,292.21 917.00,271.87 936.00,246.06 955.00,260.27 974.00,247.91 993.00,249.44 1012.00,240.89 1031.00,223.36 1050.00,313.94 1069.00,320.19 1088.00,242.44 1107.00,288.65 1126.00,324.75 1145.00,347.74 1164.00,300.23 1183.00,336.95" stroke="#007769" stroke-width="2.5" fill="none" stroke-linejoin="round"><title>Seed 456</title></polyline>
+<circle cx="974.00" cy="215.81" r="5.6" fill="#2855B6" stroke="white" stroke-width="1.5"><title>Seed 42, epoch 5, 0.929926</title></circle>
+<circle cx="974.00" cy="162.26" r="5.6" fill="#C34D19" stroke="white" stroke-width="1.5"><title>Seed 123, epoch 5, 0.930314</title></circle>
+<circle cx="1088.00" cy="242.44" r="5.6" fill="#007769" stroke="white" stroke-width="1.5"><title>Seed 456, epoch 11, 0.929733</title></circle>
+</g>
+</svg>

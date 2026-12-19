@@ -179,3 +179,39 @@ def test_effective_rank_and_warning_flags():
     assert len(training.warnings_for(row, dict(row, recall_1=2.))) == 8
     with pytest.raises(FloatingPointError):
         training.warnings_for(dict(row, gradient_norm=float("nan")), row)
+
+
+@pytest.mark.parametrize("name", ["global", "small"])
+def test_mlp_identity_validation_and_reproducible_resume(name, caches, tmp_path):
+    from cosplace_vpr.mlp import seeded_mlp, verify_initialization
+
+    train, val, _, _ = caches
+    options = dict(train_dir=train, val_dir=val)
+    cfg = TrainConfig(seed=123, batch_size=4, max_epochs=2)
+    run = tmp_path / "mlp"
+    model = seeded_mlp(name, cfg.seed)
+    initial = verify_initialization(model, cfg.seed)
+    expected_norm = torch.nn.utils.parameters_to_vector(model.parameters()).norm().item()
+    pilot = fit(model, run, cfg, pilot=True, **options)
+    assert pilot["initial"]["weight_norm"] == expected_norm > 0
+    assert pilot["initial"]["max_descriptor_change"] < 1e-6
+    assert pilot["initial"]["corrected"] == pilot["initial"]["broken"] == 0
+    assert pilot["final"]["parameter_update_norm"] > 0
+    assert json.loads((run / "config.json").read_text())["initialization"]["parameters_sha256"] == initial
+    with pytest.raises(ValueError, match="fresh seeded"):
+        fit(seeded_mlp(name, 42), run, cfg, resume=True, **options)
+    resumed = seeded_mlp(name, cfg.seed)
+    result = fit(resumed, run, cfg, resume=True, **options)
+    full = seeded_mlp(name, cfg.seed)
+    single = fit(full, tmp_path / "single", cfg, **options)
+    assert result["final"]["triplets_sha256"] == single["final"]["triplets_sha256"]
+    assert result["best_epoch"] == single["best_epoch"]
+    assert all(torch.equal(p, q) for p, q in zip(resumed.parameters(), full.parameters(), strict=True))
+
+
+def test_non_mlp_still_requires_all_zero_parameters(caches, tmp_path):
+    model = Stub()
+    with torch.no_grad():
+        model.bias.fill_(1e-8)
+    with pytest.raises(ValueError, match="zero-initialized"):
+        fit(model, tmp_path / "bad", TrainConfig(), train_dir=caches[0], val_dir=caches[1])

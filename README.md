@@ -491,6 +491,18 @@ validation metrics. The [frozen M09-A manifest](results/sf_xl/small/classical/m0
 retains all nine selected checkpoints. The weights remain local.
 Test V1 stayed reserved until the M09-A evaluation below.
 
+## Nonlinear residual MLP study
+
+The [MLP comparison](results/sf_xl/small/mlp_study/README.md) includes six
+training runs, paired comparisons with the archived linear adapters, learning
+curves and reproduction commands. All runs used the original 128-candidate
+semi-hard sampler and SF-XL Small Validation for checkpoint selection.
+
+Small MLP improved mean R@1 over Small Linear by 0.0292 percentage points,
+with lower R@5, R@10, R@20 and MRR@20. Global MLP lost 0.0167 points at R@1.
+We retain Small Linear as the primary classical baseline for the 16-block
+quantum comparison.
+
 ## M08-A — Train a classical adapter from M07 caches
 
 See the [seed 42 comparison](results/sf_xl/small/classical/m08a/README.md)

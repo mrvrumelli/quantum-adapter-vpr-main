@@ -1,0 +1,521 @@
+{
+  "dataset": "SF-XL Small Validation",
+  "cache_sha256": {
+    "train": {
+      "descriptors.npz": "3b7542f024b6305691370b8245181f181f0350be67d2c4ef1170824760a4aef7",
+      "coordinates.npz": "49cbe1c0b1916686d98b9f1c783fe46c353b63b1dd4fbe5a1dd5fcba2a3f17ed",
+      "manifest.json": "bac245e3df4c6e1298dd6d3747bd18e27dcbbab23f7a5dec63321538aabd04e7"
+    },
+    "val": {
+      "database.npz": "2fe3223720c1c3310116200ee221b74139dea0304903604660e37f3a48cdad38",
+      "queries.npz": "24f49c9000881be67eec95283506b33f6aa99179690d5753c95c1b702463ad28",
+      "ground_truth.npz": "cda6a2e81a53be637b4fba47778f183d27f781364e2807762f53b9f762f4353f",
+      "manifest.json": "8c46c2af4b44c666d0c63c16980cf46bddf58969512c421c125453ea506b6ba2"
+    }
+  },
+  "archive_manifest_sha256": "9e0a3bd26a8a926e34a003b8654fd8a895ed5e131ce3023a9e663b8a81a2ac74",
+  "frozen": {
+    "model": "frozen",
+    "parameters": 0,
+    "recall_1": 90.71687726760916,
+    "recall_5": 95.77129988740148,
+    "recall_10": 96.7596647066183,
+    "recall_20": 97.67296384336294,
+    "mrr_20": 0.9292368818144081,
+    "corrected": 0,
+    "broken": 0,
+    "effective_rank": 363.5556654660446,
+    "descriptor_variance": 0.001935231533526555,
+    "original_adapted_cosine": 1.0,
+    "residual_norm": 0.0,
+    "scaled_residual_norm": 0.0,
+    "retrieval_ms": 165.49183311872184
+  },
+  "runs": [
+    {
+      "model": "global_mlp",
+      "seed": 42,
+      "config": {
+        "git_commit": "7dee211a2c9d8ef462e869898428520489ba8bde",
+        "architecture": "GlobalResidualMLP",
+        "module": "GlobalResidualMLP(\n  (fc1): Linear(in_features=512, out_features=128, bias=True)\n  (activation): GELU(approximate='none')\n  (fc2): Linear(in_features=128, out_features=512, bias=True)\n)",
+        "trainable_parameters": 131712,
+        "training": {
+          "strategy": "semi-hard",
+          "pool_size": 128,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "margin": 0.2,
+          "alpha": 0.1,
+          "batch_size": 256,
+          "max_epochs": 30,
+          "patience": 5,
+          "seed": 42,
+          "device": "cpu",
+          "optimizer": "AdamW",
+          "dtype": "float32",
+          "num_workers": 0,
+          "drop_last": false,
+          "shuffle": true
+        },
+        "mining": {
+          "strategy": "semi-hard",
+          "pool_size": 128,
+          "positive_radius_m": 25,
+          "negative_min_distance_m": 50,
+          "index": "faiss.IndexFlatIP, frozen train only",
+          "fallback": "uniform geographic negative",
+          "faiss_threads": 1
+        },
+        "train_manifest_sha256": "bac245e3df4c6e1298dd6d3747bd18e27dcbbab23f7a5dec63321538aabd04e7",
+        "validation_manifest_sha256": "8c46c2af4b44c666d0c63c16980cf46bddf58969512c421c125453ea506b6ba2",
+        "cosplace_checkpoint_sha256": "db09310a175e325fe25e7a460b41886ab9357b19c41d370a9ed3ed81bc9abf9f",
+        "software": {
+          "python": "3.11.9",
+          "torch": "2.8.0",
+          "numpy": "2.2.6",
+          "scipy": "1.16.3",
+          "scikit-learn": "1.7.2",
+          "faiss-cpu": "1.12.0"
+        },
+        "hardware": {
+          "platform": "macOS-26.6.2-arm64-arm-64bit",
+          "machine": "arm64",
+          "cpu_count": 10,
+          "device": "cpu",
+          "torch_threads": 4,
+          "cuda_available": false,
+          "mps_available": false,
+          "gpu": null
+        },
+        "initialization": {
+          "fc1": "seeded torch.nn.Linear default",
+          "fc2": "zeros",
+          "parameters_sha256": "0ba62ddd62935330f2852ac82fdc4392966434a6db4e9db0f7b191166e5c293a"
+        },
+        "eligible_anchors": 59650,
+        "directed_positive_pairs": 536850,
+        "validation_counts": [
+          8015,
+          7993,
+          74326
+        ]
+      },
+      "fit_seconds": 73.84443316608667,
+      "best_sha256": "deb142744512b93846a35a5317d5ca3c29b0a7166e673321c03c3535db5e5967",
+      "final_sha256": "ea58815412deeea25ce7ade990cdda9d289503a77d18db40902a86a0d85109e1",
+      "status": "early_stopped",
+      "best_epoch": 1,
+      "linear_checkpoint_sha256": "9c633385234336e185d1f08732b554911873eb79843ec7a0ad3aa4b8f52dd01c",
+      "linear_replayed": true,
+      "adapter_commit": "6054392b9a17bb655437507476f9c3290497a8f3"
+    },
+    {
+      "model": "global_mlp",
+      "seed": 123,
+      "config": {
+        "git_commit": "7dee211a2c9d8ef462e869898428520489ba8bde",
+        "architecture": "GlobalResidualMLP",
+        "module": "GlobalResidualMLP(\n  (fc1): Linear(in_features=512, out_features=128, bias=True)\n  (activation): GELU(approximate='none')\n  (fc2): Linear(in_features=128, out_features=512, bias=True)\n)",
+        "trainable_parameters": 131712,
+        "training": {
+          "strategy": "semi-hard",
+          "pool_size": 128,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "margin": 0.2,
+          "alpha": 0.1,
+          "batch_size": 256,
+          "max_epochs": 30,
+          "patience": 5,
+          "seed": 123,
+          "device": "cpu",
+          "optimizer": "AdamW",
+          "dtype": "float32",
+          "num_workers": 0,
+          "drop_last": false,
+          "shuffle": true
+        },
+        "mining": {
+          "strategy": "semi-hard",
+          "pool_size": 128,
+          "positive_radius_m": 25,
+          "negative_min_distance_m": 50,
+          "index": "faiss.IndexFlatIP, frozen train only",
+          "fallback": "uniform geographic negative",
+          "faiss_threads": 1
+        },
+        "train_manifest_sha256": "bac245e3df4c6e1298dd6d3747bd18e27dcbbab23f7a5dec63321538aabd04e7",
+        "validation_manifest_sha256": "8c46c2af4b44c666d0c63c16980cf46bddf58969512c421c125453ea506b6ba2",
+        "cosplace_checkpoint_sha256": "db09310a175e325fe25e7a460b41886ab9357b19c41d370a9ed3ed81bc9abf9f",
+        "software": {
+          "python": "3.11.9",
+          "torch": "2.8.0",
+          "numpy": "2.2.6",
+          "scipy": "1.16.3",
+          "scikit-learn": "1.7.2",
+          "faiss-cpu": "1.12.0"
+        },
+        "hardware": {
+          "platform": "macOS-26.6.2-arm64-arm-64bit",
+          "machine": "arm64",
+          "cpu_count": 10,
+          "device": "cpu",
+          "torch_threads": 4,
+          "cuda_available": false,
+          "mps_available": false,
+          "gpu": null
+        },
+        "initialization": {
+          "fc1": "seeded torch.nn.Linear default",
+          "fc2": "zeros",
+          "parameters_sha256": "14b3001cc86d7b26f2e3d49047f2df937d252b39d9dbb58c56b05752e12a5488"
+        },
+        "eligible_anchors": 59650,
+        "directed_positive_pairs": 536850,
+        "validation_counts": [
+          8015,
+          7993,
+          74326
+        ]
+      },
+      "fit_seconds": 74.52518950006925,
+      "best_sha256": "d41d859827f66de4700116b6ee3b6caeeea006fe7679e6dc50ffdc011fd8677c",
+      "final_sha256": "ae67d3c4c5991709c0aeba9670cdbc3dcbbef88f201c8eb42d41d51550c05f5b",
+      "status": "early_stopped",
+      "best_epoch": 1,
+      "linear_checkpoint_sha256": "3655d9dfb38a88a81c76a9b4e7d37df77fac11c9f1818dc5140b4b55bb20aee7",
+      "linear_replayed": true,
+      "adapter_commit": "6054392b9a17bb655437507476f9c3290497a8f3"
+    },
+    {
+      "model": "global_mlp",
+      "seed": 456,
+      "config": {
+        "git_commit": "7dee211a2c9d8ef462e869898428520489ba8bde",
+        "architecture": "GlobalResidualMLP",
+        "module": "GlobalResidualMLP(\n  (fc1): Linear(in_features=512, out_features=128, bias=True)\n  (activation): GELU(approximate='none')\n  (fc2): Linear(in_features=128, out_features=512, bias=True)\n)",
+        "trainable_parameters": 131712,
+        "training": {
+          "strategy": "semi-hard",
+          "pool_size": 128,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "margin": 0.2,
+          "alpha": 0.1,
+          "batch_size": 256,
+          "max_epochs": 30,
+          "patience": 5,
+          "seed": 456,
+          "device": "cpu",
+          "optimizer": "AdamW",
+          "dtype": "float32",
+          "num_workers": 0,
+          "drop_last": false,
+          "shuffle": true
+        },
+        "mining": {
+          "strategy": "semi-hard",
+          "pool_size": 128,
+          "positive_radius_m": 25,
+          "negative_min_distance_m": 50,
+          "index": "faiss.IndexFlatIP, frozen train only",
+          "fallback": "uniform geographic negative",
+          "faiss_threads": 1
+        },
+        "train_manifest_sha256": "bac245e3df4c6e1298dd6d3747bd18e27dcbbab23f7a5dec63321538aabd04e7",
+        "validation_manifest_sha256": "8c46c2af4b44c666d0c63c16980cf46bddf58969512c421c125453ea506b6ba2",
+        "cosplace_checkpoint_sha256": "db09310a175e325fe25e7a460b41886ab9357b19c41d370a9ed3ed81bc9abf9f",
+        "software": {
+          "python": "3.11.9",
+          "torch": "2.8.0",
+          "numpy": "2.2.6",
+          "scipy": "1.16.3",
+          "scikit-learn": "1.7.2",
+          "faiss-cpu": "1.12.0"
+        },
+        "hardware": {
+          "platform": "macOS-26.6.2-arm64-arm-64bit",
+          "machine": "arm64",
+          "cpu_count": 10,
+          "device": "cpu",
+          "torch_threads": 4,
+          "cuda_available": false,
+          "mps_available": false,
+          "gpu": null
+        },
+        "initialization": {
+          "fc1": "seeded torch.nn.Linear default",
+          "fc2": "zeros",
+          "parameters_sha256": "3d6c7c16aa5d41bbd4d7f6fb079a6c4e66c8c6161b74491a7cd4f9315d946a32"
+        },
+        "eligible_anchors": 59650,
+        "directed_positive_pairs": 536850,
+        "validation_counts": [
+          8015,
+          7993,
+          74326
+        ]
+      },
+      "fit_seconds": 73.92254570801742,
+      "best_sha256": "2280a9e06b52be4527a2d296918f87a895b6359a275e05a32774c47e7a8f5a0e",
+      "final_sha256": "977a874f11f7eef04e71e566beb5613591b1459a799ce4632d5414365a20dd48",
+      "status": "early_stopped",
+      "best_epoch": 1,
+      "linear_checkpoint_sha256": "43baf20d1d422c7760e10f303384be500650769aa780b0b598a635e76cf0c76c",
+      "linear_replayed": true,
+      "adapter_commit": "6054392b9a17bb655437507476f9c3290497a8f3"
+    },
+    {
+      "model": "small_mlp",
+      "seed": 42,
+      "config": {
+        "git_commit": "7dee211a2c9d8ef462e869898428520489ba8bde",
+        "architecture": "SmallBlockwiseResidualMLP",
+        "module": "SmallBlockwiseResidualMLP(\n  (fc1): Linear(in_features=32, out_features=64, bias=True)\n  (activation): GELU(approximate='none')\n  (fc2): Linear(in_features=64, out_features=32, bias=True)\n)",
+        "trainable_parameters": 4192,
+        "training": {
+          "strategy": "semi-hard",
+          "pool_size": 128,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "margin": 0.2,
+          "alpha": 0.1,
+          "batch_size": 256,
+          "max_epochs": 30,
+          "patience": 5,
+          "seed": 42,
+          "device": "cpu",
+          "optimizer": "AdamW",
+          "dtype": "float32",
+          "num_workers": 0,
+          "drop_last": false,
+          "shuffle": true
+        },
+        "mining": {
+          "strategy": "semi-hard",
+          "pool_size": 128,
+          "positive_radius_m": 25,
+          "negative_min_distance_m": 50,
+          "index": "faiss.IndexFlatIP, frozen train only",
+          "fallback": "uniform geographic negative",
+          "faiss_threads": 1
+        },
+        "train_manifest_sha256": "bac245e3df4c6e1298dd6d3747bd18e27dcbbab23f7a5dec63321538aabd04e7",
+        "validation_manifest_sha256": "8c46c2af4b44c666d0c63c16980cf46bddf58969512c421c125453ea506b6ba2",
+        "cosplace_checkpoint_sha256": "db09310a175e325fe25e7a460b41886ab9357b19c41d370a9ed3ed81bc9abf9f",
+        "software": {
+          "python": "3.11.9",
+          "torch": "2.8.0",
+          "numpy": "2.2.6",
+          "scipy": "1.16.3",
+          "scikit-learn": "1.7.2",
+          "faiss-cpu": "1.12.0"
+        },
+        "hardware": {
+          "platform": "macOS-26.6.2-arm64-arm-64bit",
+          "machine": "arm64",
+          "cpu_count": 10,
+          "device": "cpu",
+          "torch_threads": 4,
+          "cuda_available": false,
+          "mps_available": false,
+          "gpu": null
+        },
+        "initialization": {
+          "fc1": "seeded torch.nn.Linear default",
+          "fc2": "zeros",
+          "parameters_sha256": "e2e01497200f89963f96beef890b8d259a248eb4d87f2af014690c98a7776e0f"
+        },
+        "eligible_anchors": 59650,
+        "directed_positive_pairs": 536850,
+        "validation_counts": [
+          8015,
+          7993,
+          74326
+        ]
+      },
+      "fit_seconds": 117.09354375000112,
+      "best_sha256": "7e165bbb0cf5beb0e4e15668fba5e3ce2b40ac82ff180d54c29c5d2c7eeb0685",
+      "final_sha256": "b853258bed3890929192fe3ba3dace205109d9dbb8641328d2bc2153535718da",
+      "status": "early_stopped",
+      "best_epoch": 5,
+      "linear_checkpoint_sha256": "d490cb775221f1df1e2e340d43659f13c9e92293f5fe15ef8e01bc63cf16560b",
+      "linear_replayed": true,
+      "adapter_commit": "d259c9f79b2704d2086c067dcd42176a18075317"
+    },
+    {
+      "model": "small_mlp",
+      "seed": 123,
+      "config": {
+        "git_commit": "7dee211a2c9d8ef462e869898428520489ba8bde",
+        "architecture": "SmallBlockwiseResidualMLP",
+        "module": "SmallBlockwiseResidualMLP(\n  (fc1): Linear(in_features=32, out_features=64, bias=True)\n  (activation): GELU(approximate='none')\n  (fc2): Linear(in_features=64, out_features=32, bias=True)\n)",
+        "trainable_parameters": 4192,
+        "training": {
+          "strategy": "semi-hard",
+          "pool_size": 128,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "margin": 0.2,
+          "alpha": 0.1,
+          "batch_size": 256,
+          "max_epochs": 30,
+          "patience": 5,
+          "seed": 123,
+          "device": "cpu",
+          "optimizer": "AdamW",
+          "dtype": "float32",
+          "num_workers": 0,
+          "drop_last": false,
+          "shuffle": true
+        },
+        "mining": {
+          "strategy": "semi-hard",
+          "pool_size": 128,
+          "positive_radius_m": 25,
+          "negative_min_distance_m": 50,
+          "index": "faiss.IndexFlatIP, frozen train only",
+          "fallback": "uniform geographic negative",
+          "faiss_threads": 1
+        },
+        "train_manifest_sha256": "bac245e3df4c6e1298dd6d3747bd18e27dcbbab23f7a5dec63321538aabd04e7",
+        "validation_manifest_sha256": "8c46c2af4b44c666d0c63c16980cf46bddf58969512c421c125453ea506b6ba2",
+        "cosplace_checkpoint_sha256": "db09310a175e325fe25e7a460b41886ab9357b19c41d370a9ed3ed81bc9abf9f",
+        "software": {
+          "python": "3.11.9",
+          "torch": "2.8.0",
+          "numpy": "2.2.6",
+          "scipy": "1.16.3",
+          "scikit-learn": "1.7.2",
+          "faiss-cpu": "1.12.0"
+        },
+        "hardware": {
+          "platform": "macOS-26.6.2-arm64-arm-64bit",
+          "machine": "arm64",
+          "cpu_count": 10,
+          "device": "cpu",
+          "torch_threads": 4,
+          "cuda_available": false,
+          "mps_available": false,
+          "gpu": null
+        },
+        "initialization": {
+          "fc1": "seeded torch.nn.Linear default",
+          "fc2": "zeros",
+          "parameters_sha256": "4ff79563f3752524842709dcae6f21aa49b75d81144f78a96168bd4e6e6a4d65"
+        },
+        "eligible_anchors": 59650,
+        "directed_positive_pairs": 536850,
+        "validation_counts": [
+          8015,
+          7993,
+          74326
+        ]
+      },
+      "fit_seconds": 118.18470233306289,
+      "best_sha256": "fec1d13fa570ccf999adab9fbd8e1350d49a89a67f7ba27ac7309009efcfd722",
+      "final_sha256": "466a49b078209398ced13adf517d95051f820535f0cdc18d1e82b1933fda4eec",
+      "status": "early_stopped",
+      "best_epoch": 5,
+      "linear_checkpoint_sha256": "2ed25f1bec71b2d1b4e57d9736a7e5c012dbf63ab8d63e87c22f56dddcacdbf5",
+      "linear_replayed": true,
+      "adapter_commit": "d259c9f79b2704d2086c067dcd42176a18075317"
+    },
+    {
+      "model": "small_mlp",
+      "seed": 456,
+      "config": {
+        "git_commit": "7dee211a2c9d8ef462e869898428520489ba8bde",
+        "architecture": "SmallBlockwiseResidualMLP",
+        "module": "SmallBlockwiseResidualMLP(\n  (fc1): Linear(in_features=32, out_features=64, bias=True)\n  (activation): GELU(approximate='none')\n  (fc2): Linear(in_features=64, out_features=32, bias=True)\n)",
+        "trainable_parameters": 4192,
+        "training": {
+          "strategy": "semi-hard",
+          "pool_size": 128,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "margin": 0.2,
+          "alpha": 0.1,
+          "batch_size": 256,
+          "max_epochs": 30,
+          "patience": 5,
+          "seed": 456,
+          "device": "cpu",
+          "optimizer": "AdamW",
+          "dtype": "float32",
+          "num_workers": 0,
+          "drop_last": false,
+          "shuffle": true
+        },
+        "mining": {
+          "strategy": "semi-hard",
+          "pool_size": 128,
+          "positive_radius_m": 25,
+          "negative_min_distance_m": 50,
+          "index": "faiss.IndexFlatIP, frozen train only",
+          "fallback": "uniform geographic negative",
+          "faiss_threads": 1
+        },
+        "train_manifest_sha256": "bac245e3df4c6e1298dd6d3747bd18e27dcbbab23f7a5dec63321538aabd04e7",
+        "validation_manifest_sha256": "8c46c2af4b44c666d0c63c16980cf46bddf58969512c421c125453ea506b6ba2",
+        "cosplace_checkpoint_sha256": "db09310a175e325fe25e7a460b41886ab9357b19c41d370a9ed3ed81bc9abf9f",
+        "software": {
+          "python": "3.11.9",
+          "torch": "2.8.0",
+          "numpy": "2.2.6",
+          "scipy": "1.16.3",
+          "scikit-learn": "1.7.2",
+          "faiss-cpu": "1.12.0"
+        },
+        "hardware": {
+          "platform": "macOS-26.6.2-arm64-arm-64bit",
+          "machine": "arm64",
+          "cpu_count": 10,
+          "device": "cpu",
+          "torch_threads": 4,
+          "cuda_available": false,
+          "mps_available": false,
+          "gpu": null
+        },
+        "initialization": {
+          "fc1": "seeded torch.nn.Linear default",
+          "fc2": "zeros",
+          "parameters_sha256": "5a2550a1740b62b2909ec41df557186a8a77bba3db1634816665ec161be4f760"
+        },
+        "eligible_anchors": 59650,
+        "directed_positive_pairs": 536850,
+        "validation_counts": [
+          8015,
+          7993,
+          74326
+        ]
+      },
+      "fit_seconds": 151.28997483383864,
+      "best_sha256": "f3d1fd524d6aa695f08f1c9ae01637612002945a772e55d104b8e52ff06dd39d",
+      "final_sha256": "b32df9ca21e59d9af736a21f454bfb5480c59d4df4d73e1bf4091d6b85d93eab",
+      "status": "early_stopped",
+      "best_epoch": 11,
+      "linear_checkpoint_sha256": "745e66a1ca5f6eebe43fcbb02d572e3b9cbe79c2fddeb98714347dd9900b029f",
+      "linear_replayed": true,
+      "adapter_commit": "d259c9f79b2704d2086c067dcd42176a18075317"
+    }
+  ],
+  "replayed_seed_epochs": [
+    [
+      456,
+      14
+    ],
+    [
+      456,
+      15
+    ],
+    [
+      456,
+      16
+    ]
+  ],
+  "inference_repeats": 7,
+  "retrieval_repeats": 3,
+  "selection": "Maximum validation R@1 then MRR@20 then earliest including epoch 0"
+}
