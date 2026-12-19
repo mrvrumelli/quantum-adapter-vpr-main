@@ -21,6 +21,7 @@ from torch import nn
 from .evaluate import EvaluationData, evaluate_descriptors
 from .extractor import resolve_device, sha256_file
 from .mining import FrozenPool, compare_sampling, cosine_terms, epoch_loader, update_fingerprint
+from .mlp import MODELS as MLP_MODELS, verify_initialization
 from .train_val import TRAIN_CACHE, VAL, VAL_CACHE, load_validation
 from .triplets import TripletDataset
 
@@ -310,7 +311,10 @@ def fit(model: nn.Module, directory: Path, cfg: TrainConfig, *, train_dir=TRAIN_
     seed_all(cfg.seed)
     model.to(device=device, dtype=torch.float32)
     parameters = [p for p in model.parameters() if p.requires_grad]
-    if not parameters or any(torch.count_nonzero(p) for p in parameters):
+    is_mlp = type(model) in MLP_MODELS.values()
+    if is_mlp:
+        initial_digest = verify_initialization(model, cfg.seed)
+    elif not parameters or any(torch.count_nonzero(p) for p in parameters):
         raise ValueError("Supply a fresh zero-initialized adapter")
     if getattr(model, "alpha", cfg.alpha) != cfg.alpha:
         raise ValueError("Adapter and training residual scales disagree")
@@ -322,6 +326,9 @@ def fit(model: nn.Module, directory: Path, cfg: TrainConfig, *, train_dir=TRAIN_
         raise ValueError("Training manifest changed while loading")
     val = load_validation(val_dir)
     metadata = describe_run(model, cfg, train_hash, val, device)
+    if is_mlp:
+        metadata["initialization"] = {"fc1": "seeded torch.nn.Linear default", "fc2": "zeros",
+                                      "parameters_sha256": initial_digest}
     metadata["eligible_anchors"] = len(training)
     metadata["directed_positive_pairs"] = int(training.geography.positive_counts.sum())
     metadata["validation_counts"] = [len(val.database), len(val.queries), len(val.truth.indices)]
@@ -333,6 +340,8 @@ def fit(model: nn.Module, directory: Path, cfg: TrainConfig, *, train_dir=TRAIN_
             raise ValueError("Resume requires the original code, configuration, caches and hardware")
         history = state["history"]
         diagnostics = json.loads((directory / "sampling_diagnostics.json").read_text())
+        if is_mlp:
+            _, _, truth = evaluate_descriptors(val)
     else:
         _write_json(directory / "config.json", metadata)
         print(f"Run directory {directory}", flush=True)
@@ -341,7 +350,9 @@ def fit(model: nn.Module, directory: Path, cfg: TrainConfig, *, train_dir=TRAIN_
         if (metrics["max_descriptor_change"] > 1e-6 or not np.array_equal(ranks, truth.first_ranks)
                 or _scores(reference) != {key: metrics[key] for key in _scores(reference)}):
             raise ValueError("Epoch 0 failed validation baseline equivalence")
-        initial = {"epoch": 0, "weight_norm": 0.0, **metrics}
+        initial = {"epoch": 0, "weight_norm": _vector(parameters).norm().item(), **metrics}
+        if is_mlp:
+            initial.update(corrected=0, broken=0)
         initial["warnings"] = warnings_for(initial, initial)
         history = [initial]
 
@@ -359,7 +370,10 @@ def fit(model: nn.Module, directory: Path, cfg: TrainConfig, *, train_dir=TRAIN_
             row = train_epoch(model, training, optimizer, selector, epoch, cfg)
             if epoch == 1 and row["triplets_sha256"] != diagnostics[cfg.strategy]["triplets_sha256"]:
                 raise RuntimeError("Training order differs from the frozen pilot")
-            metrics, _ = validate_adapter(model, val, cfg)
+            metrics, ranks = validate_adapter(model, val, cfg)
+            if is_mlp:
+                before, after = truth.first_ranks == 1, ranks == 1
+                row.update(corrected=int((~before & after).sum()), broken=int((before & ~after).sum()))
             row.update(epoch=epoch, **metrics)
             row["warnings"] = warnings_for(row, history[0])
         except (FloatingPointError, ValueError, RuntimeError) as exc:

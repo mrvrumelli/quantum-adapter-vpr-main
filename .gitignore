@@ -17,3 +17,4 @@ data/
 *.pt
 results/sf_xl/small/classical/*/seed*/
 results/sf_xl/small/classical/m09a/**/per_query.csv
+results/sf_xl/small/mlp_study/runs/
