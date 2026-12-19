@@ -491,6 +491,18 @@ validation metrics. The [frozen M09-A manifest](results/sf_xl/small/classical/m0
 retains all nine selected checkpoints. The weights remain local.
 Test V1 stayed reserved until the M09-A evaluation below.
 
+## Static negative mining on Small Validation
+
+The [mining study](results/sf_xl/small/mining_study/README.md) compares the original
+128-candidate sampler, expanded semi-hard pools of 512 and 1,024, and mixed
+semi-hard and hard draws at 512. It includes commands, per-seed scores, uncertainty,
+candidate counts, runtime, memory and checkpoint provenance.
+
+Mixed mining reduced random fallback from 77.36% to 75.60%. Small's mean R@1
+rose by 0.0167 percentage points over the archived adapter, while R@5 and R@20
+declined slightly. None of the three variants met the criteria for extending
+training to Large or Global. The classical and quantum defaults remain unchanged.
+
 ## M08-A — Train a classical adapter from M07 caches
 
 See the [seed 42 comparison](results/sf_xl/small/classical/m08a/README.md)
