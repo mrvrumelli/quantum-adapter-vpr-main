@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="510" viewBox="0 0 1020 510">
+<rect width="1020" height="510" fill="#fafbfc"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#192d45" font-size="14">
+<text x="32" y="46" font-size="26" font-weight="bold">Frozen similarity by geographic distance</text>
+<text x="32" y="73">536,850 directed Small Train pairs grouped by distance decile. Ties stay together.</text>
+<text x="76" y="118" font-size="16" font-weight="bold">Cosine    /    median and 10th–90th percentiles</text>
+<path d="M76 410h388" stroke="#d4dee8"/><text x="66" y="415" text-anchor="end">0.0</text>
+<path d="M76 357h388" stroke="#d4dee8"/><text x="66" y="362" text-anchor="end">0.2</text>
+<path d="M76 304h388" stroke="#d4dee8"/><text x="66" y="309" text-anchor="end">0.4</text>
+<path d="M76 251h388" stroke="#d4dee8"/><text x="66" y="256" text-anchor="end">0.6</text>
+<path d="M76 198h388" stroke="#d4dee8"/><text x="66" y="203" text-anchor="end">0.8</text>
+<path d="M76 145h388" stroke="#d4dee8"/><text x="66" y="150" text-anchor="end">1.0</text>
+<text x="94" y="435" text-anchor="middle">0.9</text>
+<text x="133" y="435" text-anchor="middle">1.1</text>
+<text x="172" y="435" text-anchor="middle">1.4</text>
+<text x="211" y="435" text-anchor="middle">2.2</text>
+<text x="250" y="435" text-anchor="middle">2.6</text>
+<text x="289" y="435" text-anchor="middle">3.3</text>
+<text x="328" y="435" text-anchor="middle">3.8</text>
+<text x="367" y="435" text-anchor="middle">4.8</text>
+<text x="406" y="435" text-anchor="middle">6.2</text>
+<text x="445" y="435" text-anchor="middle">13.1</text>
+<text x="270" y="477" text-anchor="middle">Distance bin upper limit (m)</text>
+<polygon points="94,257.702386393608 133,260.6215574309233 172,263.6562604499866 211,272.8851280352553 250,272.0718739347354 289,279.0057840427853 328,285.6306237305709 367,290.7179957421512 406,300.89764985123236 445,323.071274157055 445,204.5165036895081 406,193.30075990308276 367,189.56021125542205 328,187.2072287602494 289,184.2444837681957 250,179.23041194737112 211,178.95210537131146 172,174.19131393190685 133,172.7435299960102 94,171.05502293323627" fill="#b9e6da"/>
+<polyline points="94,196.76248920563754 133,199.10701226094042 172,201.58948682313144 211,208.95503443485856 250,207.51967979058014 289,216.44422421208046 328,221.80432248464206 367,226.09760369391958 406,234.73043720436164 445,252.85725159939008" fill="none" stroke="#006c60" stroke-width="3"/>
+<circle cx="94" cy="196.76248920563754" r="4" fill="#006c60"/>
+<circle cx="133" cy="199.10701226094042" r="4" fill="#006c60"/>
+<circle cx="172" cy="201.58948682313144" r="4" fill="#006c60"/>
+<circle cx="211" cy="208.95503443485856" r="4" fill="#006c60"/>
+<circle cx="250" cy="207.51967979058014" r="4" fill="#006c60"/>
+<circle cx="289" cy="216.44422421208046" r="4" fill="#006c60"/>
+<circle cx="328" cy="221.80432248464206" r="4" fill="#006c60"/>
+<circle cx="367" cy="226.09760369391958" r="4" fill="#006c60"/>
+<circle cx="406" cy="234.73043720436164" r="4" fill="#006c60"/>
+<circle cx="445" cy="252.85725159939008" r="4" fill="#006c60"/>
+<text x="571" y="118" font-size="16" font-weight="bold">Pairs outranked by a valid negative</text>
+<path d="M571 410h388" stroke="#d4dee8"/><text x="561" y="415" text-anchor="end">0%</text>
+<path d="M571 357h388" stroke="#d4dee8"/><text x="561" y="362" text-anchor="end">4%</text>
+<path d="M571 304h388" stroke="#d4dee8"/><text x="561" y="309" text-anchor="end">8%</text>
+<path d="M571 251h388" stroke="#d4dee8"/><text x="561" y="256" text-anchor="end">12%</text>
+<path d="M571 198h388" stroke="#d4dee8"/><text x="561" y="203" text-anchor="end">16%</text>
+<path d="M571 145h388" stroke="#d4dee8"/><text x="561" y="150" text-anchor="end">20%</text>
+<text x="589" y="435" text-anchor="middle">0.9</text>
+<text x="628" y="435" text-anchor="middle">1.1</text>
+<text x="667" y="435" text-anchor="middle">1.4</text>
+<text x="706" y="435" text-anchor="middle">2.2</text>
+<text x="745" y="435" text-anchor="middle">2.6</text>
+<text x="784" y="435" text-anchor="middle">3.3</text>
+<text x="823" y="435" text-anchor="middle">3.8</text>
+<text x="862" y="435" text-anchor="middle">4.8</text>
+<text x="901" y="435" text-anchor="middle">6.2</text>
+<text x="940" y="435" text-anchor="middle">13.1</text>
+<text x="765" y="477" text-anchor="middle">Distance bin upper limit (m)</text>
+<polyline points="589,360.1997297019879 628,357.2883754830836 667,349.7961944757122 706,341.63378043107457 745,343.08533423514825 784,331.6077948156261 823,319.3611818931275 862,310.8854324160871 901,285.10003349959055 940,196.74892703862662" fill="none" stroke="#ad4b21" stroke-width="3"/>
+<circle cx="589" cy="360.1997297019879" r="4" fill="#ad4b21"/>
+<circle cx="628" cy="357.2883754830836" r="4" fill="#ad4b21"/>
+<circle cx="667" cy="349.7961944757122" r="4" fill="#ad4b21"/>
+<circle cx="706" cy="341.63378043107457" r="4" fill="#ad4b21"/>
+<circle cx="745" cy="343.08533423514825" r="4" fill="#ad4b21"/>
+<circle cx="784" cy="331.6077948156261" r="4" fill="#ad4b21"/>
+<circle cx="823" cy="319.3611818931275" r="4" fill="#ad4b21"/>
+<circle cx="862" cy="310.8854324160871" r="4" fill="#ad4b21"/>
+<circle cx="901" cy="285.10003349959055" r="4" fill="#ad4b21"/>
+<circle cx="940" cy="196.74892703862662" r="4" fill="#ad4b21"/>
+</g></svg>

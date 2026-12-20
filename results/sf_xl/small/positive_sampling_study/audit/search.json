@@ -1,0 +1,33 @@
+{
+  "train_sha256": {
+    "descriptors.npz": "3b7542f024b6305691370b8245181f181f0350be67d2c4ef1170824760a4aef7",
+    "coordinates.npz": "49cbe1c0b1916686d98b9f1c783fe46c353b63b1dd4fbe5a1dd5fcba2a3f17ed",
+    "manifest.json": "bac245e3df4c6e1298dd6d3747bd18e27dcbbab23f7a5dec63321538aabd04e7"
+  },
+  "geometry": {
+    "training_images": 59650,
+    "positive_radius_m": 25.0,
+    "negative_min_distance_m": 50.0,
+    "eligible_anchors": 59650,
+    "without_positives": 0,
+    "without_negatives": 0,
+    "directed_positive_pairs": 536850,
+    "directed_negative_pairs": 3557221582,
+    "positives_min_max": [
+      9,
+      9
+    ],
+    "negatives_min_max": [
+      59602,
+      59640
+    ]
+  },
+  "shape": [
+    59650,
+    512
+  ],
+  "block_size": 128,
+  "seconds": 60.58674162486568,
+  "peak_process_mib": 1204.515625,
+  "pairs_sha256": "faea90f4a2cce165ea9dca2911437a711e38a572f79f4f6ea90629738f5630d2"
+}

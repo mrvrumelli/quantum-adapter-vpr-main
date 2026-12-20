@@ -491,6 +491,16 @@ validation metrics. The [frozen M09-A manifest](results/sf_xl/small/classical/m0
 retains all nine selected checkpoints. The weights remain local.
 Test V1 stayed reserved until the M09-A evaluation below.
 
+## Positive sampling on Small Linear
+
+The [positive sampling study](results/sf_xl/small/positive_sampling_study/README.md)
+audits 536,850 directed Small Train pairs, illustrates difficult and ambiguous
+views, and compares uniform, distance-aware and frozen-cosine sampling on Small
+Validation. The report includes reproduction commands, ordered triplet hashes,
+learning curves and paired results for three seeds. Distance weighting gained
+one top-1 match per seed on average while Recall@5 and MRR@20 declined.
+Keep the original uniform Small Linear baseline.
+
 ## Nonlinear residual MLP study
 
 The [MLP comparison](results/sf_xl/small/mlp_study/README.md) includes six
