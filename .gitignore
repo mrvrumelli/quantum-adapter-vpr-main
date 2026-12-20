@@ -19,3 +19,8 @@ results/sf_xl/small/classical/*/seed*/
 results/sf_xl/small/classical/m09a/**/per_query.csv
 results/sf_xl/small/mlp_study/runs/
 results/sf_xl/small/mlp_study/reproduction-*/
+results/sf_xl/small/contrastive_loss_study/runs/
+results/sf_xl/small/contrastive_loss_study/schedules/
+results/sf_xl/small/positive_sampling_study/runs/
+results/sf_xl/small/positive_sampling_study/reproduction-*/
+results/sf_xl/small/positive_sampling_study/audit/pairs.npz
