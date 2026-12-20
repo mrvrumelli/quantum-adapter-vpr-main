@@ -1,0 +1,24 @@
+{
+  "seed": 42,
+  "arm": "C",
+  "epochs": 3,
+  "scores": [
+    {
+      "temperature": 0.07,
+      "recall_1": 90.71687726760916,
+      "mrr_20": 0.9292368818144081
+    },
+    {
+      "temperature": 0.1,
+      "recall_1": 90.71687726760916,
+      "mrr_20": 0.9292368818144081
+    },
+    {
+      "temperature": 0.2,
+      "recall_1": 90.71687726760916,
+      "mrr_20": 0.9292368818144081
+    }
+  ],
+  "temperature": 0.07,
+  "rule": "Maximize mean selected validation R@1 over both adapters, then mean MRR@20, then smaller T"
+}

@@ -503,6 +503,18 @@ with lower R@5, R@10, R@20 and MRR@20. Global MLP lost 0.0167 points at R@1.
 We retain Small Linear as the primary classical baseline for the 16-block
 quantum comparison.
 
+## Geographic supervised contrastive loss
+
+The [contrastive loss study](results/sf_xl/small/contrastive_loss_study/README.md)
+compares both Small adapters against the archived triplet runs using the same
+first positive and negative per anchor. With one of each, Small Linear gained
+0.0125 percentage points at R@1 and lost 0.0209 at R@5. Small MLP lost 0.0334
+points at R@1. All twelve four-positive runs selected epoch zero.
+
+The report includes the temperature tie, trained and selected results, query
+ranks, paired uncertainty, learning curves and reproduction commands. The
+original triplet trainer and quantum pilots are unchanged.
+
 ## M08-A — Train a classical adapter from M07 caches
 
 See the [seed 42 comparison](results/sf_xl/small/classical/m08a/README.md)

@@ -129,3 +129,54 @@ def test_identity_training_and_roundtrip(name, data, tmp_path):
     next(clone.parameters()).register_hook(lambda g: torch.full_like(g, float("nan")))
     with pytest.raises(FloatingPointError, match="gradient"):
         train_epoch(clone, torch.optim.AdamW(clone.parameters()), data, ids, 4, .1, cfg, 1)
+
+
+def test_exhausted_classes_have_no_extra_weight(data):
+    pool = FrozenPool.build(data, 10, .2)
+    ids, _ = grouped_indices(data, pool, 2, 8, 12, 35)
+    p, n = geographic_masks(ids, data.geography.utms)
+    order = ids[:, 0].numpy()
+    np.testing.assert_array_equal(p.sum(1).numpy(), data.geography.positive_counts[order])
+    np.testing.assert_array_equal(n.sum(1).numpy(), data.geography.negative_counts[order])
+    assert torch.isfinite(multi_positive_loss(data.descriptors[ids], ids, data.geography.utms, .2))
+
+
+def test_repeated_row_across_groups_accumulates_gradients():
+    x, _, xy = example()
+    ids = torch.tensor([[0, 1, 2, 4], [4, 1, 2, 0]])
+    x.requires_grad_()
+    joint = torch.autograd.grad(multi_positive_loss(x[ids], ids, xy, .2), x)[0]
+    separate = [torch.autograd.grad(multi_positive_loss(x[r], r, xy, .2), x)[0]
+                for r in ids.split(1)]
+    torch.testing.assert_close(joint, sum(separate) / 2)
+
+
+def test_pilot_tie_is_deterministic_and_incomplete_pilot_fails(tmp_path):
+    from scripts.contrastive_study import MODELS, TEMPS, Spec, save, select_temperature
+
+    for temp in reversed(TEMPS):
+        for name in MODELS:
+            path = Spec(name, "C", temp, True).path(tmp_path, 42)
+            path.mkdir(parents=True)
+            save(path / "summary.json", dict(status="pilot_complete", final_epoch=3,
+                                              best=dict(recall_1=90., mrr_20=.9)))
+    assert select_temperature(tmp_path)["temperature"] == .07
+    (path / "summary.json").write_text('{"status":"running"}')
+    with pytest.raises(ValueError, match="Incomplete"):
+        select_temperature(tmp_path)
+
+
+def test_paired_contrasts_use_matching_seeds():
+    from scripts.contrastive_report import DIAGNOSTICS, METRICS, summarize
+    from scripts.contrastive_study import MODELS, SEEDS
+
+    fields = (*METRICS, *DIAGNOSTICS, "corrected", "broken", "train_seconds", "adapter_ms")
+    rows = [dict(model=m, arm=a, seed=s, **dict.fromkeys(fields, float(s + j)))
+            for m in MODELS for j, a in enumerate("ABCD") for s in SEEDS]
+    _, contrasts = summarize(rows[::-1])
+    row = next(r for r in contrasts if r["model"] == "linear" and r["comparison"] == "C-B"
+               and r["metric"] == "recall_1")
+    assert row["mean"] == row["low"] == row["high"] == 1
+    assert row["sd"] == 0
+    with pytest.raises(ValueError):
+        summarize(rows[:-1])
